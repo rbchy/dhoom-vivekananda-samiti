@@ -8,6 +8,20 @@ import BhavadharaQuotes from '../components/BhavadharaQuotes'
 import '../forms.css'
 import '../visits.css'
 
+
+// Banner pictures. Each one's own background colours (read from the picture's left and right edges, top to
+// bottom) fill the whole banner, and the colour at the foot of the picture continues into the title section.
+const BANNER_SLIDES = [
+  { src: 'images/holy-trio.webp', alt: 'Sri Ramakrishna, Holy Mother Sri Sarada Devi and Swami Vivekananda', below: '#a72f36',
+    bg: 'linear-gradient(to bottom, #a53031 0.0%, #a72f36 6.2%, #a72f36 12.5%, #a72f36 18.8%, #a72f36 25.0%, #a72f36 31.2%, #a72f36 37.5%, #a72f36 43.8%, #a72f36 50.0%, #a72f36 56.2%, #a72f36 62.5%, #a72f36 68.8%, #a72f36 75.0%, #a72f36 81.2%, #a72f36 87.5%, #a72f36 93.8%, #a72f38 100.0%) left top / 50% var(--bg-h) no-repeat, linear-gradient(to bottom, #a62f31 0.0%, #a72f36 6.2%, #a72f36 12.5%, #a72f36 18.8%, #a72f36 25.0%, #a72f36 31.2%, #a72f36 37.5%, #a72f36 43.8%, #a72f36 50.0%, #a72f36 56.2%, #a72f36 62.5%, #a83338 68.8%, #a83338 75.0%, #a73239 81.2%, #a83137 87.5%, #a83338 93.8%, #a72f36 100.0%) right top / 50% var(--bg-h) no-repeat, #a72f36' },
+  { src: 'images/deities/swami-vivekananda.webp', alt: 'Swami Vivekananda', below: '#5d1b1e',
+    bg: 'linear-gradient(to bottom, #838594 0.0%, #ab9392 6.2%, #b29d94 12.5%, #c4a594 18.8%, #ddad8f 25.0%, #b09c97 31.2%, #b49f94 37.5%, #d0aa97 43.8%, #d4a88c 50.0%, #c79e87 56.2%, #efb07a 62.5%, #f0a96f 68.8%, #d5a167 75.0%, #854434 81.2%, #57161a 87.5%, #57161a 93.8%, #521318 100.0%) left top / 50% var(--bg-h) no-repeat, linear-gradient(to bottom, #757382 0.0%, #8c7f86 6.2%, #897e89 12.5%, #b69283 18.8%, #938486 25.0%, #9c847d 31.2%, #9f8278 37.5%, #9d7a6f 43.8%, #a88170 50.0%, #c48b6c 56.2%, #be8868 62.5%, #c78b66 68.8%, #c87b51 75.0%, #84412f 81.2%, #5f1d1f 87.5%, #5f1d1f 93.8%, #5f1d1f 100.0%) right top / 50% var(--bg-h) no-repeat, #5d1b1e' },
+  { src: 'images/deities/sarada-devi.webp', alt: 'Holy Mother Sri Sarada Devi', below: '#5d1b1e',
+    bg: 'linear-gradient(to bottom, #838594 0.0%, #ab9392 6.2%, #b29d94 12.5%, #c4a594 18.8%, #ddad8f 25.0%, #b09c97 31.2%, #b49f94 37.5%, #d0aa97 43.8%, #d4a88c 50.0%, #c69e86 56.2%, #f1b27c 62.5%, #f0a96f 68.8%, #d4a066 75.0%, #854434 81.2%, #57161a 87.5%, #57161a 93.8%, #521318 100.0%) left top / 50% var(--bg-h) no-repeat, linear-gradient(to bottom, #757382 0.0%, #8c7f86 6.2%, #897e89 12.5%, #b69283 18.8%, #938385 25.0%, #9c857c 31.2%, #9f8279 37.5%, #9b7b6f 43.8%, #a88170 50.0%, #c48b6c 56.2%, #bd8868 62.5%, #c78b66 68.8%, #c97c52 75.0%, #83402e 81.2%, #5f1d1f 87.5%, #5f1d1f 93.8%, #5f1d1f 100.0%) right top / 50% var(--bg-h) no-repeat, #5d1b1e' },
+  { src: 'images/belur-math.webp', alt: 'Belur Math, headquarters of the Ramakrishna Math and Ramakrishna Mission', below: '#677348',
+    bg: 'linear-gradient(to bottom, #35306a 0.0%, #363871 6.2%, #2f3477 12.5%, #353978 18.8%, #393c7d 25.0%, #3d3c7c 31.2%, #212e23 37.5%, #1b2018 43.8%, #374132 50.0%, #2f3a2e 56.2%, #171c18 62.5%, #19221b 68.8%, #1e2b32 75.0%, #30373a 81.2%, #414845 87.5%, #2a3a29 93.8%, #4e4d46 100.0%) left top / 50% var(--bg-h) no-repeat, linear-gradient(to bottom, #34336f 0.0%, #33386f 6.2%, #313a78 12.5%, #333b7b 18.8%, #353d7c 25.0%, #3c3f7d 31.2%, #3b3f7d 37.5%, #3d3c77 43.8%, #484b85 50.0%, #414458 56.2%, #353748 62.5%, #aea68c 68.8%, #312f3b 75.0%, #576059 81.2%, #3a442e 87.5%, #444139 93.8%, #707c6f 100.0%) right top / 50% var(--bg-h) no-repeat, #677348' }
+]
+
 const norm = s => (s || '').toLocaleLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').trim()
 
 // Public directory of Ramakrishna–Vivekananda organisations in the world (/bhavadhara)
@@ -19,6 +33,7 @@ export default function BhavadharaPage() {
   const [country, setCountry] = useState('')
   const [type, setType] = useState('')
   const [adding, setAdding] = useState(false)
+  const [bannerColor, setBannerColor] = useState(BANNER_SLIDES[0].below)
 
   useEffect(() => {
     supabase.from('bhavadhara_orgs').select('id,name_en,name_bn,org_type,country,city,address,website,email,phone,founded_year,about_en,about_bn,photo_url,sort_order')
@@ -44,15 +59,10 @@ export default function BhavadharaPage() {
   }
 
   return <SubPageShell page={page} className="bd-page">
-    <PageSlideshow fill="#a62f35" label={t('bd_title')} slides={[
-      { src: 'images/holy-trio.webp', bg: '#a62f35', alt: 'Sri Ramakrishna, Holy Mother Sri Sarada Devi and Swami Vivekananda' },
-      { src: 'images/deities/swami-vivekananda.webp', bg: 'linear-gradient(to bottom, #7a7a8a 0%, #9b8c8d 12%, #b89889 25%, #a99086 37%, #bc927d 50%, #d49971 62%, #cc8c5a 75%, #5c1a1d 87%, #59181c 100%)', alt: 'Swami Vivekananda' },
-      { src: 'images/deities/sarada-devi.webp', bg: 'linear-gradient(to bottom, #7a7a8a 0%, #9b8c8d 12%, #b89789 25%, #a98f86 37%, #bc927d 50%, #d39a71 62%, #cc8c5a 75%, #5c1a1d 87%, #59181c 100%)', alt: 'Holy Mother Sri Sarada Devi' },
-      { src: 'images/belur-math.webp', bg: 'linear-gradient(to bottom, #353672 0%, #353b7d 15%, #3c4083 30%, #393e64 42%, #3a4058 52%, #2c3134 64%, #2e3139 76%, #485447 88%, #676c63 100%)', alt: 'Belur Math, headquarters of the Ramakrishna Math and Ramakrishna Mission' }
-    ]}>
+    <PageSlideshow fill="#a62f35" label={t('bd_title')} slides={BANNER_SLIDES} onSlide={i => setBannerColor(BANNER_SLIDES[i].below)}>
       <BhavadharaQuotes language={language} t={t} />
     </PageSlideshow>
-    <section className="hv-hero bd-hero">
+    <section className="hv-hero bd-hero" style={{ backgroundColor: bannerColor }}>
       <div className="hv-hero-text">
         <span className="hv-kicker">{t('bd_kicker')}</span>
         <h1>{t('bd_title')}</h1>
