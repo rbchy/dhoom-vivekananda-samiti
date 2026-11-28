@@ -6,6 +6,7 @@ import { StambhaMonument, localDigits } from '../components/StambhaPillar'
 import { getInitialLanguage, getLanguage, saveLanguage, translate, TRANSLATIONS } from '../i18n'
 import { initials, loadSmritiNames, pickText } from '../lib/smriti'
 import '../smriti.css'
+import BackToMenuButton from '../components/BackToMenuButton'
 
 // Public page: /smriti-stambha
 export default function SmritiStambhaPage() {
@@ -63,6 +64,7 @@ export default function SmritiStambhaPage() {
         })}</ol>}
     </main>
 
+    <BackToMenuButton label={t('back_to_menu')} />
     <footer className="smriti-footer">
       <p>{t('visit_blessing')}</p>
       <Link to="/" className="smriti-back"><ArrowLeft size={17} /> {t('smriti_back')}</Link>
