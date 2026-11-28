@@ -99,13 +99,16 @@ export function buildLedger({ donations = [], subPayments = [], subscriptions = 
   const subName = id => subscriptions.find(s => s.id === id)?.donor_name || 'Subscriber'
   const verifiedBy = r => r.verified_at ? { verified: true, verifiedAt: r.verified_at, verifiedBy: r.verified_by_name || '', verifiedRole: r.verified_role || '' } : { verified: false }
   const rows = [
-    ...donations.filter(d => d.status === 'verified').map(d => ({
+    // Verified donations count at once; an online gift still waiting for its transaction ID to be checked
+    // shows straight away as "not verified" (awaiting verification) and is counted once it is verified.
+    // Rejected gifts (money not found) never appear.
+    ...donations.filter(d => d.status === 'verified' || d.status === 'pending').map(d => ({
       key: `d-${d.id}`, kind: 'donation', id: d.id, raw: d, date: String(d.donated_on).slice(0, 10), type: 'income',
       source: d.channel === 'office' ? 'Donation (office)' : 'Donation (online)', line: d.channel === 'office' ? LINE.donation_office : LINE.donation_online,
       category: 'Donation — দান', description: d.purpose, party: d.anonymous ? 'Anonymous' : d.donor_name, amount: Number(d.amount), currency: d.currency,
       method: d.method, reference: d.transaction_ref, number: numbers.donation ? numbers.donation(d) : d.receipt_no, eventId: d.event_catalog_id || null,
       // A donation is checked when it is verified in the Donations list
-      verified: true, verifiedAt: d.verified_at || null, verifiedBy: d.verified_by_name || '', verifiedRole: d.verified_role || ''
+      verified: d.status === 'verified', verifiedAt: d.verified_at || null, verifiedBy: d.verified_by_name || '', verifiedRole: d.verified_role || ''
     })),
     ...subPayments.map(p => ({
       key: `s-${p.id}`, kind: 'subscription', id: p.id, raw: p, date: String(p.paid_on).slice(0, 10), type: 'income',

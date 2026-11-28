@@ -142,7 +142,7 @@ export default function FinanceManagement() {
 
   async function loadAll() {
     const results = await Promise.all([
-      supabase.from('donations').select('*').eq('status', 'verified'),
+      supabase.from('donations').select('*').in('status', ['verified', 'pending']),
       supabase.from('subscription_payments').select('*'),
       supabase.from('subscriptions').select('id, donor_name'),
       supabase.from('income_entries').select('*'),
@@ -165,7 +165,8 @@ export default function FinanceManagement() {
   const ledger = useMemo(() => buildLedger(data, NUMBERS).map(row => ({
     ...row,
     editable: row.kind === 'income' || row.kind === 'expense' ? row.kind : null,
-    receiptType: row.kind === 'expense' ? null : row.kind, receiptId: row.id,
+    // no receipt for an online donation until its money is checked
+    receiptType: row.kind === 'expense' || (row.kind === 'donation' && !row.verified) ? null : row.kind, receiptId: row.id,
     table: { subscription: 'subscription_payments', income: 'income_entries', expense: 'expense_entries' }[row.kind] || null
   })), [data])
 
@@ -313,7 +314,7 @@ export default function FinanceManagement() {
             <td>{row.number || '—'}</td>
             <td>{row.verified
               ? <><span className="badge badge-verified">✓ verified</span>{row.verifiedBy && <small className="cell-sub">{row.verifiedBy}{row.verifiedRole ? ` (${row.verifiedRole})` : ''}</small>}{role === 'admin' && row.table && <button type="button" className="link-button" onClick={() => unverifyRow(row)}>take back</button>}</>
-              : <><span className="badge badge-pending">not verified</span>{canVerify && row.table && <button type="button" onClick={() => verifyRow(row)}>Verify</button>}</>}</td>
+              : <><span className="badge badge-pending">not verified</span>{canVerify && row.table && <button type="button" onClick={() => verifyRow(row)}>Verify</button>}{row.kind === 'donation' && <small className="cell-sub">Check the transaction ID, then Verify in Donations</small>}</>}</td>
             <td className="row-actions">{row.receiptType && <a className="button-link" href={receiptUrl(row.receiptType, row.receiptId)} target="_blank" rel="noopener">রসিদ</a>}{row.editable && !row.verified ? <><button type="button" onClick={() => startEdit(row)}>Edit</button><button type="button" onClick={() => deleteRow(row)}>Delete</button></> : row.editable ? <small className="cell-sub">Locked (verified)</small> : <small className="cell-sub">{row.source.startsWith('Donation') ? 'Edit in Donations' : 'Edit in Subscriptions'}</small>}</td>
           </tr>)}</tbody>
         </table></div>}
