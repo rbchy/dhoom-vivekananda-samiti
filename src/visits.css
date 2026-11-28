@@ -111,29 +111,25 @@
 .page-slide-dots button.active{background:#ffd66b;transform:scale(1.25)}
 @media (prefers-reduced-motion:reduce){.page-banner.framed .page-slides img{transition:none}}
 
-/* Bhavadhara page: sayings of Thakur, Ma and Swamiji, written over the slideshow on the same red as the
-   picture background (the whole top of the page is that red, so picture, saying and title are one band) */
-.page-slideshow.with-overlay .page-slides{height:clamp(320px,46vw,560px)}
-.page-slideshow.with-overlay .page-slides img{height:68%;top:0;bottom:auto}
-.page-slideshow.with-overlay .page-slide-arrow{top:34%}
-.page-slideshow.with-overlay .page-slide-dots{top:auto;bottom:6px;z-index:3}
-.bd-quotes{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:clamp(24px,3vw,44px) clamp(56px,8vw,120px) 26px;line-height:normal;text-align:center;color:#fff;
-  background:linear-gradient(to bottom,rgba(166,47,53,0) 0%,#a62f35 30%)}
-.bd-quotes-title{margin:0 0 4px;font-family:'Playfair Display','Noto Serif Bengali',serif;font-size:clamp(13px,1.4vw,16px);font-weight:700;color:#ffd66b;letter-spacing:.2px;text-shadow:0 1px 3px rgba(0,0,0,.35)}
-.bd-quote{max-width:900px;margin:0 auto;animation:bd-quote-in .7s ease}
+/* Bhavadhara page: sayings of Thakur, Ma and Swamiji, written on the pictures of the slideshow */
+.page-slideshow.with-overlay .page-slides{height:clamp(340px,44vw,560px)}
+.page-slideshow.with-overlay .page-slide-dots{top:12px;bottom:auto;z-index:3}
+.bd-quotes{position:absolute;left:50%;bottom:clamp(14px,2vw,28px);transform:translateX(-50%);z-index:2;width:min(760px,calc(100% - 120px));
+  padding:12px 20px 10px;line-height:normal;text-align:center;color:#fff;background:rgba(40,8,12,.62);border-radius:12px;backdrop-filter:blur(2px)}
+.bd-quotes-title{margin:0 0 2px;font-family:'Playfair Display','Noto Serif Bengali',serif;font-size:clamp(12px,1.2vw,14px);font-weight:700;color:#ffd66b;letter-spacing:.2px}
+.bd-quote{margin:0 auto;animation:bd-quote-in .7s ease}
 .bd-quote blockquote{margin:0}
-.bd-quote-main{margin:0;font-family:'Playfair Display','Noto Serif Bengali','Noto Sans Devanagari',serif;font-size:clamp(18px,2.4vw,28px);line-height:1.45;color:#fff;font-style:italic;text-shadow:0 2px 6px rgba(0,0,0,.45)}
+.bd-quote-main{margin:0;font-family:'Playfair Display','Noto Serif Bengali','Noto Sans Devanagari',serif;font-size:clamp(17px,2vw,25px);line-height:1.4;color:#fff;font-style:italic;text-shadow:0 1px 4px rgba(0,0,0,.6)}
 .bd-quote-main:not(:lang(en)):not(:lang(es)):not(:lang(fr)):not(:lang(ru)){font-style:normal}
-.bd-quote figcaption{margin-top:6px;font-weight:700;color:#ffd66b;text-shadow:0 1px 3px rgba(0,0,0,.4)}
-.bd-quote-controls{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:10px}
-.bd-quote-controls button{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:1px solid rgba(255,214,107,.75);border-radius:999px;background:rgba(0,0,0,.18);color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
-.bd-quote-controls button:hover,.bd-quote-controls button:focus-visible{background:rgba(0,0,0,.35)}
+.bd-quote figcaption{margin-top:4px;font-size:.95em;font-weight:700;color:#ffd66b}
+.bd-quote-controls{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:8px}
+.bd-quote-controls button{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border:1px solid rgba(255,214,107,.75);border-radius:999px;background:transparent;color:#fff;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.bd-quote-controls button:hover,.bd-quote-controls button:focus-visible{background:rgba(255,255,255,.15)}
 [dir=rtl] .bd-quote-controls svg{transform:scaleX(-1)}
 @keyframes bd-quote-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){.bd-quote{animation:none}}
 @media (max-width:600px){
-  .page-slideshow.with-overlay .page-slides{height:440px}
-  .page-slideshow.with-overlay .page-slides img{height:56%}
-  .page-slideshow.with-overlay .page-slide-arrow{top:28%}
-  .bd-quotes{padding:22px 14px 24px}
+  .page-slideshow.with-overlay .page-slides{height:420px}
+  .bd-quotes{width:calc(100% - 24px);bottom:10px;padding:10px 12px 8px}
+  .page-slideshow.with-overlay .page-slide-arrow{top:30%}
 }
