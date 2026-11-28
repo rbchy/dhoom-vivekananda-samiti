@@ -45,7 +45,7 @@ export default function BhavadharaQuotes({ language, t }) {
   const shownIn = q[language] ? language : 'en'
   const name = t(`hero_name_${q.by}`)
 
-  return <section className={`bd-quotes bd-quotes-${q.by}`} aria-roledescription="carousel" aria-label={t('bd_quotes_title')} ref={box}
+  return <div role="region" className={`bd-quotes bd-quotes-${q.by}`} aria-roledescription="carousel" aria-label={t('bd_quotes_title')} ref={box}
     onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
     onFocus={() => setPaused(true)} onBlur={e => { if (!box.current?.contains(e.relatedTarget)) setPaused(false) }}>
     <h2 className="bd-quotes-title">{t('bd_quotes_title')}</h2>
@@ -60,5 +60,5 @@ export default function BhavadharaQuotes({ language, t }) {
       <button type="button" className="bd-quote-random" onClick={random}><Shuffle size={16} /> {t('bd_quote_another')}</button>
       <button type="button" onClick={() => go(1)} aria-label={t('bd_quote_next')}><ChevronRight size={18} /></button>
     </div>
-  </section>
+  </div>
 }
