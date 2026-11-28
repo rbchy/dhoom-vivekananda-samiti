@@ -262,3 +262,12 @@
 .social-post-options label { display: inline-flex; gap: 6px; align-items: center; }
 .social-post-preview { white-space: pre-wrap; max-height: 220px; overflow: auto; font-size: 13px; background: #fff; border: 1px solid #eee; padding: 8px; }
 .social-post-history { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: #6d5a4c; }
+
+/* Income & Expenditure → Help / সাহায্য */
+.finance-help details{border:1px solid #e6d9c7;border-radius:10px;margin:10px 0;background:#fffdf8}
+.finance-help summary{cursor:pointer;padding:12px 16px;font-size:16px;color:#5b1a20}
+.finance-help summary span{color:#7a6658;font-size:14px}
+.finance-help-body{padding:0 18px 12px}
+.finance-help-body ul{margin:6px 0 10px;padding-left:20px;line-height:1.65}
+.finance-help-body li{margin:4px 0}
+.finance-help-en{color:#5d5047;border-top:1px dashed #e6d9c7;padding-top:8px}
