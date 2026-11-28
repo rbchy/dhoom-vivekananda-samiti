@@ -6,7 +6,7 @@ import WelcomeBhajan from './components/WelcomeBhajan'
 import HeroSlides, { HeroQuote, quoteText, useHeroQuote, useHeroSlide } from './components/HeroSlides'
 import { loadSmritiNames, pickText as pickSmriti } from './lib/smriti'
 import './smriti.css'
-import { BrowserRouter, Link, MemoryRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { BrowserRouter, Link, MemoryRouter, Navigate, Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
 import { findSeoPage, NOINDEX_PREFIXES } from './seo-pages'
 import { CalendarDays, Church, Clock, ExternalLink, Flame, HeartHandshake, Images, Landmark, Mail, MapPin, Menu, Pause, Phone, Play, Repeat, Search, Stethoscope, X, Shirt, BookOpen, MapPinHouse, Sunrise, Sunset, ArrowRight } from 'lucide-react'
 import './styles.css'
@@ -119,16 +119,40 @@ function pick(item, field, language) {
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
-  // Arriving from another page's "Back to Menu" button: show the top of the page with the main menu ready
+  // Coming back to the home page:
+  // - from a page's "Back to Menu" button: show the top of the page with the main menu ready
+  // - from a page's "Back to home" link, or the browser's back button: return to the spot the visitor left
   const arrived = useLocation()
+  const arrivedBy = useNavigationType()
   useEffect(() => {
-    if (!arrived.state?.openMenu) return
-    window.scrollTo({ top: 0 })
-    setMenuOpen(true)
-    history.replaceState(null, '', window.location.pathname)
-    const first = document.querySelector('.nav .mn-trigger, .nav button, .nav a')
-    if (first) first.focus({ preventScroll: true })
+    if (arrived.state?.openMenu) {
+      window.scrollTo({ top: 0 })
+      setMenuOpen(true)
+      history.replaceState(null, '', window.location.pathname)
+      const first = document.querySelector('.nav .mn-trigger, .nav button, .nav a')
+      if (first) first.focus({ preventScroll: true })
+      return
+    }
+    const saved = Number(sessionStorage.getItem('home-scroll'))
+    if (!(arrived.state?.restoreScroll || arrivedBy === 'POP') || !saved || window.location.hash) return
+    if (arrived.state?.restoreScroll) history.replaceState(null, '', window.location.pathname)
+    // the page fills in as its data arrives, so try again until it is tall enough (at most a few seconds)
+    let tries = 0
+    const timer = setInterval(() => {
+      tries += 1
+      if (document.documentElement.scrollHeight - window.innerHeight >= saved || tries > 40) {
+        window.scrollTo({ top: saved }); clearInterval(timer)
+      }
+    }, 100)
+    return () => clearInterval(timer)
   }, [arrived.key])
+  // remember where the visitor was on the home page when they open another page
+  useEffect(() => {
+    let frame = 0
+    const save = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(() => { if (document.getElementById('home')) sessionStorage.setItem('home-scroll', String(Math.round(window.scrollY))) }) }
+    window.addEventListener('scroll', save, { passive: true })
+    return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', save) }
+  }, [])
   const [openForm, setOpenForm] = useState(null)
   const [language, setLanguage] = useState(getInitialLanguage)
   const [events, setEvents] = useState([])

@@ -29,7 +29,7 @@ export default function SmritiStambhaPage() {
       <Link to="/" className="smriti-brand"><img src={`${import.meta.env.BASE_URL}emblem.svg`} alt="" /><span>{t('brand_name')}</span></Link>
       <div className="smriti-bar-actions">
         <LanguageSwitcher language={language} onChange={setLanguage} label={t('choose_language')} />
-        <Link to="/" className="smriti-back"><ArrowLeft size={17} /> {t('smriti_back')}</Link>
+        <Link to="/" state={{ restoreScroll: true }} className="smriti-back"><ArrowLeft size={17} /> {t('smriti_back')}</Link>
       </div>
     </header>
 
@@ -67,7 +67,7 @@ export default function SmritiStambhaPage() {
     <BackToMenuButton label={t('back_to_menu')} />
     <footer className="smriti-footer">
       <p>{t('visit_blessing')}</p>
-      <Link to="/" className="smriti-back"><ArrowLeft size={17} /> {t('smriti_back')}</Link>
+      <Link to="/" state={{ restoreScroll: true }} className="smriti-back"><ArrowLeft size={17} /> {t('smriti_back')}</Link>
     </footer>
   </div>
 }

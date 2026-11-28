@@ -24,11 +24,15 @@ export function ErrorSummary({ errors }) {
   )
 }
 
-export function BackToMainButton({ dirty = false, className = 'back-to-main-btn', label = '← Back to Main Site' }) {
+export function BackToMainButton({ dirty = false, className = 'back-to-main-btn', label = '← Back to Dashboard Menu', toSite = false }) {
   const navigate = useNavigate()
-  function goHome() {
+  // toSite: go to the website's home page (the login page uses this).
+  // Otherwise: inside the admin dashboard, close the open section and go back to the dashboard menu.
+  function goBack() {
     if (dirty && !window.confirm('You have unsaved changes. Leave without saving?')) return
-    navigate('/')
+    if (toSite) { navigate('/'); return }
+    if (window.location.pathname.includes('/admin/dashboard')) window.dispatchEvent(new Event('admin:back-to-menu'))
+    else navigate('/admin/dashboard')
   }
-  return <button type="button" className={className} onClick={goHome}>{label}</button>
+  return <button type="button" className={className} onClick={goBack}>{label}</button>
 }

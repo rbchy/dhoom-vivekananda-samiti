@@ -43,6 +43,15 @@ const AdminDashboard = () => {
   const [admin, setAdmin] = useState(null);
   const [loading, setLoading] = useState(true);
   const [activePanel, setActivePanel] = useState(null);
+  // "← Back to Dashboard Menu" inside a section: close the section and show the dashboard menu again
+  useEffect(() => {
+    function backToMenu() {
+      setActivePanel(null);
+      requestAnimationFrame(() => document.getElementById("admin-menu")?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    }
+    window.addEventListener("admin:back-to-menu", backToMenu);
+    return () => window.removeEventListener("admin:back-to-menu", backToMenu);
+  }, []);
   const [role, setRole] = useState(null);
   const [notice, setNotice] = useState("");
 
