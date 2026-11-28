@@ -49,8 +49,9 @@ export default function BhavadharaPage() {
       { src: 'images/deities/swami-vivekananda.webp', alt: 'Swami Vivekananda' },
       { src: 'images/deities/sarada-devi.webp', alt: 'Holy Mother Sri Sarada Devi' },
       { src: 'images/belur-math.webp', alt: 'Belur Math, headquarters of the Ramakrishna Math and Ramakrishna Mission' }
-    ]} />
-    <BhavadharaQuotes language={language} t={t} />
+    ]}>
+      <BhavadharaQuotes language={language} t={t} />
+    </PageSlideshow>
     <section className="hv-hero bd-hero">
       <div className="hv-hero-text">
         <span className="hv-kicker">{t('bd_kicker')}</span>
