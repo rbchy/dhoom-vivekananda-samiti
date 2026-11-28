@@ -146,3 +146,9 @@
 
 /* coverFit 'full': the whole photo on the home-page card, nothing cropped */
 .org-cover.org-cover-full img{height:auto}
+
+/* Login area: who is signed in (shown instead of "Admin Login") */
+.nav .staff-badge{display:inline-flex;align-items:center;gap:6px;max-width:230px;text-align:left;line-height:1.15}
+.staff-badge .staff-badge-text{display:flex;flex-direction:column;min-width:0}
+.staff-badge .staff-badge-text b{font-size:12px;white-space:nowrap}
+.staff-badge .staff-badge-text small{font-size:10.5px;font-weight:500;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:180px}

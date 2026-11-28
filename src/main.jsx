@@ -20,6 +20,7 @@ import LanguageSwitcher from './components/LanguageSwitcher'
 import Modal from './components/Modal'
 import BackToTopButton from './components/BackToTopButton'
 import MainMenu from './components/MainMenu'
+import StaffLoginBadge from './components/StaffLoginBadge'
 import PhotoSlideshow from './components/PhotoSlideshow'
 import SocialLinks from './components/SocialLinks'
 import PostShare from './components/PostShare'
@@ -309,7 +310,7 @@ function App() {
       <button className="menu-toggle" type="button" onClick={() => setMenuOpen(open => !open)} aria-label={t('toggle_nav')} aria-expanded={menuOpen}>{menuOpen ? <X /> : <Menu />}</button>
       <nav className={menuOpen ? 'nav nav-open' : 'nav'} aria-label="Main navigation">
         <MainMenu t={t} language={language} onNavigate={closeMenu} has={{ story: Boolean(story && (pick(story, 'body', language) || pick(story, 'title', language))), mission: missions.length > 0, deities: deities.length > 0, notices: announcements.length > 0, slideshow: gallery.length > 0 }} />
-        <Link className="admin-link" to="/admin/login" onClick={closeMenu}>{t('admin_login')}</Link><button type="button" className="search-link" onClick={() => { closeMenu(); setSearchOpen(true) }} aria-label={t('search_label')} title={`${t('search_label')} ( / )`}><Search size={20} /></button>
+        <StaffLoginBadge language={language} loginLabel={t('admin_login')} onNavigate={closeMenu} /><button type="button" className="search-link" onClick={() => { closeMenu(); setSearchOpen(true) }} aria-label={t('search_label')} title={`${t('search_label')} ( / )`}><Search size={20} /></button>
       </nav>
     </header>
     <main>
