@@ -111,25 +111,36 @@
 .page-slide-dots button.active{background:#ffd66b;transform:scale(1.25)}
 @media (prefers-reduced-motion:reduce){.page-banner.framed .page-slides img{transition:none}}
 
-/* Bhavadhara page: sayings of Thakur, Ma and Swamiji, written on the pictures of the slideshow */
-.page-slideshow.with-overlay .page-slides{height:clamp(340px,44vw,560px)}
-.page-slideshow.with-overlay .page-slide-dots{top:12px;bottom:auto;z-index:3}
-.bd-quotes{position:absolute;left:50%;bottom:clamp(14px,2vw,28px);transform:translateX(-50%);z-index:2;width:min(760px,calc(100% - 120px));
-  padding:12px 20px 10px;line-height:normal;text-align:center;color:#fff;background:rgba(40,8,12,.62);border-radius:12px;backdrop-filter:blur(2px)}
-.bd-quotes-title{margin:0 0 2px;font-family:'Playfair Display','Noto Serif Bengali',serif;font-size:clamp(12px,1.2vw,14px);font-weight:700;color:#ffd66b;letter-spacing:.2px}
-.bd-quote{margin:0 auto;animation:bd-quote-in .7s ease}
-.bd-quote blockquote{margin:0}
-.bd-quote-main{margin:0;font-family:'Playfair Display','Noto Serif Bengali','Noto Sans Devanagari',serif;font-size:clamp(17px,2vw,25px);line-height:1.4;color:#fff;font-style:italic;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+/* Bhavadhara page: the saying sits inside the slideshow banner, beside the picture (below it on phones),
+   on the same red as the picture background, so picture and saying share one banner */
+.page-slideshow.with-overlay{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);align-items:center;column-gap:clamp(12px,3vw,48px);padding:clamp(14px,2vw,28px) clamp(16px,4vw,64px)}
+.page-slideshow.with-overlay .page-slides{height:clamp(300px,36vw,520px)}
+.page-slideshow.with-overlay .page-slides img{right:0;left:auto;margin:auto 0 auto auto}
+.page-slideshow.with-overlay .page-slide-arrow{top:50%}
+.page-slideshow.with-overlay .page-slide-arrow.prev{left:clamp(4px,1vw,16px)}
+.page-slideshow.with-overlay .page-slide-arrow.next{right:clamp(4px,1vw,16px)}
+.page-slideshow.with-overlay .page-slide-dots{bottom:4px;right:auto;width:calc(55% - 8px)}
+.bd-quotes{position:relative;z-index:2;line-height:normal;text-align:start;color:#fff;padding:0 clamp(28px,3vw,56px) 0 0}
+.bd-quotes-title{margin:0 0 14px;font-family:'Playfair Display','Noto Serif Bengali',serif;font-size:clamp(14px,1.3vw,17px);font-weight:700;color:#ffd66b;letter-spacing:.3px;text-transform:none}
+.bd-quote{margin:0;animation:bd-quote-in .7s ease}
+.bd-quote blockquote{margin:0;padding:0;border:0;text-align:inherit;font-size:inherit}
+.bd-quote-main{margin:0;text-align:inherit;font-family:'Playfair Display','Noto Serif Bengali','Noto Sans Devanagari',serif;font-size:clamp(20px,2.3vw,34px);line-height:1.4;color:#fff;font-style:italic;text-shadow:0 1px 4px rgba(0,0,0,.3)}
 .bd-quote-main:not(:lang(en)):not(:lang(es)):not(:lang(fr)):not(:lang(ru)){font-style:normal}
-.bd-quote figcaption{margin-top:4px;font-size:.95em;font-weight:700;color:#ffd66b}
-.bd-quote-controls{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:8px}
-.bd-quote-controls button{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border:1px solid rgba(255,214,107,.75);border-radius:999px;background:transparent;color:#fff;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.bd-quote figcaption{margin-top:14px;font-size:clamp(15px,1.3vw,18px);font-weight:700;color:#ffd66b}
+.bd-quote-controls{display:flex;align-items:center;gap:8px;margin-top:20px}
+.bd-quote-controls button{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid rgba(255,214,107,.75);border-radius:999px;background:transparent;color:#fff;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
 .bd-quote-controls button:hover,.bd-quote-controls button:focus-visible{background:rgba(255,255,255,.15)}
 [dir=rtl] .bd-quote-controls svg{transform:scaleX(-1)}
+[dir=rtl] .page-slideshow.with-overlay .page-slide-dots{left:auto;right:0}
+[dir=rtl] .page-slideshow.with-overlay .page-slides img{left:0;right:auto;margin:auto auto auto 0}
 @keyframes bd-quote-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){.bd-quote{animation:none}}
-@media (max-width:600px){
-  .page-slideshow.with-overlay .page-slides{height:420px}
-  .bd-quotes{width:calc(100% - 24px);bottom:10px;padding:10px 12px 8px}
-  .page-slideshow.with-overlay .page-slide-arrow{top:30%}
+@media (max-width:760px){
+  .page-slideshow.with-overlay{grid-template-columns:1fr;row-gap:14px;padding:14px 12px 18px}
+  .page-slideshow.with-overlay .page-slides{height:min(78vw,340px)}
+  .page-slideshow.with-overlay .page-slides img{left:0;right:0;margin:auto}
+  .page-slideshow.with-overlay .page-slide-arrow{top:calc(14px + min(39vw,170px))}
+  .page-slideshow.with-overlay .page-slide-dots{bottom:auto;top:calc(20px + min(78vw,340px));width:auto;right:0}
+  .bd-quotes{text-align:center;padding:12px 8px 0}
+  .bd-quote-controls{justify-content:center}
 }
