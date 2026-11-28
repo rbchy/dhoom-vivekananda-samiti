@@ -50,6 +50,7 @@ export default function BhavadharaPage() {
       { src: 'images/deities/sarada-devi.webp', alt: 'Holy Mother Sri Sarada Devi' },
       { src: 'images/belur-math.webp', alt: 'Belur Math, headquarters of the Ramakrishna Math and Ramakrishna Mission' }
     ]} />
+    <BhavadharaQuotes language={language} t={t} />
     <section className="hv-hero bd-hero">
       <div className="hv-hero-text">
         <span className="hv-kicker">{t('bd_kicker')}</span>
@@ -58,8 +59,6 @@ export default function BhavadharaPage() {
         <button type="button" className="bd-add-btn" onClick={openForm}><Plus size={18} /> {t('bd_add')}</button>
       </div>
     </section>
-
-    <BhavadharaQuotes language={language} t={t} />
 
     <main className="bd-main">
       {orgs?.length > 0 && <div className="bd-filters" role="search">
