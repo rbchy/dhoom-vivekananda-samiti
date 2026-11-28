@@ -4,6 +4,7 @@ import SubPageShell, { newId, pickText, useSubPage, PageSlideshow } from '../com
 import { supabase } from '../lib/supabaseClient'
 import { checkPhone, EMAIL_PATTERN } from '../lib/validation'
 import { BHAVADHARA_TYPES } from '../i18n-visits'
+import BhavadharaQuotes from '../components/BhavadharaQuotes'
 import '../forms.css'
 import '../visits.css'
 
@@ -57,6 +58,8 @@ export default function BhavadharaPage() {
         <button type="button" className="bd-add-btn" onClick={openForm}><Plus size={18} /> {t('bd_add')}</button>
       </div>
     </section>
+
+    <BhavadharaQuotes language={language} t={t} />
 
     <main className="bd-main">
       {orgs?.length > 0 && <div className="bd-filters" role="search">
