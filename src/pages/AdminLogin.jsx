@@ -107,7 +107,7 @@ export default function AdminLogin() {
           {loading ? 'Signing in...' : 'Sign In'}
         </button>
 
-        <BackToMainButton className="admin-back-btn" label="Back to Main Site" />
+        <BackToMainButton className="admin-back-btn" label="Back to Main Site" toSite />
       </form>
     </div>
   )

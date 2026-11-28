@@ -30,7 +30,7 @@ export default function SubPageShell({ page, className = '', children }) {
       <Link to="/" className="org-bar-brand"><img src={`${home}emblem.svg`} alt="" /><span>{t('brand_name')}</span></Link>
       <div className="org-bar-actions">
         <LanguageSwitcher language={language} onChange={setLanguage} label={t('choose_language')} />
-        <Link to="/" className="org-back"><ArrowLeft size={17} /> {t('smriti_back')}</Link>
+        <Link to="/" state={{ restoreScroll: true }} className="org-back"><ArrowLeft size={17} /> {t('smriti_back')}</Link>
       </div>
     </header>
     {children}

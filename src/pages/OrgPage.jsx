@@ -78,7 +78,7 @@ export default function OrgPage() {
       <p className="org-bar-title"><img className="org-bar-logo" src={logo} alt="" width="44" height="44" /><span>{title}</span></p>
       <div className="org-bar-actions">
         <LanguageSwitcher language={language} onChange={setLanguage} label={t('choose_language')} />
-        <Link to="/" className="org-back"><ArrowLeft size={17} /> {t('smriti_back')}</Link>
+        <Link to="/" state={{ restoreScroll: true }} className="org-back"><ArrowLeft size={17} /> {t('smriti_back')}</Link>
       </div>
     </header>
 
