@@ -45,10 +45,10 @@ export default function BhavadharaPage() {
 
   return <SubPageShell page={page} className="bd-page">
     <PageSlideshow fill="#a62f35" label={t('bd_title')} slides={[
-      { src: 'images/holy-trio.webp', alt: 'Sri Ramakrishna, Holy Mother Sri Sarada Devi and Swami Vivekananda' },
-      { src: 'images/deities/swami-vivekananda.webp', alt: 'Swami Vivekananda' },
-      { src: 'images/deities/sarada-devi.webp', alt: 'Holy Mother Sri Sarada Devi' },
-      { src: 'images/belur-math.webp', alt: 'Belur Math, headquarters of the Ramakrishna Math and Ramakrishna Mission' }
+      { src: 'images/holy-trio.webp', bg: '#a62f35', alt: 'Sri Ramakrishna, Holy Mother Sri Sarada Devi and Swami Vivekananda' },
+      { src: 'images/deities/swami-vivekananda.webp', bg: 'linear-gradient(to bottom, #7a7a8a 0%, #9b8c8d 12%, #b89889 25%, #a99086 37%, #bc927d 50%, #d49971 62%, #cc8c5a 75%, #5c1a1d 87%, #59181c 100%)', alt: 'Swami Vivekananda' },
+      { src: 'images/deities/sarada-devi.webp', bg: 'linear-gradient(to bottom, #7a7a8a 0%, #9b8c8d 12%, #b89789 25%, #a98f86 37%, #bc927d 50%, #d39a71 62%, #cc8c5a 75%, #5c1a1d 87%, #59181c 100%)', alt: 'Holy Mother Sri Sarada Devi' },
+      { src: 'images/belur-math.webp', bg: 'linear-gradient(to bottom, #353672 0%, #353b7d 15%, #3c4083 30%, #393e64 42%, #3a4058 52%, #2c3134 64%, #2e3139 76%, #485447 88%, #676c63 100%)', alt: 'Belur Math, headquarters of the Ramakrishna Math and Ramakrishna Mission' }
     ]}>
       <BhavadharaQuotes language={language} t={t} />
     </PageSlideshow>

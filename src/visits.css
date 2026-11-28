@@ -111,6 +111,14 @@
 .page-slide-dots button.active{background:#ffd66b;transform:scale(1.25)}
 @media (prefers-reduced-motion:reduce){.page-banner.framed .page-slides img{transition:none}}
 
+/* Each picture's own background colours fill the whole banner (one layer per picture, cross-fading with it) */
+.page-slide-bgs,.page-slide-bgs span{position:absolute;inset:0}
+.page-slide-bgs span{opacity:0;transition:opacity .9s ease}
+.page-slide-bgs span.active{opacity:1}
+.page-slideshow > :not(.page-slide-bgs){position:relative;z-index:1}
+.page-slideshow > .page-slide-arrow,.page-slideshow > .page-slide-dots{position:absolute;z-index:3}
+@media (prefers-reduced-motion:reduce){.page-slide-bgs span{transition:none}}
+
 /* Bhavadhara page: the saying sits inside the slideshow banner, beside the picture (below it on phones),
    on the same red as the picture background, so picture and saying share one banner */
 .page-slideshow.with-overlay{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);align-items:center;column-gap:clamp(12px,3vw,48px);padding:clamp(14px,2vw,28px) clamp(16px,4vw,64px)}
@@ -120,7 +128,7 @@
 .page-slideshow.with-overlay .page-slide-arrow.prev{left:clamp(4px,1vw,16px)}
 .page-slideshow.with-overlay .page-slide-arrow.next{right:clamp(4px,1vw,16px)}
 .page-slideshow.with-overlay .page-slide-dots{bottom:4px;right:auto;width:calc(55% - 8px)}
-.bd-quotes{position:relative;z-index:2;line-height:normal;text-align:start;color:#fff;padding:0 clamp(28px,3vw,56px) 0 0}
+.bd-quotes{position:relative;z-index:2;line-height:normal;text-align:start;color:#fff;margin-inline-end:clamp(28px,3vw,56px);padding:clamp(14px,1.6vw,24px) clamp(16px,2vw,28px);background:rgba(40,10,14,.38);border-radius:14px}
 .bd-quotes-title{margin:0 0 14px;font-family:'Playfair Display','Noto Serif Bengali',serif;font-size:clamp(14px,1.3vw,17px);font-weight:700;color:#ffd66b;letter-spacing:.3px;text-transform:none}
 .bd-quote{margin:0;animation:bd-quote-in .7s ease}
 .bd-quote blockquote{margin:0;padding:0;border:0;text-align:inherit;font-size:inherit}
@@ -141,6 +149,6 @@
   .page-slideshow.with-overlay .page-slides img{left:0;right:0;margin:auto}
   .page-slideshow.with-overlay .page-slide-arrow{top:calc(14px + min(39vw,170px))}
   .page-slideshow.with-overlay .page-slide-dots{bottom:auto;top:calc(20px + min(78vw,340px));width:auto;right:0}
-  .bd-quotes{text-align:center;padding:12px 8px 0}
+  .bd-quotes{text-align:center;margin:0;padding:12px 10px}
   .bd-quote-controls{justify-content:center}
 }

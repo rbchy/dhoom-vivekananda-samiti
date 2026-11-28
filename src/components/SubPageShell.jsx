@@ -70,6 +70,9 @@ export function PageSlideshow({ slides, fill, interval = 5000, label = 'Photos',
   return <figure className={`page-banner framed page-slideshow${children ? ' with-overlay' : ''}`} style={fill ? { background: fill } : undefined} aria-roledescription="carousel" aria-label={label}
     onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}
     onTouchStart={e => { touchX = e.touches[0].clientX }} onTouchEnd={e => { if (touchX === null) return; const dx = e.changedTouches[0].clientX - touchX; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); touchX = null }}>
+    {slides.some(slide => slide.bg) && <div className="page-slide-bgs" aria-hidden="true">
+      {slides.map((slide, i) => <span key={slide.src} className={i === index ? 'active' : ''} style={{ background: slide.bg || fill }} />)}
+    </div>}
     <div className="page-slides">
       {slides.map((slide, i) => <img key={slide.src} src={`${home}${slide.src}`} alt={slide.alt} className={i === index ? 'active' : ''} aria-hidden={i !== index} loading={i === 0 ? 'eager' : 'lazy'} />)}
     </div>
