@@ -45,9 +45,11 @@ test('what the scheduler prepares on which day', () => {
   assert.deepEqual(duePeriods('2026-11-23'), [])
 })
 
-test('the account book holds every kind of transaction, pending donations excluded', () => {
-  const ledger = buildLedger(DATA, NUMBERS)
-  assert.deepEqual(ledger.map(r => r.key).sort(), ['d-d0', 'd-d1', 'e-e0', 'e-e1', 'i-i1', 'i-i2', 's-ab12cd34'])
+test('the account book holds every kind of transaction; a waiting online donation shows at once as not verified', () => {
+  const ledger = buildLedger({ ...DATA, donations: [...DATA.donations, { id: 'dx', status: 'rejected', channel: 'online', donated_on: '2026-11-04', donor_name: 'X', amount: 5, currency: 'BDT', method: 'bkash' }] }, NUMBERS)
+  assert.deepEqual(ledger.map(r => r.key).sort(), ['d-d0', 'd-d1', 'd-d2', 'e-e0', 'e-e1', 'i-i1', 'i-i2', 's-ab12cd34'])
+  assert.equal(ledger.find(r => r.key === 'd-d2').verified, false)
+  assert.equal(ledger.find(r => r.key === 'd-d1').verified, true)
   assert.equal(ledger.find(r => r.key === 's-ab12cd34').number, 'DVS-MS-202611-AB12CD')
 })
 
@@ -58,9 +60,9 @@ test('statement: verified only, opening and closing balance', () => {
   assert.equal(bdt.totalIncome, 1500)       // 1000 + 200 + 300 (the unverified 50 is left out)
   assert.equal(bdt.totalExpense, 400)
   assert.equal(bdt.closing, 1500)
-  assert.equal(s.pending.length, 1)
+  assert.equal(s.pending.length, 2)          // the unchecked 50 and the waiting online donation of 999
   const all = summarize(buildLedger(DATA, NUMBERS), '2026-11-01', '2026-11-15', { verifiedOnly: false })
-  assert.equal(all.statements[0].totalIncome, 1550)
+  assert.equal(all.statements[0].totalIncome, 2549)
 })
 
 test('statement HTML and CSV carry the figures and the account book', () => {
