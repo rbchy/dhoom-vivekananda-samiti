@@ -55,8 +55,9 @@ export function PageBanner({ src = SAMITI_PHOTO, alt, framed = false, whole = fa
 // Several photos of the same kind taking turns across the top of a page (fade every few seconds).
 // Shown whole in the middle of a band of the colour `fill`, like PageBanner framed. Stops on hover or keyboard focus,
 // can be moved with the arrows or the dots, and does not move by itself for visitors who ask for reduced motion.
-export function PageSlideshow({ slides, fill, interval = 5000, label = 'Photos', children }) {
+export function PageSlideshow({ slides, fill, interval = 5000, label = 'Photos', children, onSlide }) {
   const [index, setIndex] = useState(0)
+  useEffect(() => { onSlide?.(index) }, [index])
   const [paused, setPaused] = useState(false)
   const count = slides.length
   const go = step => setIndex(i => (i + step + count) % count)

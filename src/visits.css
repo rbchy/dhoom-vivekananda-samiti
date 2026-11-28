@@ -2,7 +2,7 @@
 .hv-page,.bd-page{background:#fdf8f0;min-height:100vh;display:flex;flex-direction:column}
 .hv-page>main,.bd-page>main{flex:1}
 .hv-hero{background:linear-gradient(160deg,#4e1720 0%,#7a2430 55%,#a8451f 100%);color:#fff;padding:clamp(36px,6vw,76px) clamp(16px,5vw,80px)}
-.bd-hero{background:#a62f35}
+.bd-hero{background:#a62f35;transition:background-color .9s ease}
 .hv-hero-text{max-width:900px;margin:0 auto}
 .hv-kicker{display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(255,243,214,.92);color:#54121a;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
 .hv-hero h1{margin:14px 0 10px;font-family:'Playfair Display','Noto Serif Bengali',serif;font-size:clamp(30px,4.6vw,52px);line-height:1.15}
@@ -121,7 +121,7 @@
 
 /* Bhavadhara page: the saying sits inside the slideshow banner, beside the picture (below it on phones),
    on the same red as the picture background, so picture and saying share one banner */
-.page-slideshow.with-overlay{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);align-items:center;column-gap:clamp(12px,3vw,48px);padding:clamp(14px,2vw,28px) clamp(16px,4vw,64px)}
+.page-slideshow.with-overlay{--bg-h:100%;display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);align-items:center;column-gap:clamp(12px,3vw,48px);padding:0 clamp(16px,4vw,64px)}
 .page-slideshow.with-overlay .page-slides{height:clamp(300px,36vw,520px)}
 .page-slideshow.with-overlay .page-slides img{right:0;left:auto;margin:auto 0 auto auto}
 .page-slideshow.with-overlay .page-slide-arrow{top:50%}
@@ -144,11 +144,12 @@
 @keyframes bd-quote-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){.bd-quote{animation:none}}
 @media (max-width:760px){
-  .page-slideshow.with-overlay{grid-template-columns:1fr;row-gap:14px;padding:14px 12px 18px}
+  .page-slideshow.with-overlay{--bg-h:min(78vw,340px);grid-template-columns:1fr;row-gap:14px;padding:0 0 18px}
   .page-slideshow.with-overlay .page-slides{height:min(78vw,340px)}
   .page-slideshow.with-overlay .page-slides img{left:0;right:0;margin:auto}
-  .page-slideshow.with-overlay .page-slide-arrow{top:calc(14px + min(39vw,170px))}
-  .page-slideshow.with-overlay .page-slide-dots{bottom:auto;top:calc(20px + min(78vw,340px));width:auto;right:0}
+  .page-slideshow.with-overlay .page-slide-arrow{top:min(39vw,170px)}
+  .page-slideshow.with-overlay .page-slide-dots{bottom:auto;top:calc(min(78vw,340px) - 18px);width:auto;right:0}
+  .bd-quotes{margin:0 12px !important}
   .bd-quotes{text-align:center;margin:0;padding:12px 10px}
   .bd-quote-controls{justify-content:center}
 }
