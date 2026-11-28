@@ -12,6 +12,7 @@ import { NUMBERS } from '../../supabase/functions/finance-report/lib.js'
 import { describeDbError } from '../lib/dbErrors'
 import { downloadCsv } from '../lib/csv'
 import { BackToMainButton, ErrorSummary, FieldError, invalidProps } from '../components/FormHelpers'
+import FinanceHelp from './FinanceHelp'
 
 const CONFIG = {
   income: { table: 'income_entries', dateField: 'entry_date', numberField: 'receipt_no', partyField: 'received_from', prefix: 'DVS-INC', title: 'Other Income Entry / অন্যান্য আয়', numberLabel: 'Receipt No. / রসিদ নম্বর', partyLabel: 'Received From / কার কাছ থেকে' },
@@ -256,7 +257,7 @@ export default function FinanceManagement() {
 
   return <div className="events-management">
     <div className="tab-row" role="tablist">
-      {[['report', '📊 Ledger & Reports / খাতা ও হিসাব'], ['statement', '🧾 Income & Expenditure Statement / আয়-ব্যয় বিবরণী'], ['archive', '🗄️ Prepared statements / প্রস্তুত বিবরণী'], ['income', '➕ Add Income / আয়'], ['expense', '➖ Add Expense / খরচ'], ['heads', '🗂️ Heads / খাত']].map(([key, label]) =>
+      {[['report', '📊 Ledger & Reports / খাতা ও হিসাব'], ['statement', '🧾 Income & Expenditure Statement / আয়-ব্যয় বিবরণী'], ['archive', '🗄️ Prepared statements / প্রস্তুত বিবরণী'], ['income', '➕ Add Income / আয়'], ['expense', '➖ Add Expense / খরচ'], ['heads', '🗂️ Heads / খাত'], ['help', '❓ Help / সাহায্য']].map(([key, label]) =>
         <button key={key} type="button" role="tab" aria-selected={tab === key} className={tab === key ? 'tab active' : 'tab'} onClick={() => { setTab(key); if (key !== 'income' && key !== 'expense') setEditing(null) }}>{label}</button>)}
     </div>
     {message && <p className="event-message" role="status">{message}</p>}
@@ -275,6 +276,7 @@ export default function FinanceManagement() {
 
     {tab === 'statement' && <StatementPanel ledger={ledger} kind={period} start={start} end={end} onPrepared={() => setTab('archive')} />}
     {tab === 'archive' && <ReportsArchive />}
+    {tab === 'help' && <FinanceHelp />}
 
     {tab === 'report' && <>
 
