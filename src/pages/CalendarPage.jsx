@@ -7,6 +7,7 @@ import { supabase } from '../lib/supabaseClient'
 import { getInitialLanguage, getLanguage, saveLanguage, translate } from '../i18n'
 import '../org-page.css'
 import '../calendar.css'
+import BackToMenuButton from '../components/BackToMenuButton'
 
 const home = `${import.meta.env.BASE_URL}`
 const pick = (item, field, language) => (language === 'bn' ? item?.[`${field}_bn`] || item?.[`${field}_en`] : item?.[`${field}_en`] || item?.[`${field}_bn`]) || ''
@@ -175,6 +176,7 @@ export default function CalendarPage() {
       </section>
     </main>
 
+    <BackToMenuButton label={t('back_to_menu')} />
     <footer className="org-foot">© {new Date().getFullYear()} RbcTcsWorld <span>·</span> {t('rights')}</footer>
 
     {open && <Modal title={pick(open, 'title', language)} closeLabel={t('close')} onClose={() => setOpen(null)}>

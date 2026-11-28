@@ -7,6 +7,7 @@ import { supabase } from '../lib/supabaseClient'
 import { getInitialLanguage, getLanguage, saveLanguage, translate } from '../i18n'
 import { ACTIVITIES, ORGANISATIONS, pageOf, pagePath } from '../i18n-org'
 import '../org-page.css'
+import BackToMenuButton from '../components/BackToMenuButton'
 
 const ICONS = { temple: Landmark, clinic: Stethoscope, cremation: Flame, service: HeartHandshake }
 const home = `${import.meta.env.BASE_URL}`
@@ -169,6 +170,7 @@ export default function OrgPage() {
       </aside>
     </main>
 
+    <BackToMenuButton label={t('back_to_menu')} />
     <footer className="org-foot">© {new Date().getFullYear()} RbcTcsWorld <span>·</span> {t('rights')}</footer>
 
     {lightbox && <Modal title={pick(lightbox, 'title', language) || name} closeLabel={t('close')} onClose={() => setLightbox(null)}>

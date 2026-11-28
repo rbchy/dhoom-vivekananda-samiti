@@ -6,3 +6,5 @@
 @media(max-width:560px){.back-to-top span{display:none}.back-to-top{padding:13px;right:12px;bottom:12px}}
 @media(prefers-reduced-motion:reduce){.back-to-top{animation:none}}
 @media print{.back-to-top{display:none!important}}
+/* Back to Menu keeps its word on phones too, so it is clear where it goes */
+@media(max-width:560px){.back-to-menu{padding:11px 14px}.back-to-menu span{display:inline;font-size:14px}}

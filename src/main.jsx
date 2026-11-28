@@ -119,6 +119,16 @@ function pick(item, field, language) {
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+  // Arriving from another page's "Back to Menu" button: show the top of the page with the main menu ready
+  const arrived = useLocation()
+  useEffect(() => {
+    if (!arrived.state?.openMenu) return
+    window.scrollTo({ top: 0 })
+    setMenuOpen(true)
+    history.replaceState(null, '', window.location.pathname)
+    const first = document.querySelector('.nav .mn-trigger, .nav button, .nav a')
+    if (first) first.focus({ preventScroll: true })
+  }, [arrived.key])
   const [openForm, setOpenForm] = useState(null)
   const [language, setLanguage] = useState(getInitialLanguage)
   const [events, setEvents] = useState([])
@@ -421,7 +431,7 @@ function App() {
       </div>
       <p className="footer-copy">© {new Date().getFullYear()} RbcTcsWorld <span>·</span> {t('rights')}</p>
     </footer>
-    <BackToTopButton label={t('back_home')} />
+    <BackToTopButton label={t('back_to_menu')} />
     {bhajanAutoplay && <WelcomeBhajan url={setting('ticker_audio_url')} title={setting('bhajan_title')} t={t} />}
     <div className={mapOpen ? 'location-float open' : 'location-float'}>
       {mapOpen && <div className="location-panel" role="dialog" aria-label={t('map_title')}>

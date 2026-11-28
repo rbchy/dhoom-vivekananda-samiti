@@ -4,6 +4,7 @@ import { ArrowLeft } from 'lucide-react'
 import LanguageSwitcher from './LanguageSwitcher'
 import { getInitialLanguage, getLanguage, saveLanguage, translate } from '../i18n'
 import '../org-page.css'
+import BackToMenuButton from './BackToMenuButton'
 
 const home = `${import.meta.env.BASE_URL}`
 
@@ -33,6 +34,7 @@ export default function SubPageShell({ page, className = '', children }) {
       </div>
     </header>
     {children}
+    <BackToMenuButton label={t('back_to_menu')} />
     <footer className="org-foot">© {new Date().getFullYear()} RbcTcsWorld <span>·</span> {t('rights')}</footer>
   </div>
 }
