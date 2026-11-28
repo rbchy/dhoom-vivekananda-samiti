@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { supabase } from '../lib/supabaseClient'
 import { isStaffRole } from '../lib/staff'
 import { useNavigate } from 'react-router-dom'
@@ -13,6 +13,22 @@ export default function AdminLogin() {
   const [errors, setErrors] = useState({})
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
+  const [checking, setChecking] = useState(true)
+
+  // Already signed in on this browser (e.g. came back from the website): go straight to the dashboard
+  // instead of asking for the password again. Only "Logout" ends the session.
+  useEffect(() => {
+    let active = true
+    supabase.auth.getSession().then(async ({ data }) => {
+      const user = data?.session?.user
+      if (user) {
+        const { data: profile } = await supabase.from('admin_profiles').select('role').eq('user_id', user.id).maybeSingle()
+        if (active && profile && isStaffRole(profile.role)) { navigate('/admin/dashboard', { replace: true }); return }
+      }
+      if (active) setChecking(false)
+    }).catch(() => { if (active) setChecking(false) })
+    return () => { active = false }
+  }, [navigate])
 
   function validate() {
     const found = cleanErrors({
@@ -65,6 +81,8 @@ export default function AdminLogin() {
       setLoading(false)
     }
   }
+
+  if (checking) return <div className="admin-login-page"><p>Checking sign-in…</p></div>
 
   return (
     <div className="admin-login-page">
