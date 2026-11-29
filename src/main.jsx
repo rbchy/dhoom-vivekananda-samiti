@@ -379,7 +379,7 @@ function App() {
         </article>)}</div>
         <div className="join-box"><h3>{t('join_title')}</h3><p>{t('join_p')}</p><button type="button" className="donate-btn" onClick={() => setOpenForm('contact')}>{t('join_btn')}</button></div>
       </section>}
-      <section className="worship-section" id="worship"><span className="section-eyebrow">{t('worship_eyebrow')}</span><h2>{t('hours_title')}</h2><p>{t('worship_p')}</p>
+      <section className="worship-section" id="worship"><figure className="worship-banner"><img src={`${import.meta.env.BASE_URL}images/ramakrishna-mandir-watercolor.webp`} alt={t('brand_name')} width="1600" height="673" loading="lazy" /></figure><span className="section-eyebrow">{t('worship_eyebrow')}</span><h2>{t('hours_title')}</h2><p>{t('worship_p')}</p>
         {scheduleRows.length === 0 ? <p className="hours-empty">{t('hours_none')}</p> : <div className="hours-table-wrap">
           <table className="hours-table">
             <thead><tr><th scope="col">{t('hours_day')}</th><th scope="col"><Sunrise size={18} aria-hidden="true" /> {t('hours_morning')}</th><th scope="col"><Sunset size={18} aria-hidden="true" /> {t('hours_evening')}</th></tr></thead>
