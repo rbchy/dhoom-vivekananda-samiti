@@ -137,8 +137,10 @@
 .content-section .welcome-watercolor img{display:block;width:100%;height:auto;border-radius:0;box-shadow:none}
 
 /* The whole photo of the Samiti office and Community Clinic above "Support the Temple / মন্দিরের পাশে দাঁড়ান" */
-.donate-photo{margin:0 auto 26px;max-width:900px}
-.donate-photo img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 12px 30px rgba(71,43,25,.15)}
+.donate-section{overflow-x:clip}
+.donate-section>.donate-photo{width:100vw;max-width:none;margin:-65px calc(50% - 50vw) 30px}
+.donate-photo img{display:block;width:100%;height:clamp(220px,36vw,480px);object-fit:cover;object-position:center top;border-radius:0;box-shadow:none}
+@media(max-width:850px){.donate-section>.donate-photo{margin-top:-50px}}
 
 .welcome-office{grid-column:1/-1;margin:0 0 8px}
 .content-section .welcome-office img{display:block;width:100%;height:auto;aspect-ratio:1400/560;object-fit:cover;object-position:50% 45%;border-radius:8px;box-shadow:0 10px 28px rgba(60,30,20,.18)}
