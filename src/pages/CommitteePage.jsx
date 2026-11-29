@@ -51,7 +51,7 @@ export default function CommitteePage() {
   }
 
   return <SubPageShell page={page} className="cm-page">
-    <PageBanner alt={t('brand_name')} whole />
+    <PageBanner src="images/samiti-office-banner.webp" alt={t('brand_name')} position="center top" />
     <section className="hv-hero cm-hero">
       <div className="hv-hero-text">
         <span className="hv-kicker">{t('cm_kicker')}</span>

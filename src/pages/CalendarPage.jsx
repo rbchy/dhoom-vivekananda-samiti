@@ -7,7 +7,9 @@ import { supabase } from '../lib/supabaseClient'
 import { getInitialLanguage, getLanguage, saveLanguage, translate } from '../i18n'
 import '../org-page.css'
 import '../calendar.css'
+import '../visits.css'
 import BackToMenuButton from '../components/BackToMenuButton'
+import { PageBanner } from '../components/SubPageShell'
 
 const home = `${import.meta.env.BASE_URL}`
 const pick = (item, field, language) => (language === 'bn' ? item?.[`${field}_bn`] || item?.[`${field}_en`] : item?.[`${field}_en`] || item?.[`${field}_bn`]) || ''
@@ -111,6 +113,8 @@ export default function CalendarPage() {
         <Link to="/" state={{ restoreScroll: true }} className="org-back"><ArrowLeft size={17} /> {t('smriti_back')}</Link>
       </div>
     </header>
+
+    <PageBanner src="images/samiti-office-banner.webp" alt={t('brand_name')} position="center top" />
 
     <section className="cal-hero">
       <span className="section-eyebrow">{t('nav_puja')}</span>
