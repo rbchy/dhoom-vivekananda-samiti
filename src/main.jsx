@@ -329,7 +329,7 @@ function App() {
         </div>
       </div>
       <section className="feature-grid" aria-label={t('nav_about')}>{featureCards.map(({ key, href, Icon }) => <a href={href} className="feature-card" key={key}><span className="feature-icon"><Icon size={33} strokeWidth={1.55} /></span><h2>{t(`${key}_t`)}</h2><p>{t(`${key}_c`)}</p><span className="feature-action">{t(`${key}_a`)} <b>→</b></span></a>)}</section>
-      <section className="content-section welcome-section" id="about"><div><figure className="welcome-office"><img src={`${import.meta.env.BASE_URL}images/samiti-office-front.webp`} alt={t('brand_name')} width="1400" height="1054" loading="lazy" /></figure><span className="section-eyebrow">{t('welcome_eyebrow')}</span><h1>{t('welcome_title')}</h1><p>{t('welcome_p1')}</p>
+      <section className="content-section welcome-section" id="about"><figure className="welcome-office"><img src={`${import.meta.env.BASE_URL}images/samiti-office-front.webp`} alt={t('brand_name')} width="1400" height="1054" loading="lazy" /></figure><div><span className="section-eyebrow">{t('welcome_eyebrow')}</span><h1>{t('welcome_title')}</h1><p>{t('welcome_p1')}</p>
         {TRANSLATIONS[language]?.welcome_history && <p>{TRANSLATIONS[language].welcome_history}</p>}
         {TRANSLATIONS[language]?.welcome_heritage && <p>{TRANSLATIONS[language].welcome_heritage}</p>}
         <h3 className="acts-title">{t('acts_title')}</h3>
