@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Award, CalendarDays, Gift, HandHeart, MapPin } from 'lucide-react'
+import { Award, CalendarDays, Gift, HandCoins, HandHeart, LandPlot, MapPin } from 'lucide-react'
+import { FOUNDING_DONORS, FOUNDING_HEADING } from '../founding-donors'
 import SubPageShell, { pickText, useSubPage, PageBanner } from '../components/SubPageShell'
 import { localDigits } from '../components/StambhaPillar'
 import { supabase } from '../lib/supabaseClient'
@@ -40,6 +41,8 @@ export default function DonorsPage() {
       </div>
     </section>
 
+    <FoundingDonors language={language} locale={locale} />
+
     <main className="dn-main">
       {donors === undefined && <p className="hv-empty">{t('hv_loading')}</p>}
       {donors?.length === 0 && <p className="hv-empty">{t('dn_empty')}</p>}
@@ -48,6 +51,44 @@ export default function DonorsPage() {
       <div className="dn-cta"><Link to="/#donate" className="bd-add-btn"><HandHeart size={18} /> {t('dn_cta')}</Link></div>
     </main>
   </SubPageShell>
+}
+
+// The Samiti's land donors and financial donors, each list on its own light banner
+function FoundingDonors({ language, locale }) {
+  const pick = value => (language === 'bn' ? value.bn : value.en)
+  const icons = { land: LandPlot, money: HandCoins }
+  return <section className="fd-section" aria-labelledby="fd-title">
+    <div className="fd-head">
+      <span className="fd-kicker">{pick(FOUNDING_HEADING.kicker)}</span>
+      <h2 id="fd-title">{pick(FOUNDING_HEADING.title)}</h2>
+      <p>{pick(FOUNDING_HEADING.text)}</p>
+    </div>
+    <div className="fd-banners">
+      {FOUNDING_DONORS.map(group => {
+        const Icon = icons[group.id]
+        return <article key={group.id} className={`fd-banner fd-${group.id}`}>
+          <header>
+            <span className="fd-icon" aria-hidden="true"><Icon size={26} /></span>
+            <div>
+              <h3>{pick(group.title)}</h3>
+              {language !== 'bn' && <p className="fd-title-bn" lang="bn">{group.title.bn}</p>}
+            </div>
+          </header>
+          <p className="fd-text">{pick(group.text)}</p>
+          <ol className="fd-list">
+            {group.people.map((person, i) => <li key={person.en}>
+              <span className="fd-num">{localDigits(i + 1, locale)}</span>
+              <span className="fd-name">
+                <b>{pick(person)}</b>
+                {language !== 'bn' && <small lang="bn">{person.bn}</small>}
+                {person.place && <small className="fd-place"><MapPin size={13} /> {pick(person.place)}</small>}
+              </span>
+            </li>)}
+          </ol>
+        </article>
+      })}
+    </div>
+  </section>
 }
 
 function DonorCard({ donor, rank, featured = false, language, locale, t }) {
