@@ -50,3 +50,34 @@
 .cm-former details[open] summary{margin-bottom:14px}
 .cm-former .cm-grid{margin:0}
 @media(max-width:560px){.dn-card{flex-direction:column;align-items:center;text-align:center}.dn-line,.dn-facts{justify-content:center}.dn-grid{grid-template-columns:1fr}.dn-ribbon{left:50%;transform:translateX(-50%)}}
+
+/* Land donors and financial donors: two light, soft-coloured banners */
+.fd-section{max-width:1180px;width:100%;margin:0 auto;padding:clamp(30px,5vw,56px) clamp(16px,4vw,32px) 0}
+.fd-head{text-align:center;max-width:780px;margin:0 auto clamp(22px,3vw,34px)}
+.fd-kicker{display:inline-block;padding:4px 14px;border-radius:999px;background:#fbeed6;color:#8a5a14;font-size:13px;font-weight:700;letter-spacing:.3px}
+.fd-head h2{margin:12px 0 8px;font-family:'Playfair Display','Noto Serif Bengali',serif;font-size:clamp(24px,3.2vw,36px);color:#7a2430;line-height:1.3}
+.fd-head h2::after{content:'';display:block;width:90px;height:3px;margin:12px auto 0;background:linear-gradient(90deg,transparent,#c9963f,transparent)}
+.fd-head p{margin:0;color:#5e4a3c;line-height:1.7}
+.fd-banners{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,2.4vw,28px);align-items:start}
+.fd-banner{position:relative;overflow:hidden;padding:clamp(20px,2.6vw,32px);border-radius:16px;border:1px solid;box-shadow:0 10px 26px rgba(90,60,20,.08)}
+.fd-banner::before{content:'';position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.55)}
+.fd-land{background:linear-gradient(150deg,#f3f9ec 0%,#e6f2dc 55%,#fdf8ec 100%);border-color:#d6e6c6}
+.fd-money{background:linear-gradient(150deg,#fff8ea 0%,#fdecd2 55%,#fdf3f0 100%);border-color:#f0dcb6}
+.fd-banner header{position:relative;display:flex;align-items:center;gap:14px}
+.fd-icon{display:grid;place-items:center;flex:0 0 auto;width:54px;height:54px;border-radius:50%;background:#fff;box-shadow:0 4px 12px rgba(90,60,20,.12)}
+.fd-land .fd-icon{color:#4f7a2e}.fd-money .fd-icon{color:#a8701c}
+.fd-banner h3{margin:0;font-family:'Playfair Display','Noto Serif Bengali',serif;font-size:clamp(21px,2.2vw,27px);color:#7a2430}
+.fd-title-bn{margin:2px 0 0;color:#8a6a50;font-size:14px}
+.fd-text{position:relative;margin:14px 0 18px;color:#5b4636;line-height:1.7;font-size:15.5px}
+.fd-list{position:relative;list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.fd-money .fd-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fd-list li{display:flex;align-items:center;gap:12px;padding:10px 14px;background:rgba(255,255,255,.78);border:1px solid rgba(200,170,120,.28);border-radius:12px}
+.fd-num{display:grid;place-items:center;flex:0 0 auto;width:30px;height:30px;border-radius:50%;font-size:14px;font-weight:700;color:#fff}
+.fd-land .fd-num{background:#6e9a46}.fd-money .fd-num{background:#c08a2e}
+.fd-name{display:flex;flex-direction:column;min-width:0}
+.fd-name b{font-size:16.5px;color:#3d2a1e;font-weight:700}
+.fd-name small{color:#8a6a50;font-size:13px}
+.fd-place{display:inline-flex;align-items:center;gap:4px;margin-top:2px}
+.fd-money .fd-list li:first-child{grid-column:1/-1}
+@media(max-width:900px){.fd-banners{grid-template-columns:1fr}}
+@media(max-width:520px){.fd-money .fd-list{grid-template-columns:1fr}}
