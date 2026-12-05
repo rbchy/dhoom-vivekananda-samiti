@@ -81,3 +81,27 @@
 .fd-money .fd-list li:first-child{grid-column:1/-1}
 @media(max-width:900px){.fd-banners{grid-template-columns:1fr}}
 @media(max-width:520px){.fd-money .fd-list{grid-template-columns:1fr}}
+
+/* Earlier committees (1st–3rd) under the current committee: three light cards */
+.pc-section{margin-top:clamp(40px,6vw,64px)}
+.fd-kicker svg{vertical-align:-2px}
+.pc-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.2vw,26px);align-items:start}
+.pc-card{position:relative;overflow:hidden;padding:clamp(18px,2.2vw,26px);border-radius:16px;border:1px solid;box-shadow:0 10px 26px rgba(90,60,20,.08)}
+.pc-card::before{content:'';position:absolute;right:-50px;top:-50px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.55)}
+.pc-first{background:linear-gradient(155deg,#fff8ea 0%,#fbe9cc 60%,#fff6ee 100%);border-color:#efd6a8}
+.pc-second{background:linear-gradient(155deg,#fdf2f2 0%,#f8e0de 60%,#fff8f3 100%);border-color:#ecd0cc}
+.pc-third{background:linear-gradient(155deg,#eef6fb 0%,#dcecf6 60%,#f8fbf3 100%);border-color:#cfe0ec}
+.pc-card header{position:relative;margin-bottom:14px}
+.pc-badge{display:inline-block;padding:6px 16px;border-radius:999px;background:#7a2430;color:#fff;font-family:'Playfair Display','Noto Serif Bengali',serif;font-weight:700;font-size:17px;box-shadow:0 4px 10px rgba(122,36,48,.25)}
+.pc-note{margin:10px 0 0;color:#8a5a14;font-weight:700;font-size:14px;line-height:1.5}
+.pc-officers{position:relative;margin:0;display:grid;gap:8px}
+.pc-officers div{display:grid;grid-template-columns:minmax(92px,auto) 1fr;gap:10px;align-items:baseline;padding:9px 12px;background:rgba(255,255,255,.8);border:1px solid rgba(200,170,120,.25);border-radius:10px}
+.pc-officers dt{color:#8a5a14;font-weight:700;font-size:14px}
+.pc-officers dd{margin:0;color:#3d2a1e;font-weight:700;display:flex;flex-direction:column}
+.pc-officers dd small{color:#8a6a50;font-weight:500;font-size:12.5px}
+.pc-members-title{position:relative;margin:16px 0 8px;font-size:15px;color:#7a2430}
+.pc-members{position:relative;list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.pc-members li{display:flex;align-items:center;gap:10px;color:#3d2a1e}
+.pc-members span{display:grid;place-items:center;flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:#fff;border:1px solid #d9bf93;color:#8a5a14;font-size:12.5px;font-weight:700}
+@media(max-width:1000px){.pc-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.pc-list{grid-template-columns:1fr}}

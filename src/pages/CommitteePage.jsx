@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Mail, Phone, Users } from 'lucide-react'
+import { History, Mail, Phone, Users } from 'lucide-react'
+import { OFFICER_LABELS, PAST_COMMITTEES, PAST_COMMITTEES_HEADING } from '../past-committees'
 import SubPageShell, { pickText, useSubPage, PageBanner } from '../components/SubPageShell'
 import { localDigits } from '../components/StambhaPillar'
 import { supabase } from '../lib/supabaseClient'
@@ -75,6 +76,37 @@ export default function CommitteePage() {
           <ul className="cm-grid">{list.map(p => card(p, false))}</ul>
         </details>)}
       </section>}
+      {people !== undefined && <PastCommittees language={language} locale={locale} />}
     </main>
   </SubPageShell>
+}
+
+// The Samiti's earlier committees (1st, founded 1923, to 3rd), shown under the current committee
+function PastCommittees({ language, locale }) {
+  const pick = value => (language === 'bn' ? value.bn : value.en)
+  return <section className="pc-section" aria-labelledby="pc-title">
+    <div className="fd-head">
+      <span className="fd-kicker"><History size={14} /> {pick(PAST_COMMITTEES_HEADING.kicker)}</span>
+      <h2 id="pc-title">{pick(PAST_COMMITTEES_HEADING.title)}</h2>
+      <p>{pick(PAST_COMMITTEES_HEADING.text)}</p>
+    </div>
+    <ol className="pc-list">
+      {PAST_COMMITTEES.map(c => <li key={c.id} className={`pc-card pc-${c.id}`}>
+        <header>
+          <span className="pc-badge">{pick(c.label)}</span>
+          {c.note && <p className="pc-note">{pick(c.note)}</p>}
+        </header>
+        <dl className="pc-officers">
+          {c.officers.map(([post, person]) => <div key={post}>
+            <dt>{pick(OFFICER_LABELS[post])}</dt>
+            <dd>{pick(person)}{language !== 'bn' && <small lang="bn">{person.bn}</small>}</dd>
+          </div>)}
+        </dl>
+        <h3 className="pc-members-title">{pick(OFFICER_LABELS.members)}</h3>
+        <ol className="pc-members">
+          {c.members.map((m, i) => <li key={m.en}><span>{localDigits(i + 1, locale)}</span> {pick(m)}</li>)}
+        </ol>
+      </li>)}
+    </ol>
+  </section>
 }
