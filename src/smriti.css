@@ -24,10 +24,10 @@
 @media(prefers-reduced-motion:reduce){.stambha-flame,.stambha-glow{animation:none}}
 
 .smriti-wall{max-width:1180px;margin:0 auto;padding:clamp(30px,5vw,60px) clamp(16px,4vw,40px)}
-.smriti-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.smriti-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:24px}
 .smriti-plaque{position:relative;padding:26px 22px 22px;text-align:center;border-radius:14px;background:linear-gradient(160deg,#fffdf8 0,#f6efe2 100%);border:1px solid #e3d4b8;box-shadow:0 10px 26px rgba(90,40,20,.09),inset 0 0 0 6px #fffdf8,inset 0 0 0 7px #ead7a8}
-.smriti-medallion{width:96px;height:96px;margin:0 auto 14px;border-radius:50%;padding:4px;background:linear-gradient(135deg,#a8742a,#f2c86b,#a8742a)}
-.smriti-medallion img,.smriti-medallion span{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;object-fit:cover;background:#6d1822;color:#ffe3a6;font-family:'Playfair Display','Noto Serif Bengali',serif;font-size:32px;font-weight:700;border:3px solid #fffdf8}
+.smriti-medallion{width:clamp(150px,15vw,176px);height:clamp(150px,15vw,176px);margin:0 auto 16px;border-radius:50%;padding:5px;box-shadow:0 8px 22px rgba(90,40,20,.18);background:linear-gradient(135deg,#a8742a,#f2c86b,#a8742a)}
+.smriti-medallion img,.smriti-medallion span{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;object-fit:cover;background:#6d1822;color:#ffe3a6;font-family:'Playfair Display','Noto Serif Bengali',serif;font-size:52px;font-weight:700;border:4px solid #fffdf8}
 .smriti-plaque.late .smriti-medallion img{filter:grayscale(.35)}
 .smriti-late{position:absolute;top:14px;inset-inline-end:14px;display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;background:#fbefd9;color:#9a3a24;font-size:12px;font-weight:700}
 .smriti-plaque h2{margin:0 0 4px;font-family:'Playfair Display','Noto Serif Bengali',serif;font-size:21px;color:#2f2420}
