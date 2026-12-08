@@ -1,0 +1,124 @@
+# প্রতি সপ্তাহে Supabase-এর backup নিয়ে, পাসওয়ার্ড দিয়ে এনক্রিপ্ট করে
+# GitHub Actions artifact হিসেবে রাখা হয়:
+#   - ডাটাবেস: ৯০ দিন
+#   - Storage-এর ছবি/ফাইল: ২৮ দিন (জায়গা বাঁচাতে)
+name: Supabase Weekly Backup
+
+on:
+  schedule:
+    - cron: "23 7 * * 0"     # প্রতি রবিবার, UTC 07:23
+  workflow_dispatch:          # Actions ট্যাব থেকে হাতে চালানোর জন্য
+
+permissions:
+  contents: read
+
+env:
+  PG_MAJOR: "17"              # Supabase-এর Postgres version-এর সমান বা বড় হতে হবে
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: PostgreSQL client (pg_dump) ইনস্টল
+        run: |
+          set -euo pipefail
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc \
+            https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" \
+            | sudo tee /etc/apt/sources.list.d/pgdg.list > /dev/null
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq "postgresql-client-${PG_MAJOR}"
+          "/usr/lib/postgresql/${PG_MAJOR}/bin/pg_dump" --version
+
+      - name: ডাটাবেস dump নেওয়া
+        env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          set -euo pipefail
+          PGBIN="/usr/lib/postgresql/${PG_MAJOR}/bin"
+          STAMP=$(date -u +%Y-%m-%d)
+          mkdir -p backup
+
+          # ১) public schema: সব টেবিল, function, policy আর ডাটা (pg_restore দিয়ে ফেরানো যায়)
+          "$PGBIN/pg_dump" "$DB_URL" -n public --no-owner --no-privileges -Fc \
+            -f "backup/dvs_public_${STAMP}.dump"
+
+          # ২) একই জিনিস সাধারণ SQL হিসেবে (খুলে পড়া বা অন্য Postgres-এ চালানোর জন্য)
+          "$PGBIN/pg_dump" "$DB_URL" -n public --no-owner --no-privileges \
+            -f "backup/dvs_public_${STAMP}.sql"
+
+          # ৩) লগইন ইউজার (admin, accounts admin, secretary) — শুধু ডাটা
+          "$PGBIN/pg_dump" "$DB_URL" --data-only --no-owner --no-privileges \
+            -t auth.users -t auth.identities \
+            -f "backup/dvs_auth_users_${STAMP}.sql"
+
+          ls -lh backup
+          tar -czf "dvs_backup_${STAMP}.tar.gz" -C backup .
+          echo "STAMP=${STAMP}" >> "$GITHUB_ENV"
+
+      - name: Backup এনক্রিপ্ট করা (দাতাদের তথ্য সুরক্ষিত রাখতে)
+        env:
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          if [ -z "${BACKUP_PASSPHRASE}" ]; then
+            echo "BACKUP_PASSPHRASE secret সেট করা নেই"; exit 1
+          fi
+          printf '%s' "$BACKUP_PASSPHRASE" | gpg --batch --yes --pinentry-mode loopback \
+            --passphrase-fd 0 --symmetric --cipher-algo AES256 \
+            -o "dvs_backup_${STAMP}.tar.gz.gpg" "dvs_backup_${STAMP}.tar.gz"
+          rm -rf backup "dvs_backup_${STAMP}.tar.gz"
+          ls -lh dvs_backup_*.gpg
+
+      - name: Backup সংরক্ষণ (৯০ দিন)
+        uses: actions/upload-artifact@v4
+        with:
+          name: dvs-db-backup-${{ env.STAMP }}
+          path: dvs_backup_*.tar.gz.gpg
+          retention-days: 90
+          if-no-files-found: error
+
+  storage-backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: রেপো থেকে স্ক্রিপ্ট আনা
+        uses: actions/checkout@v4
+
+      - name: Storage bucket-এর সব ফাইল ডাউনলোড
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          # নির্দিষ্ট bucket চাইলে Variables-এ STORAGE_BUCKETS দিন (যেমন: gallery,file_upload)। খালি = সব bucket
+          STORAGE_BUCKETS: ${{ vars.STORAGE_BUCKETS }}
+          OUTPUT_DIR: storage_backup
+        run: |
+          set -euo pipefail
+          python3 -I scripts/backup_storage.py
+          STAMP=$(date -u +%Y-%m-%d)
+          tar -czf "dvs_storage_${STAMP}.tar.gz" -C storage_backup .
+          echo "STAMP=${STAMP}" >> "$GITHUB_ENV"
+
+      - name: Storage backup এনক্রিপ্ট করা
+        env:
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          if [ -z "${BACKUP_PASSPHRASE}" ]; then
+            echo "BACKUP_PASSPHRASE secret সেট করা নেই"; exit 1
+          fi
+          printf '%s' "$BACKUP_PASSPHRASE" | gpg --batch --yes --pinentry-mode loopback \
+            --passphrase-fd 0 --symmetric --cipher-algo AES256 \
+            -o "dvs_storage_${STAMP}.tar.gz.gpg" "dvs_storage_${STAMP}.tar.gz"
+          rm -rf storage_backup "dvs_storage_${STAMP}.tar.gz"
+          ls -lh dvs_storage_*.gpg
+
+      - name: Storage backup সংরক্ষণ (২৮ দিন)
+        uses: actions/upload-artifact@v4
+        with:
+          name: dvs-storage-backup-${{ env.STAMP }}
+          path: dvs_storage_*.tar.gz.gpg
+          retention-days: 28
+          if-no-files-found: error
