@@ -64,3 +64,31 @@
 /* never taller than the photo's real height in pixels */
 .slideshow{height:clamp(300px,min(calc(100vw / var(--ratio)),var(--photo-h,9999px)),min(82vh,780px))}
 @media(max-width:560px){.slideshow{height:clamp(240px,min(calc(100vw / var(--ratio)),var(--photo-h,9999px)),72vh)}}
+
+/* Sayings (bani) on the left and right of every photo, over the soft blurred background.
+   On wide screens the photo keeps the middle 62% so there is always room at both sides;
+   on smaller screens the photo uses the full width and the sayings are not shown. */
+.slide-bani{display:none}
+@media(min-width:1100px){
+  .slideshow{--share:.62;height:clamp(340px,min(calc(100vw * var(--share) / var(--ratio)),var(--photo-h,9999px)),min(82vh,780px))}
+  .slide img{width:calc(100% * var(--share));left:0;right:0}
+  .slide-bani{
+    position:absolute;top:0;bottom:0;z-index:2;display:flex;flex-direction:column;justify-content:center;
+    width:calc(50% * (1 - var(--share)) - 56px);margin:0;padding:0 8px;
+    color:#fff6e2;text-align:center;text-shadow:0 2px 10px rgba(0,0,0,.65);
+    font-family:'Playfair Display','Noto Serif Bengali','Kohinoor Bangla','Bangla Sangam MN',serif;
+  }
+  .slide-bani-left{left:28px}
+  .slide-bani-right{right:28px}
+  .slide-bani p{margin:0;font-size:clamp(16px,1.35vw,23px);line-height:1.55;font-style:italic}
+  .slide-bani[lang="bn"] p,.slide-bani[lang="hi"] p{font-style:normal;line-height:1.7}
+  .bani-mark{display:block;font-size:clamp(46px,4vw,70px);line-height:.6;color:#f2c063;opacity:.9;margin-bottom:6px}
+  .bani-by{display:block;margin-top:14px;font-size:clamp(13px,1vw,15px);font-style:normal;letter-spacing:.4px;color:#f2c063}
+  .bani-by::before{content:'';display:block;width:46px;height:2px;margin:0 auto 10px;background:linear-gradient(90deg,transparent,#f2c063,transparent)}
+  /* the saying rises gently into place when its photo appears */
+  .slide .slide-bani{opacity:0;transform:translateY(14px);transition:opacity 1.2s ease .5s,transform 1.4s ease .5s}
+  .slide.active .slide-bani{opacity:1;transform:none}
+  .slide-nav.prev{left:calc(50% * (1 - var(--share)) + 10px)}.slide-nav.next{right:calc(50% * (1 - var(--share)) + 10px)}
+  .slide-play{right:calc(50% * (1 - var(--share)) + 10px)}
+}
+@media(min-width:1100px) and (prefers-reduced-motion:reduce){.slide .slide-bani{transition:none;transform:none}}

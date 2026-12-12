@@ -347,7 +347,7 @@ function App() {
           <Link to="/smriti-stambha" className="smriti-back">{t('smriti_btn')} <ArrowRight size={17} /></Link>
         </div>
       </section>}
-      <PhotoSlideshow photos={gallery} t={t} getTitle={item => pick(item, 'title', language) || t('gallery_title')} getOrg={item => (item.organisation ? orgName(item.organisation) : '')} />
+      <PhotoSlideshow photos={gallery} t={t} language={language} getTitle={item => pick(item, 'title', language) || t('gallery_title')} getOrg={item => (item.organisation ? orgName(item.organisation) : '')} />
       <section className="org-section" id="organisations">
         <span className="section-eyebrow">{t('orgs_eyebrow')}</span><h2>{t('orgs_title')}</h2><p className="org-intro">{t('orgs_p')}</p>
         <div className="org-grid">{ORGANISATIONS.map(org => { const Icon = ORG_ICONS[org.type] || Landmark; const photos = orgPhotos(org.id); return <article className={`org-card org-${org.type}`} id={`org-${org.id}`} key={org.id}>
