@@ -10,7 +10,7 @@ export const FOUNDING_DONORS = [
     people: [
       { bn: 'মনোজ কুমার দত্ত', en: 'Monoj Kumar Dutta' },
       { bn: 'পিযুষ কুমার দত্ত', en: 'Piyush Kumar Dutta' },
-      { bn: 'দুলাল কান্তি নাথ', en: 'Dulal Kanti Nath' }
+      { bn: 'অধ্যাপক দুলাল কান্তি নাথ', en: 'Professor Dulal Kanti Nath' }
     ]
   },
   {
@@ -21,7 +21,7 @@ export const FOUNDING_DONORS = [
       en: 'Their generous gifts of money have carried forward the building of the temples, the daily worship and the service work of the Samiti, which remembers them with respect and gratitude.'
     },
     people: [
-      { bn: 'ডাঃ বিনয় কৃষ্ণ নাথ', en: 'Dr. Binoy Krishna Nath', place: { bn: 'নিজামপুর, চট্টগ্রাম, বাংলাদেশ', en: 'Nizampur, Chattogram, Bangladesh' } },
+      { bn: 'বাবু বিনয় কৃষ্ণ নাথ', en: 'Babu Binoy Krishna Nath', place: { bn: 'নিজামপুর, চট্টগ্রাম, বাংলাদেশ', en: 'Nizampur, Chattogram, Bangladesh' } },
       { bn: 'বিনোদ বন্ধু ভৌমিক', en: 'Binod Bandhu Bhowmik' },
       { bn: 'নারায়ন নাথ', en: 'Narayan Nath' },
       { bn: 'দুলাল নাথ', en: 'Dulal Nath' },

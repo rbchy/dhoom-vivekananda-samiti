@@ -27,6 +27,8 @@ import StaffManagement from "./StaffManagement";
 import { STAFF_ROLES, REQUEST_SENT_EVENT, fetchStaffRole, setCurrentStaffRole } from "../lib/staff";
 import "./AdminDashboard.css";
 import BackToTopButton from "../components/BackToTopButton";
+import FormWorkspace from "../components/FormWorkspace";
+import { PANEL_HELP } from "./adminHelp";
 
 // Which dashboard sections each role sees.
 const CONTENT_PANELS = ["temple", "events", "gallery", "announcements", "catalog", "worship", "info", "highlights", "smriti", "visits", "bhavadhara", "officials", "donorboard"];
@@ -36,6 +38,60 @@ const PANELS_BY_ROLE = {
   accounts_admin: [...ACCOUNTS_PANELS, "approvals"],
   secretary: [...CONTENT_PANELS, ...ACCOUNTS_PANELS, "myrequests"],
 };
+
+// Each section: icon, title, short description and the component that holds its form.
+const PANELS = {
+  temple: { icon: "🏛️", title: "Temple Content Management / মন্দিরের বিষয়বস্তু", desc: "Update temple information in English and Bengali.", Component: TempleContent, id: "temple-content" },
+  events: { icon: "📅", title: "Events Management / অনুষ্ঠান", desc: "Create, update, publish, and delete temple events.", Component: EventsManagement, id: "events-management" },
+  gallery: { icon: "🖼️", title: "Gallery Management / ছবির গ্যালারি", desc: "Add, edit, publish, and delete gallery images.", Component: GalleryManagement, id: "gallery-management" },
+  announcements: { icon: "📢", title: "Announcements Management / ঘোষণা", desc: "Create and publish important temple notices.", Component: AnnouncementsManagement, id: "announcements-management" },
+  catalog: { icon: "📋", title: "Yearly Event List / বার্ষিক অনুষ্ঠান-তালিকা", desc: "Add, edit or hide the event names that appear in the Events form.", Component: EventCatalogManagement, id: "event-catalog-management" },
+  donations: { icon: "💰", title: "Donations / দান", desc: "Record donations received at the office and verify online donations.", Component: DonationsManagement, id: "donations-management" },
+  subscriptions: { icon: "🔁", title: "Monthly Subscriptions / মাসিক চাঁদা", desc: "Approve subscribers and record each month's payment.", Component: SubscriptionsManagement, id: "subscriptions-management" },
+  worship: { icon: "🕉️", title: "Worship Schedule / পূজার সময়সূচি", desc: "Daily and weekly worship times shown on the website.", Component: WorshipScheduleManagement, id: "worship-management" },
+  finance: { icon: "📊", title: "Income & Expenditure / আয়-ব্যয়", desc: "Every taka and dollar in one ledger: donations, subscriptions, other income and expenses.", Component: FinanceManagement, id: "finance-management" },
+  info: { icon: "📇", title: "Temple Info & Contacts / মন্দিরের তথ্য", desc: "Address, phone, email, Panjika link and committee contacts.", Component: TempleInfoManagement, id: "info-management" },
+  highlights: { icon: "🪔", title: "Mission & Deities / লক্ষ্য ও দেবদেবী", desc: "Cards shown in the About part of the website.", Component: HighlightsManagement, id: "highlights-management" },
+  smriti: { icon: "🕯️", title: "Smriti Stambha / স্মৃতিস্তম্ভ", desc: "Add the founders of the Samiti — the people who gave their time and dedication to build it. / সমিতির প্রতিষ্ঠাতাদের নাম যোগ করুন।", Component: SmritiStambhaManagement, id: "smriti-management" },
+  visits: { icon: "🙏", title: "Holy Visits / পুণ্য আগমন", desc: "Visits of senior monks of the Ramakrishna Order, and the memories disciples and devotees send from the website.", Component: VisitsManagement, id: "visits-management" },
+  bhavadhara: { icon: "🌏", title: "Bhavadhara Directory / বিশ্বজুড়ে ভাবধারা", desc: "Organisations sent from the website wait here for approval; you can also add them directly.", Component: BhavadharaManagement, id: "bhavadhara-management" },
+  officials: { icon: "👥", title: "Samiti Committee / সমিতির কমিটি", desc: "Officials and executive members shown on the website's committee page.", Component: OfficialsManagement, id: "officials-management" },
+  donorboard: { icon: "🏅", title: "Honoured Donors / দাতা সম্মাননা", desc: "The honour board of major donors, shown only with the donor's consent.", Component: DonorHonoursManagement, id: "donor-honours-management" },
+  messages: { icon: "✉️", title: "Messages / বার্তা", desc: "Messages sent from the website contact form.", Component: MessagesManagement, id: "messages-management" },
+  approvals: { icon: "✅", title: "Approvals / অনুমোদন", desc: role => `${role === "accounts_admin" ? "Accounts changes requested by the secretary." : "Website content changes requested by the secretary."} Check the details, then approve or reject.`, Component: ApprovalsManagement, id: "approvals-management", allow: role => role !== "secretary" },
+  myrequests: { icon: "📨", title: "My Requests / আমার অনুরোধ", desc: "Every change you sent, and whether it was approved.", Component: MyRequests, id: "my-requests", allow: role => role === "secretary" },
+  staff: { icon: "👥", title: "Staff & Roles / কর্মী ও ভূমিকা", desc: "Main Admin, Accounts Admin or Secretary.", Component: StaffManagement, id: "staff-management", allow: role => role === "admin" },
+};
+
+// Dashboard menu: one table, one row per group of sections.
+const MENU_ITEMS = {
+  temple: ["🏛️", "Temple Content", "মন্দিরের বিষয়বস্তু", "Update temple information"],
+  events: ["📅", "Events", "অনুষ্ঠান", "Add, edit, publish and delete events"],
+  catalog: ["📋", "Yearly Event List", "বার্ষিক তালিকা", "Names used in the Events drop-down"],
+  gallery: ["🖼️", "Gallery", "গ্যালারি", "Manage gallery images"],
+  announcements: ["📢", "Announcements", "ঘোষণা", "Manage temple notices"],
+  worship: ["🕉️", "Worship Schedule", "পূজার সময়সূচি", "Daily / weekly worship and temple hours"],
+  info: ["📇", "Temple Info & Contacts", "মন্দিরের তথ্য", "Banner message, address, Panjika, committee"],
+  highlights: ["🪔", "Mission & Deities", "লক্ষ্য ও দেবদেবী", "About section cards"],
+  smriti: ["🕯️", "Smriti Stambha", "স্মৃতিস্তম্ভ", "Founders of the Samiti"],
+  visits: ["🙏", "Holy Visits", "পুণ্য আগমন", "Visits of senior monks, devotees' memories"],
+  bhavadhara: ["🌏", "Bhavadhara", "ভাবধারা", "Ramakrishna–Vivekananda organisations worldwide"],
+  officials: ["👥", "Samiti Committee", "সমিতির কমিটি", "Officials and members with photo and term"],
+  donorboard: ["🏅", "Honoured Donors", "দাতা সম্মাননা", "Honour board of major donors (with consent)"],
+  donations: ["💰", "Donations", "দান", "Office entry, verify online donations"],
+  subscriptions: ["🔁", "Monthly Subscriptions", "মাসিক চাঁদা", "Subscribers and monthly payments"],
+  finance: ["📊", "Income & Expenditure", "আয়-ব্যয়", "Ledger, expenses, reports"],
+  messages: ["✉️", "Messages", "বার্তা", "Messages from the website"],
+  approvals: ["✅", "Approvals", "অনুমোদন", "Approve or reject the secretary's requests"],
+  myrequests: ["📨", "My Requests", "আমার অনুরোধ", "Changes you sent for approval"],
+  staff: ["🧑‍💼", "Staff & Roles", "কর্মী ও ভূমিকা", "Who can use this panel, and how"],
+};
+const MENU_GROUPS = [
+  { key: "site", label: "Website", bn: "ওয়েবসাইট", items: ["temple", "events", "catalog", "gallery", "announcements", "worship", "info", "highlights"] },
+  { key: "heritage", label: "Samiti & Heritage", bn: "সমিতি ও ঐতিহ্য", items: ["smriti", "visits", "bhavadhara", "officials", "donorboard"] },
+  { key: "accounts", label: "Accounts", bn: "হিসাব", items: ["donations", "subscriptions", "finance"] },
+  { key: "admin", label: "Administration", bn: "প্রশাসন", items: ["messages", "approvals", "myrequests", "staff"] },
+];
 
 const AdminDashboard = () => {
   const navigate = useNavigate();
@@ -47,6 +103,7 @@ const AdminDashboard = () => {
   useEffect(() => {
     function backToMenu() {
       setActivePanel(null);
+      window.scrollTo({ top: 0 });
       requestAnimationFrame(() => document.getElementById("admin-menu")?.scrollIntoView({ behavior: "smooth", block: "start" }));
     }
     window.addEventListener("admin:back-to-menu", backToMenu);
@@ -134,6 +191,12 @@ const AdminDashboard = () => {
     }
   };
 
+  const panel = activePanel && PANELS[activePanel];
+  const openPanel = panel && (!panel.allow || panel.allow(role)) && (PANELS_BY_ROLE[role] || []).includes(activePanel)
+    ? { key: activePanel, ...panel, help: PANEL_HELP[activePanel] || [] }
+    : null;
+  const closePanel = () => window.dispatchEvent(new Event("admin:back-to-menu"));
+
   // Loading screen
   if (loading) {
     return (
@@ -150,7 +213,7 @@ const AdminDashboard = () => {
   }
 
   return (
-    <div className="admin-dashboard">
+    <div className={openPanel ? "admin-dashboard has-workspace" : "admin-dashboard"} style={{ "--fw-bg": `url("${import.meta.env.BASE_URL}images/ramakrishna-mandir-watercolor.webp")` }}>
 
       {/* Dashboard Header */}
       <header className="admin-dashboard-header">
@@ -188,49 +251,40 @@ const AdminDashboard = () => {
 
       </header>
 
-      {/* Dashboard Welcome */}
-      <section className="admin-welcome">
-        <h2>Welcome to Temple Admin Panel</h2>
-        <p>
-          Manage temple information, events, gallery images,
-          and announcements from one place.
-        </p>
-      </section>
-
       {role === "secretary" && <p className="role-banner" role="note">Secretary mode: every add, edit or delete is sent for approval — content to the Main Admin, accounts to the Accounts Admin. Track them in “My Requests”. / আপনার সব পরিবর্তন অনুমোদনের জন্য যাবে।</p>}
       {role === "admin" && <p className="role-banner" role="note">Accounts sections (Donations, Subscriptions, Income &amp; Expenditure) are view-only for the Main Admin; the Accounts Admin keeps them. / হিসাব শুধু দেখার জন্য।</p>}
       {notice && <p className="role-notice" role="status">{notice}</p>}
 
-      <section className="admin-management-selector" id="admin-menu" aria-label="Management sections">
-        {[['temple', '🏛️ Temple Content', 'Update temple information'], ['events', '📅 Events', 'Add, edit, publish, and delete events'], ['gallery', '🖼️ Gallery', 'Manage gallery images'], ['announcements', '📢 Announcements', 'Manage temple notices'], ['catalog', '📋 Yearly Event List', 'Names used in the Events drop-down'], ['donations', '💰 Donations', 'Office entry, verify online donations'], ['subscriptions', '🔁 Monthly Subscriptions', 'Subscribers and monthly payments'], ['worship', '🕉️ Worship Schedule', 'Daily / weekly worship and temple hours'], ['finance', '📊 Income & Expenditure', 'Ledger, expenses, reports'], ['info', '📇 Temple Info & Contacts', 'Banner message, address, Panjika, committee'], ['highlights', '🪔 Mission & Deities', 'About section cards'], ['smriti', '🕯️ Smriti Stambha / স্মৃতিস্তম্ভ', 'Founders of the Samiti'], ['visits', '🙏 Holy Visits / পুণ্য আগমন', 'Visits of senior monks and the memories of devotees'], ['bhavadhara', '🌏 Bhavadhara / ভাবধারা', 'Ramakrishna–Vivekananda organisations worldwide'], ['officials', '👥 Samiti Committee / সমিতির কমিটি', 'Officials and members with photo and term'], ['donorboard', '🏅 Honoured Donors / দাতা সম্মাননা', 'Honour board of major donors (with their consent)'], ['messages', '✉️ Messages', 'Messages from the website'], ['approvals', '✅ Approvals / অনুমোদন', 'Approve or reject requests from the secretary'], ['myrequests', '📨 My Requests / আমার অনুরোধ', 'Changes you sent for approval'], ['staff', '👥 Staff & Roles / কর্মী ও ভূমিকা', 'Who can use this panel, and how']].filter(([key]) => (PANELS_BY_ROLE[role] || []).includes(key)).map(([key, label, description]) => <button type="button" className={activePanel === key ? 'management-selector-btn active' : 'management-selector-btn'} onClick={() => setActivePanel(activePanel === key ? null : key)} key={key} aria-expanded={activePanel === key}><strong>{label}</strong><span>{description}</span></button>)}
-      </section>
+      {!openPanel && <section className="admin-menu" id="admin-menu" aria-label="Management sections">
+        <p className="admin-menu-hint">Choose a section to open it / কাজের অংশটি বেছে নিন</p>
+        <table className="admin-menu-table">
+          <tbody>
+            {MENU_GROUPS.map(group => ({ ...group, items: group.items.filter(key => (PANELS_BY_ROLE[role] || []).includes(key)) })).filter(group => group.items.length).map(group => (
+              <tr key={group.key} className={`menu-group-${group.key}`}>
+                <th scope="row"><span>{group.label}</span><small>{group.bn}</small></th>
+                <td>
+                  <div className="admin-menu-grid">
+                    {group.items.map(key => {
+                      const [icon, label, bn, description] = MENU_ITEMS[key];
+                      return <button type="button" key={key} className={activePanel === key ? "menu-tile active" : "menu-tile"} onClick={() => setActivePanel(activePanel === key ? null : key)} aria-expanded={activePanel === key} title={description}>
+                        <span className="menu-tile-icon" aria-hidden="true">{icon}</span>
+                        <span className="menu-tile-text"><strong>{label}</strong><small>{bn}</small></span>
+                      </button>;
+                    })}
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>}
 
-      {activePanel === 'temple' && <section className="admin-dashboard-section" id="temple-content"><div className="admin-section-heading"><h2>🏛️ Temple Content Management</h2><p>Update temple information in English and Bengali.</p></div><TempleContent /></section>}
-      {activePanel === 'events' && <section className="admin-dashboard-section" id="events-management"><div className="admin-section-heading"><h2>📅 Events Management</h2><p>Create, update, publish, and delete temple events.</p></div><EventsManagement /></section>}
-      {activePanel === 'gallery' && <section className="admin-dashboard-section" id="gallery-management"><div className="admin-section-heading"><h2>🖼️ Gallery Management</h2><p>Add, edit, publish, and delete gallery images.</p></div><GalleryManagement /></section>}
-      {activePanel === 'announcements' && <section className="admin-dashboard-section" id="announcements-management"><div className="admin-section-heading"><h2>📢 Announcements Management</h2><p>Create and publish important temple notices.</p></div><AnnouncementsManagement /></section>}
-
-      {activePanel === 'catalog' && <section className="admin-dashboard-section" id="event-catalog-management"><div className="admin-section-heading"><h2>📋 Yearly Event List / বার্ষিক অনুষ্ঠান-তালিকা</h2><p>Add, edit or hide the event names that appear in the Events form.</p></div><EventCatalogManagement /></section>}
-      {activePanel === 'donations' && <section className="admin-dashboard-section" id="donations-management"><div className="admin-section-heading"><h2>💰 Donations / দান</h2><p>Record donations received at the office and verify online donations.</p></div><DonationsManagement /></section>}
-      {activePanel === 'subscriptions' && <section className="admin-dashboard-section" id="subscriptions-management"><div className="admin-section-heading"><h2>🔁 Monthly Subscriptions / মাসিক চাঁদা</h2><p>Approve subscribers and record each month's payment.</p></div><SubscriptionsManagement /></section>}
-
-      {activePanel === 'worship' && <section className="admin-dashboard-section" id="worship-management"><div className="admin-section-heading"><h2>🕉️ Worship Schedule / পূজার সময়সূচি</h2><p>Daily and weekly worship times shown on the website.</p></div><WorshipScheduleManagement /></section>}
-      {activePanel === 'finance' && <section className="admin-dashboard-section" id="finance-management"><div className="admin-section-heading"><h2>📊 Income & Expenditure / আয়-ব্যয়</h2><p>Every taka and dollar in one ledger: donations, subscriptions, other income and expenses.</p></div><FinanceManagement /></section>}
-      {activePanel === 'info' && <section className="admin-dashboard-section" id="info-management"><div className="admin-section-heading"><h2>📇 Temple Info & Contacts / মন্দিরের তথ্য</h2><p>Address, phone, email, Panjika link and committee contacts.</p></div><TempleInfoManagement /></section>}
-      {activePanel === 'highlights' && <section className="admin-dashboard-section" id="highlights-management"><div className="admin-section-heading"><h2>🪔 Mission & Deities / লক্ষ্য ও দেবদেবী</h2><p>Cards shown in the About part of the website.</p></div><HighlightsManagement /></section>}
-      {activePanel === 'smriti' && <section className="admin-dashboard-section" id="smriti-management"><div className="admin-section-heading"><h2>🕯️ Smriti Stambha / স্মৃতিস্তম্ভ</h2><p>Add the founders of the Samiti — the people who gave their time and dedication to build it. / সমিতির প্রতিষ্ঠাতাদের নাম যোগ করুন।</p></div><SmritiStambhaManagement /></section>}
-      {activePanel === 'visits' && <section className="admin-dashboard-section" id="visits-management"><div className="admin-section-heading"><h2>🙏 Holy Visits / পুণ্য আগমন</h2><p>Visits of senior monks of the Ramakrishna Order, and the memories disciples and devotees send from the website.</p></div><VisitsManagement /></section>}
-      {activePanel === 'bhavadhara' && <section className="admin-dashboard-section" id="bhavadhara-management"><div className="admin-section-heading"><h2>🌏 Bhavadhara Directory / বিশ্বজুড়ে ভাবধারা</h2><p>Organisations sent from the website wait here for approval; you can also add them directly.</p></div><BhavadharaManagement /></section>}
-      {activePanel === 'officials' && <section className="admin-dashboard-section" id="officials-management"><div className="admin-section-heading"><h2>👥 Samiti Committee / সমিতির কমিটি</h2><p>Officials and executive members shown on the website's committee page.</p></div><OfficialsManagement /></section>}
-      {activePanel === 'donorboard' && <section className="admin-dashboard-section" id="donor-honours-management"><div className="admin-section-heading"><h2>🏅 Honoured Donors / দাতা সম্মাননা</h2><p>The honour board of major donors, shown only with the donor's consent.</p></div><DonorHonoursManagement /></section>}
-      {activePanel === 'messages' && <section className="admin-dashboard-section" id="messages-management"><div className="admin-section-heading"><h2>✉️ Messages / বার্তা</h2><p>Messages sent from the website contact form.</p></div><MessagesManagement /></section>}
-
-      {activePanel === 'approvals' && role !== 'secretary' && <section className="admin-dashboard-section" id="approvals-management"><div className="admin-section-heading"><h2>✅ Approvals / অনুমোদন</h2><p>{role === 'accounts_admin' ? 'Accounts changes requested by the secretary.' : 'Website content changes requested by the secretary.'} Check the details, then approve or reject.</p></div><ApprovalsManagement /></section>}
-      {activePanel === 'myrequests' && role === 'secretary' && <section className="admin-dashboard-section" id="my-requests"><div className="admin-section-heading"><h2>📨 My Requests / আমার অনুরোধ</h2><p>Every change you sent, and whether it was approved.</p></div><MyRequests /></section>}
-      {activePanel === 'staff' && role === 'admin' && <section className="admin-dashboard-section" id="staff-management"><div className="admin-section-heading"><h2>👥 Staff &amp; Roles / কর্মী ও ভূমিকা</h2><p>Main Admin, Accounts Admin or Secretary.</p></div><StaffManagement /></section>}
+      {openPanel && <FormWorkspace key={openPanel.key} id={openPanel.id} icon={openPanel.icon} title={openPanel.title} subtitle={typeof openPanel.desc === 'function' ? openPanel.desc(role) : openPanel.desc} help={openPanel.help} onExit={closePanel}>
+        <openPanel.Component />
+      </FormWorkspace>}
 
       {/* Back to the dashboard menu (keeps the open form and its unsaved text) */}
-      <BackToTopButton label="Dashboard menu" targetId="admin-menu" showAfter={400} />
+      <BackToTopButton label={openPanel ? "Top / উপরে" : "Dashboard menu"} targetId={openPanel ? openPanel.id : "admin-menu"} showAfter={400} />
 
       {/* Dashboard Footer */}
       <footer className="admin-dashboard-footer">

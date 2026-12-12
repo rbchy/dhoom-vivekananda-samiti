@@ -9,7 +9,7 @@ export const OFFICIAL_POSITIONS = [
   { id: 'joint_secretary', order: 40, en: 'Joint Secretary', bn: 'যুগ্ম সম্পাদক' },
   { id: 'assistant_secretary', order: 42, en: 'Assistant Secretary', bn: 'সহ-সম্পাদক' },
   { id: 'organising_secretary', order: 45, en: 'Organising Secretary', bn: 'সাংগঠনিক সম্পাদক' },
-  { id: 'treasurer', order: 50, en: 'Treasurer', bn: 'কোষাধ্যক্ষ' },
+  { id: 'treasurer', order: 35, en: 'Treasurer', bn: 'কোষাধ্যক্ষ' },
   { id: 'office_secretary', order: 60, en: 'Office Secretary', bn: 'দপ্তর সম্পাদক' },
   { id: 'cultural_secretary', order: 65, en: 'Cultural Secretary', bn: 'সাংস্কৃতিক সম্পাদক' },
   { id: 'publicity_secretary', order: 67, en: 'Publicity Secretary', bn: 'প্রচার সম্পাদক' },

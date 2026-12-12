@@ -8,6 +8,7 @@ import { checkPhone, EMAIL_PATTERN } from '../lib/validation'
 import { ORGANISATIONS } from '../i18n-org'
 import '../forms.css'
 import '../visits.css'
+import FormGuide, { guideText } from '../components/FormGuide'
 
 const home = `${import.meta.env.BASE_URL}`
 
@@ -150,7 +151,7 @@ function MemoryForm({ visitId, t, onClose }) {
     {errors[name] && <small className="field-error">{errors[name]}</small>}
   </div>
 
-  return <form className="public-form hv-form" onSubmit={submit} noValidate>
+  return <FormGuide text={guideText(t)} className="fg-inline"><form className="public-form hv-form" onSubmit={submit} noValidate>
     <h4>{t('hv_form_title')}</h4>
     <p className="hv-muted">{t('hv_form_note')}</p>
     {status === 'fix' && <p className="form-error-summary" role="alert">{t('fix_fields')}</p>}
@@ -163,5 +164,5 @@ function MemoryForm({ visitId, t, onClose }) {
       <button type="submit" disabled={sending}>{sending ? t('hv_sending') : t('hv_send')}</button>
       <button type="button" className="hv-cancel" onClick={onClose}>{t('hv_cancel')}</button>
     </div>
-  </form>
+  </form></FormGuide>
 }
