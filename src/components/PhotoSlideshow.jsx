@@ -1,12 +1,24 @@
 import { useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
 import './photo-slideshow.css'
+import { BHAVADHARA_QUOTES } from '../bhavadhara-quotes'
 
 const SLIDE_MS = 7000 // each photo stays about 7 seconds (slow, calm "video")
 
 // Slow photo film made from the published gallery photos:
 // each photo gently zooms (Ken Burns effect) and fades into the next one.
-export default function PhotoSlideshow({ photos, t, getTitle, getOrg }) {
+// Sayings (bani) of Sri Ramakrishna, Holy Mother and Swamiji shown on the left and right of each photo:
+// photo 1 gets sayings 1 and 2, photo 2 gets 3 and 4, and so on, round and round, so every saying is shown
+function Bani({ quote, side, language, t }) {
+  const text = quote[language] || quote.en
+  return <blockquote className={`slide-bani slide-bani-${side} bani-${quote.by}`} lang={quote[language] ? language : 'en'}>
+    <span className="bani-mark" aria-hidden="true">“</span>
+    <p>{text}</p>
+    <cite className="bani-by">— {t(`hero_name_${quote.by}`)}</cite>
+  </blockquote>
+}
+
+export default function PhotoSlideshow({ photos, t, getTitle, getOrg, language = 'en' }) {
   const [index, setIndex] = useState(0)
   const [playing, setPlaying] = useState(true)
   const [hovered, setHovered] = useState(false)
@@ -51,6 +63,8 @@ export default function PhotoSlideshow({ photos, t, getTitle, getOrg }) {
           <img src={photo.image_url} alt="" onLoad={event => remember(photo.id, event.currentTarget)}
             style={{ animationDuration: `${SLIDE_MS + 1500}ms`, ...(sizes[photo.id] ? { maxWidth: sizes[photo.id].w, maxHeight: sizes[photo.id].h } : {}) }} />
           <div className="slide-backdrop" style={{ backgroundImage: `url("${photo.image_url}")` }} />
+          <Bani quote={BHAVADHARA_QUOTES[(2 * i) % BHAVADHARA_QUOTES.length]} side="left" language={language} t={t} />
+          <Bani quote={BHAVADHARA_QUOTES[(2 * i + 1) % BHAVADHARA_QUOTES.length]} side="right" language={language} t={t} />
         </figure>
       })}
       {count > 1 && <>
