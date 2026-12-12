@@ -83,7 +83,8 @@ export default function OrgPage() {
     </header>
 
     {/* coverFit 'full': the whole photo, uncropped — the cover in code, or else the newest gallery photo */}
-    {org.coverFit === 'full' && (org.cover || photos[0]) ? <section className="org-hero-full">
+    {/* 'screen': the same, but the photo fills the whole first screen, edge to edge */}
+    {(org.coverFit === 'full' || org.coverFit === 'screen') && (org.cover || photos[0]) ? <section className={org.coverFit === 'screen' ? 'org-hero-full org-hero-screen' : 'org-hero-full'}>
       <figure>
         <img src={cover} alt={pick(org, 'cover_title', language) || title} />
         {/* optional caption for the cover photo (cover_title_en/bn, cover_caption_en/bn) */}
