@@ -40,3 +40,27 @@
 .slide-nav.prev{left:clamp(10px,2vw,28px)}.slide-nav.next{right:clamp(10px,2vw,28px)}
 .slide-play{right:clamp(10px,2vw,28px)}
 @media(max-width:560px){.slideshow{aspect-ratio:auto;height:min(92vw,420px)}}
+
+/* Whole photo, in its own shape: the frame's height follows the current photo's proportions
+   (capped by the screen), the photo is never cropped or stretched and never shown larger than its real pixels;
+   a soft blurred copy of the same photo fills any space at the sides. */
+.slideshow{
+  --ratio:1.7778;
+  height:clamp(300px,calc(100vw / var(--ratio)),min(82vh,780px));
+  transition:height .9s ease;
+  background:#1c0d0a;
+}
+.slide-backdrop{display:block;inset:-40px;filter:blur(26px) brightness(.5) saturate(1.1)}
+.slide img{inset:0;margin:auto;width:100%;height:100%;object-fit:contain;object-position:center}
+@keyframes slow-zoom{from{transform:scale(1)}to{transform:scale(1.05)}}
+.slide.zoom-left img{transform-origin:40% 45%}
+.slide.zoom-right img{transform-origin:60% 55%}
+.slide.active .slide-backdrop{animation:backdrop-drift 9s ease-in-out forwards}
+@keyframes backdrop-drift{from{transform:scale(1.05)}to{transform:scale(1.15)}}
+@media(max-width:560px){.slideshow{height:clamp(240px,calc(100vw / var(--ratio)),72vh)}}
+@media(prefers-reduced-motion:reduce){.slideshow{transition:none}.slide-backdrop{animation:none!important}}
+/* Caption below the photo (not over it) */
+.slideshow-section .slide-caption{position:static;padding:14px 16px 0;background:none;min-height:52px}
+/* never taller than the photo's real height in pixels */
+.slideshow{height:clamp(300px,min(calc(100vw / var(--ratio)),var(--photo-h,9999px)),min(82vh,780px))}
+@media(max-width:560px){.slideshow{height:clamp(240px,min(calc(100vw / var(--ratio)),var(--photo-h,9999px)),72vh)}}

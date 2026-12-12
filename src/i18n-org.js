@@ -14,16 +14,16 @@ export const ORGANISATIONS = [
   { id: 'dakshin-kalika', type: 'temple', cover: 'images/dakshin-kalika-mandir.webp', coverFit: 'full', name_en: 'Sree Sree Dokkhin Kalika Mandir', name_bn: 'শ্রীশ্রী দক্ষিণকালিকা মন্দির', deities: ['kali'],
     // Enlistment certificate from the Hindu Religious Welfare Trust (shown on the institution's page)
     registration: { image: 'images/registration/dakshin-kalika-registration.webp', number_bn: '১২২৫৫/চট্ট/মীর/৪৯', number_en: '12255/Chatta/Mir/49', date: '2022-03-06' } },
-  { id: 'durga', type: 'temple', name_en: 'Sree Sree Basanti Durga Mandir', name_bn: 'শ্রীশ্রী বাসন্তী দুর্গা মন্দির', established: '2010-03-22', deities: ['durga'],
+  { id: 'durga', type: 'temple', cover: 'images/basanti-durga-mandir.webp', coverFit: 'full', name_en: 'Sree Sree Basanti Durga Mandir', name_bn: 'শ্রীশ্রী বাসন্তী দুর্গা মন্দির', established: '2010-03-22', deities: ['durga'],
     desc_en: 'Established on 22 March 2010, the mandap holds the ten-armed Mother Durga with Lakshmi, Saraswati, Kartik, Ganesh and Lord Shiva. Basanti Puja, the worship of the Mother in spring, is the temple\'s main festival.',
     desc_bn: '২০১০ সালের ২২ মার্চ প্রতিষ্ঠিত এই মন্দিরের মণ্ডপে লক্ষ্মী, সরস্বতী, কার্তিক, গণেশ ও দেবাদিদেব মহাদেবসহ দশভুজা মা দুর্গা অধিষ্ঠিত। বসন্তকালে মায়ের আরাধনা, বাসন্তী পূজা, এই মন্দিরের প্রধান উৎসব।' },
   { id: 'clinic', type: 'clinic', cover: 'images/samiti-office-clinic.webp', name_en: 'Dhoom Vivekananda Samiti Community Clinic', name_bn: 'ধুম বিবেকানন্দ সমিতি কমিউনিটি ক্লিনিক' },
   // Two deities are worshipped here: Lord Shiva and Ma Ganga
-  { id: 'shiv', type: 'temple', name_en: 'Sree Sree Shiv Mandir', name_bn: 'শ্রীশ্রী শিব মন্দির', deities: ['shiv', 'mahadev', 'ganga'],
+  { id: 'shiv', type: 'temple', coverFit: 'full', name_en: 'Sree Sree Shiv Mandir', name_bn: 'শ্রীশ্রী শিব মন্দির', deities: ['shiv', 'mahadev', 'ganga'],
     desc_en: 'Two deities are worshipped in this temple: Lord Shiva (Mahadev) as the Shiva Linga, and Ma Ganga, who flows from his matted hair. Both receive daily puja every morning from 7 to 8 AM, and devotees offer water, flowers and prayers to them together. Monday Shiva Puja, the month of Shravan and Maha Shivaratri are the great days of the temple.',
     desc_bn: 'এই মন্দিরে দুই ঠাকুর পূজিত হন — শিবলিঙ্গরূপে দেবাদিদেব মহাদেব আর তাঁর জটা থেকে প্রবাহিত পতিতপাবনী মা গঙ্গা। প্রতিদিন সকাল ৭টা থেকে ৮টা পর্যন্ত দুজনেরই নিত্যপূজা হয়, ভক্তরা একসঙ্গে দুজনকে জল, ফুল ও প্রণাম নিবেদন করেন। সোমবারের শিবপূজা, শ্রাবণ মাস ও মহাশিবরাত্রি এই মন্দিরের বিশেষ দিন।' },
   { id: 'ramakrishna', cover: 'images/ramakrishna-mandir.webp', coverPosition: 'center top', type: 'temple', name_en: 'Sree Sree Ramakrishna Mandir', name_bn: 'শ্রীশ্রী রামকৃষ্ণ মন্দির', deities: ['ramakrishna', 'sarada', 'vivekananda'] },
-  { id: 'gourishankar', type: 'cremation', name_en: 'Sree Sree GouriShankar Funeral Temple', name_bn: 'শ্রীশ্রী গৌরীশংকর শ্মশান মন্দির' }
+  { id: 'gourishankar', type: 'cremation', coverFit: 'full', name_en: 'Sree Sree GouriShankar Funeral Temple', name_bn: 'শ্রীশ্রী গৌরীশংকর শ্মশান মন্দির' }
 ]
 
 // Service work of the Samiti that has its own page (/service/<id>) but is not an institution

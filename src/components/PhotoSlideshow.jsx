@@ -10,6 +10,10 @@ export default function PhotoSlideshow({ photos, t, getTitle, getOrg }) {
   const [index, setIndex] = useState(0)
   const [playing, setPlaying] = useState(true)
   const [hovered, setHovered] = useState(false)
+  // Each photo's own size (pixels), learnt when it loads: the frame takes the shape of the photo on screen,
+  // so the whole photo shows, never stretched and never enlarged past its real size
+  const [sizes, setSizes] = useState({})
+  const remember = (id, img) => { if (img.naturalWidth && !sizes[id]) setSizes(old => ({ ...old, [id]: { w: img.naturalWidth, h: img.naturalHeight } })) }
   const reduceMotion = useRef(typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
   const count = photos.length
 
@@ -25,30 +29,30 @@ export default function PhotoSlideshow({ photos, t, getTitle, getOrg }) {
   useEffect(() => {
     if (count < 2) return
     const next = new Image()
-    next.src = photos[(index + 1) % count].image_url
+    const photo = photos[(index + 1) % count]
+    next.onload = () => remember(photo.id, next)
+    next.src = photo.image_url
   }, [index, count, photos])
 
   if (!count) return null
+  const size = sizes[photos[Math.min(index, count - 1)].id]
   const go = step => setIndex(i => (i + step + count) % count)
 
   return <section className="slideshow-section" id="slideshow" aria-label={t('slides_title')}>
     <span className="section-eyebrow">{t('slides_eyebrow')}</span>
     <h2>{t('slides_title')}</h2>
-    <div className="slideshow" onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
+    <div className="slideshow" style={size ? { '--ratio': size.w / size.h, '--photo-w': `${size.w}px`, '--photo-h': `${size.h}px` } : undefined} onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
       {photos.map((photo, i) => {
         const visible = i === index
         // only the current, previous and next photos are kept on the page
         const near = visible || i === (index + 1) % count || i === (index - 1 + count) % count
         if (!near) return null
         return <figure key={photo.id} className={`slide${visible ? ' active' : ''}${i % 2 ? ' zoom-left' : ' zoom-right'}${reduceMotion.current ? ' still' : ''}`} aria-hidden={!visible}>
-          <img src={photo.image_url} alt="" style={{ animationDuration: `${SLIDE_MS + 1500}ms` }} />
+          <img src={photo.image_url} alt="" onLoad={event => remember(photo.id, event.currentTarget)}
+            style={{ animationDuration: `${SLIDE_MS + 1500}ms`, ...(sizes[photo.id] ? { maxWidth: sizes[photo.id].w, maxHeight: sizes[photo.id].h } : {}) }} />
           <div className="slide-backdrop" style={{ backgroundImage: `url("${photo.image_url}")` }} />
         </figure>
       })}
-      <div className="slide-caption" aria-live="polite">
-        <strong>{getTitle(photos[index])}</strong>
-        {getOrg(photos[index]) && <span>{getOrg(photos[index])}</span>}
-      </div>
       {count > 1 && <>
         <button type="button" className="slide-nav prev" onClick={() => go(-1)} aria-label={t('slides_prev')}><ChevronLeft size={26} /></button>
         <button type="button" className="slide-nav next" onClick={() => go(1)} aria-label={t('slides_next')}><ChevronRight size={26} /></button>
@@ -56,6 +60,11 @@ export default function PhotoSlideshow({ photos, t, getTitle, getOrg }) {
         <div className="slide-progress"><span key={`${index}-${playing && !hovered}`} className={playing && !hovered ? 'run' : ''} style={{ animationDuration: `${SLIDE_MS}ms` }} /></div>
       </>}
     </div>
+    {/* caption under the photo, so nothing covers the picture */}
+    <div className="slide-caption" aria-live="polite">
+        <strong>{getTitle(photos[index])}</strong>
+        {getOrg(photos[index]) && <span>{getOrg(photos[index])}</span>}
+      </div>
     {count > 1 && <div className="slide-dots" role="group" aria-label={t('slides_title')}>{photos.map((photo, i) => <button type="button" key={photo.id} className={i === index ? 'active' : ''} onClick={() => setIndex(i)} aria-label={`${i + 1} / ${count}`} aria-current={i === index} />)}</div>}
   </section>
 }
