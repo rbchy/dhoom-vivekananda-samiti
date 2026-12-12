@@ -5,7 +5,7 @@ import SubPageShell, { pickText, useSubPage, PageBanner } from '../components/Su
 import { localDigits } from '../components/StambhaPillar'
 import { supabase } from '../lib/supabaseClient'
 import { initials } from '../lib/smriti'
-import { LEADER_POSITIONS, positionById } from '../lib/officials'
+import { positionById } from '../lib/officials'
 import '../visits.css'
 import '../honours.css'
 
@@ -25,9 +25,8 @@ export default function CommitteePage() {
   }, [])
 
   const current = useMemo(() => (people || []).filter(p => p.is_current).sort(byRank), [people])
-  const leaders = current.filter(p => LEADER_POSITIONS.includes(p.position))
-  const others = current.filter(p => !LEADER_POSITIONS.includes(p.position))
-  const termNow = [...new Set(current.map(p => p.term).filter(Boolean))].join(', ')
+  // Same term written two ways ("2021– 2022", "2021 – 2022") counts once
+  const termNow = [...new Set(current.map(p => (p.term || '').trim().replace(/\s*[-–—]\s*/g, ' – ')).filter(Boolean))].join(', ')
   const former = useMemo(() => {
     const map = new Map()
     for (const p of (people || []).filter(x => !x.is_current)) map.set(p.term || '—', [...(map.get(p.term || '—') || []), p])
@@ -51,6 +50,23 @@ export default function CommitteePage() {
     </li>
   }
 
+  // Current committee in the same style as the earlier committees: office-bearers first, then numbered members
+  const members = current.filter(p => p.position === 'member')
+  const leadersAndOfficers = current.filter(p => p.position !== 'member')
+  const officialDetails = person => {
+    const name = pickText(person, 'name', language)
+    const about = pickText(person, 'about', language)
+    return <>
+      <b className="pc-person">{person.photo_url && <img src={person.photo_url} alt="" loading="lazy" />}{name}</b>
+      {language !== 'bn' && person.name_bn && <small lang="bn">{person.name_bn}</small>}
+      {about && <small className="pc-about">{about}</small>}
+      {(person.phone || person.email) && <div className="pc-contact">
+        {person.phone && <a href={telHref(person.phone)}><Phone size={13} /> {person.phone}</a>}
+        {person.email && <a href={`mailto:${person.email}`}><Mail size={13} /> {person.email}</a>}
+      </div>}
+    </>
+  }
+
   return <SubPageShell page={page} className="cm-page">
     <PageBanner src="images/samiti-office-banner.webp" alt={t('brand_name')} position="center top" />
     <section className="hv-hero cm-hero">
@@ -64,10 +80,25 @@ export default function CommitteePage() {
     <main className="dn-main">
       {people === undefined && <p className="hv-empty">{t('hv_loading')}</p>}
       {people && current.length === 0 && former.length === 0 && <p className="hv-empty">{t('cm_empty')}</p>}
-      {current.length > 0 && <section aria-labelledby="cm-now">
-        <h2 id="cm-now" className="cm-heading"><Users size={22} /> {t('cm_current')}{termNow && <small> · {t('cm_term')} {localDigits(termNow, locale)}</small>}</h2>
-        {leaders.length > 0 && <ul className="cm-grid cm-grid-leaders">{leaders.map(p => card(p, true))}</ul>}
-        {others.length > 0 && <ul className="cm-grid">{others.map(p => card(p, false))}</ul>}
+      {current.length > 0 && <section className="pc-section pc-now" aria-labelledby="cm-now">
+        <article className="pc-card pc-current">
+          <header id="cm-now">
+            <span className="pc-badge"><Users size={17} /> {t('cm_current')}</span>
+            {termNow && <p className="pc-note">{t('cm_term')} {localDigits(termNow, locale)}</p>}
+          </header>
+          {leadersAndOfficers.length > 0 && <dl className="pc-officers pc-officers-wide">
+            {leadersAndOfficers.map(person => <div key={person.id}>
+              <dt>{role(person)}</dt>
+              <dd>{officialDetails(person)}</dd>
+            </div>)}
+          </dl>}
+          {members.length > 0 && <>
+            <h3 className="pc-members-title">{language === 'bn' ? OFFICER_LABELS.members.bn : 'Executive Members'}</h3>
+            <ol className="pc-members pc-members-wide">
+              {members.map((person, i) => <li key={person.id}><span>{localDigits(i + 1, locale)}</span><div>{officialDetails(person)}</div></li>)}
+            </ol>
+          </>}
+        </article>
       </section>}
       {former.length > 0 && <section className="cm-former" aria-labelledby="cm-former">
         <h2 id="cm-former" className="cm-heading">{t('cm_former')}</h2>

@@ -7,6 +7,7 @@ import { BHAVADHARA_TYPES } from '../i18n-visits'
 import BhavadharaQuotes from '../components/BhavadharaQuotes'
 import '../forms.css'
 import '../visits.css'
+import FormGuide, { guideText } from '../components/FormGuide'
 
 
 // Banner pictures. Each one's own background colours (read from the picture's left and right edges, top to
@@ -175,7 +176,7 @@ function AddOrgForm({ t, existing, onClose }) {
   </div>
 
   return <div id="bd-form" className="bd-form-box">
-    <form className="public-form" onSubmit={submit} noValidate>
+    <FormGuide text={guideText(t)} className="fg-inline"><form className="public-form" onSubmit={submit} noValidate>
       <h2>{t('bd_form_title')}</h2>
       <p className="hv-muted">{t('bd_form_note')}</p>
       {status === 'fix' && <p className="form-error-summary" role="alert">{t('fix_fields')}</p>}
@@ -201,6 +202,6 @@ function AddOrgForm({ t, existing, onClose }) {
         <button type="submit" disabled={sending}>{sending ? t('hv_sending') : t('bd_send')}</button>
         <button type="button" className="hv-cancel" onClick={onClose}>{t('hv_cancel')}</button>
       </div>
-    </form>
+    </form></FormGuide>
   </div>
 }

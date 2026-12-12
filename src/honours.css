@@ -105,3 +105,26 @@
 .pc-members span{display:grid;place-items:center;flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:#fff;border:1px solid #d9bf93;color:#8a5a14;font-size:12.5px;font-weight:700}
 @media(max-width:1000px){.pc-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.pc-list{grid-template-columns:1fr}}
+
+/* Current committee in the same card style as the earlier committees */
+.pc-now{margin-top:0}
+.pc-current{background:linear-gradient(155deg,#eef7f1 0%,#dcefe3 55%,#fffaf0 100%);border-color:#c9e1d2}
+.pc-current .pc-badge{display:inline-flex;align-items:center;gap:8px;background:#1f4a3a;box-shadow:0 4px 10px rgba(31,74,58,.25)}
+.pc-current .pc-note{color:#2f5d4c}
+.pc-officers-wide{grid-template-columns:repeat(auto-fill,minmax(310px,1fr))}
+.pc-officers-wide div{grid-template-columns:minmax(120px,38%) 1fr;align-items:start}
+.pc-person{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#3d2a1e}
+.pc-person img{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none}
+.pc-about{display:block;color:#7a6658!important;font-weight:500;font-size:12.5px;margin-top:1px}
+.pc-contact{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:4px;font-weight:500;font-size:13px}
+.pc-contact a{display:inline-flex;align-items:center;gap:4px;color:#811d29;text-decoration:none;word-break:break-all}
+.pc-contact a:hover{text-decoration:underline}
+.pc-members-wide{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.pc-members-wide li{align-items:flex-start;padding:9px 12px;background:rgba(255,255,255,.8);border:1px solid rgba(200,170,120,.25);border-radius:10px}
+.pc-members-wide li>div{display:flex;flex-direction:column;min-width:0}
+.pc-members-wide li>div>small{color:#8a6a50;font-size:12.5px}
+.pc-current .pc-members span{border-color:#a9cdb8;color:#1f4a3a}
+@media(max-width:560px){.pc-officers-wide,.pc-members-wide{grid-template-columns:1fr}.pc-officers-wide div{grid-template-columns:1fr;gap:2px}}
+.pc-officers .pc-contact{display:flex;padding:0;background:none;border:0;border-radius:0}
+.pc-contact a{white-space:nowrap;word-break:normal}
+.pc-officers-wide div:not(.pc-contact){grid-template-columns:minmax(105px,32%) 1fr}

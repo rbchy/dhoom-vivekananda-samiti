@@ -18,6 +18,7 @@ import './components/site-search.css'
 import ProtectedRoute from './components/ProtectedRoute'
 import LanguageSwitcher from './components/LanguageSwitcher'
 import Modal from './components/Modal'
+import { guideText } from './components/FormGuide'
 import BackToTopButton from './components/BackToTopButton'
 import MainMenu from './components/MainMenu'
 import StaffLoginBadge from './components/StaffLoginBadge'
@@ -426,8 +427,8 @@ function App() {
         </div>
         <p className="donate-office-note">{t('donate_office_note')}</p>
       </section>
-      {openForm === 'donate' && <Modal title={t('donate_online_btn')} closeLabel={t('close')} onClose={() => setOpenForm(null)}><Suspense fallback={<PageLoading inline />}><OnlineDonationForm t={t} language={language} /></Suspense></Modal>}
-      {openForm === 'monthly' && <Modal title={t('donate_monthly_btn')} closeLabel={t('close')} onClose={() => setOpenForm(null)}><Suspense fallback={<PageLoading inline />}><SubscriptionForm t={t} /></Suspense></Modal>}      <section className="contact-section" id="contact"><span className="section-eyebrow visit-eyebrow">{t('visit_eyebrow')}</span><h2>{t('visit_title')}</h2><p className="visit-text">{t('visit_p')}</p><p className="visit-blessing">{t('visit_blessing')}</p><VisitQr t={t} /><p>{t('contact_p')}</p>
+      {openForm === 'donate' && <Modal title={t('donate_online_btn')} closeLabel={t('close')} guide={guideText(t)} onClose={() => setOpenForm(null)}><Suspense fallback={<PageLoading inline />}><OnlineDonationForm t={t} language={language} /></Suspense></Modal>}
+      {openForm === 'monthly' && <Modal title={t('donate_monthly_btn')} closeLabel={t('close')} guide={guideText(t)} onClose={() => setOpenForm(null)}><Suspense fallback={<PageLoading inline />}><SubscriptionForm t={t} /></Suspense></Modal>}      <section className="contact-section" id="contact"><span className="section-eyebrow visit-eyebrow">{t('visit_eyebrow')}</span><h2>{t('visit_title')}</h2><p className="visit-text">{t('visit_p')}</p><p className="visit-blessing">{t('visit_blessing')}</p><VisitQr t={t} /><p>{t('contact_p')}</p>
         <div className="contact-grid">
           {address && <div className="contact-item"><span className="contact-icon"><MapPin size={20} /></span><div><small>{t('contact_address')}</small><p>{address}</p>{mapUrl && <a className="contact-link" href={mapUrl} target="_blank" rel="noopener noreferrer">{t('directions')} <ExternalLink size={14} /></a>}</div></div>}
           {(setting('temple_phone') || committee.some(c => c.phone)) && <div className="contact-item"><span className="contact-icon"><Phone size={20} /></span><div><small>{t('contact_phone')}</small>
@@ -438,7 +439,7 @@ function App() {
         </div>
         {address && <iframe className="contact-map" title={t('map_title')} src={mapEmbedUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />}
       </section>
-      {openForm === 'contact' && <Modal title={t('contact_form_title')} closeLabel={t('close')} onClose={() => setOpenForm(null)}><Suspense fallback={<PageLoading inline />}><PublicContactForm t={t} /></Suspense></Modal>}
+      {openForm === 'contact' && <Modal title={t('contact_form_title')} closeLabel={t('close')} guide={guideText(t)} onClose={() => setOpenForm(null)}><Suspense fallback={<PageLoading inline />}><PublicContactForm t={t} /></Suspense></Modal>}
     </main><footer className="site-footer">
       <div className="footer-grid">
         <div><img className="footer-emblem" src={`${import.meta.env.BASE_URL}emblem.svg`} alt={t('brand_name')} loading="lazy" /><strong className="footer-brand">{t('brand_name')}</strong><p>{t('footer_about')}</p><p className="footer-address"><MapPin size={14} aria-hidden="true" /> {address || t('footer_address')}</p><SocialLinks links={socialLinks} t={t} variant="dark" /></div>
@@ -497,4 +498,8 @@ function RouteSeo() {
 }
 
 const Router = import.meta.env.MODE === 'demo' ? MemoryRouter : BrowserRouter
-createRoot(document.getElementById('root')).render(<Router basename={import.meta.env.MODE === 'demo' ? undefined : import.meta.env.BASE_URL.replace(/\/$/, '') || undefined}><Suspense fallback={<PageLoading />}><Routes><Route path="/" element={<App />} /><Route path="/smriti-stambha" element={<SmritiStambhaPage />} /><Route path="/org/:orgId" element={<OrgPage />} /><Route path="/service/:orgId" element={<OrgPage />} /><Route path="/calendar" element={<CalendarPage />} /><Route path="/visits" element={<VisitsPage />} /><Route path="/bhavadhara" element={<BhavadharaPage />} /><Route path="/donors" element={<DonorsPage />} /><Route path="/committee" element={<CommitteePage />} /><Route path="/admin" element={<Navigate to="/admin/login" replace />} /><Route path="/admin/login" element={<AdminLogin />} /><Route path="/admin/dashboard" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} /><Route path="/service/:orgId" element={<OrgPage />} /><Route path="/admin/receipt" element={<ProtectedRoute><ReceiptPage /></ProtectedRoute>} /><Route path="*" element={<Navigate to="/" replace />} /></Routes><RouteSeo /></Suspense></Router>)
+// Test copy for the accounts staff (npm run build:uat, docs/ACCOUNTS-UAT.md): a banner on every page
+const UAT_BANNER = import.meta.env.MODE === 'uat'
+  ? <div role="note" style={{ position: 'sticky', top: 0, zIndex: 2000, background: '#9a3412', color: '#fff', textAlign: 'center', padding: '6px 10px', fontSize: '14px', fontWeight: 600 }}>TEST SITE — nothing here is real · পরীক্ষার সাইট — এখানের কোনো তথ্য আসল নয়</div>
+  : null
+createRoot(document.getElementById('root')).render(<Router basename={import.meta.env.MODE === 'demo' ? undefined : import.meta.env.BASE_URL.replace(/\/$/, '') || undefined}>{UAT_BANNER}<Suspense fallback={<PageLoading />}><Routes><Route path="/" element={<App />} /><Route path="/smriti-stambha" element={<SmritiStambhaPage />} /><Route path="/org/:orgId" element={<OrgPage />} /><Route path="/service/:orgId" element={<OrgPage />} /><Route path="/calendar" element={<CalendarPage />} /><Route path="/visits" element={<VisitsPage />} /><Route path="/bhavadhara" element={<BhavadharaPage />} /><Route path="/donors" element={<DonorsPage />} /><Route path="/committee" element={<CommitteePage />} /><Route path="/admin" element={<Navigate to="/admin/login" replace />} /><Route path="/admin/login" element={<AdminLogin />} /><Route path="/admin/dashboard" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} /><Route path="/service/:orgId" element={<OrgPage />} /><Route path="/admin/receipt" element={<ProtectedRoute><ReceiptPage /></ProtectedRoute>} /><Route path="*" element={<Navigate to="/" replace />} /></Routes><RouteSeo /></Suspense></Router>)

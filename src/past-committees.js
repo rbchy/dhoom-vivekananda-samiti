@@ -48,7 +48,7 @@ export const PAST_COMMITTEES = [
     label: { bn: '৩য় কমিটি', en: '3rd Committee' },
     officers: [
       ['president', p('মনোজ কুমার দত্ত', 'Monoj Kumar Dutta')],
-      ['vice', p('দুলাল কান্তি নাথ', 'Dulal Kanti Nath')],
+      ['vice', p('অধ্যাপক দুলাল কান্তি নাথ', 'Professor Dulal Kanti Nath')],
       ['secretary', p('বিনোদ বন্ধু ভৌমিক', 'Binod Bandhu Bhowmik')],
       ['treasurer', p('সন্তোষ আচার্য', 'Santosh Acharya')]
     ],

@@ -35,7 +35,8 @@ test('donors page in Bangla uses Bangla names and digits', async ({ page }) => {
 test('committee: current officials in position order, earlier committee below', async ({ page }) => {
   await page.goto('/committee')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Samiti Committee')
-  await expect(page.locator('.cm-grid-leaders h3')).toHaveText(['Test President Pi', 'Test Secretary Sigma'])
+  await expect(page.locator('.pc-current .pc-officers .pc-person')).toHaveText(['Test President Pi', 'Test Secretary Sigma'])
+  await expect(page.locator('.pc-current .pc-members')).toContainText('Test Member Mu')
   await expect(page.getByText('Test Member Mu')).toBeVisible()
   await expect(page.getByText('Hidden Official')).toHaveCount(0)
   await expect(page.getByRole('link', { name: '+880 1700 000000' })).toHaveAttribute('href', 'tel:+8801700000000')
