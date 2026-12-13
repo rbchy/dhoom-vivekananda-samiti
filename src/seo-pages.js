@@ -31,6 +31,16 @@ export const SEO_PAGES = [
     }
   },
   {
+    path: '/prayers',
+    priority: '0.6',
+    changefreq: 'monthly',
+    title: { en: 'Prayer and Music', bn: 'প্রার্থনা ও সঙ্গীত' },
+    description: {
+      en: 'Prayers, hymns and songs of Dhoom Vivekananda Samiti — Sri Sri Ramakrishna Vandana (Khandana Bhava Bandhana) by Swami Vivekananda and more.',
+      bn: 'ধুম বিবেকানন্দ সমিতির প্রার্থনা, স্তোত্র ও সঙ্গীত — স্বামী বিবেকানন্দ রচিত শ্রীশ্রীরামকৃষ্ণ বন্দনা (খণ্ডন-ভব-বন্ধন) ও আরও।'
+    }
+  },
+  {
     path: '/smriti-stambha',
     priority: '0.6',
     changefreq: 'yearly',
