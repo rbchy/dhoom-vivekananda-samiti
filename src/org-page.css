@@ -113,5 +113,5 @@
 
 /* coverFit 'screen': the cover photo fills the whole first screen under the top bar, edge to edge */
 .org-hero-screen figure{max-width:none}
-.org-hero-screen img{width:100%;height:calc(100svh - var(--org-bar-h,69px));object-fit:cover;object-position:center}
+.org-hero-screen img{width:100%;height:calc(100svh - var(--org-bar-h,69px));object-fit:cover;object-position:center bottom}
 @media(max-width:560px){.org-hero-screen img{height:auto}}
