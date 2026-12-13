@@ -61,6 +61,7 @@ export default function MainMenu({ t, language, onNavigate, has = {} }) {
       { href: '#worship', label: t('hours_title') },
       { href: '#events', label: t('events_title') },
       { to: '/calendar', label: t('cal_title') },
+      { to: '/prayers', label: t('pr_title') },
       has.deities && { href: '#deities', label: t('deities_title') },
       has.notices && { href: '#notices', label: t('notices_title') }
     ] },
