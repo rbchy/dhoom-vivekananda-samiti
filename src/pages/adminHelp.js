@@ -73,6 +73,10 @@ export const PANEL_HELP = {
     ['দাতার সম্মতি থাকলে তবেই নাম যোগ করুন, আর সম্মতির ঘরে টিক দিন।', 'Add a donor only with their consent, and tick the consent box.'],
     ['নাম ও দানের উদ্দেশ্য দুই ভাষায় সঠিকভাবে লিখুন।', 'Enter the name and purpose of the gift correctly in both languages.'],
   ],
+  disciples: [
+    ['ওয়েবসাইটের শিষ্য / সদস্য নিবন্ধন ফর্ম থেকে আসা নিবন্ধন এখানে। এই তথ্য গোপন — ওয়েবসাইটে কখনো দেখানো হয় না।', 'Registrations from the website arrive here. They are private and never shown on the website.'],
+    ['ব্লগের মন্তব্য ও পরামর্শ পড়ে "Approve & show" চাপলে তবেই ওয়েবসাইটে দেখা যাবে।', 'Blog comments and advice show on the website only after you press "Approve & show".'],
+  ],
   messages: [
     ['ওয়েবসাইটের যোগাযোগ ফর্ম থেকে আসা বার্তা এখানে।', 'Messages from the website contact form arrive here.'],
     ['পড়া হলে বা উত্তর দিলে সেই অনুযায়ী চিহ্নিত করুন।', 'Mark each message as read or replied.'],

@@ -1,10 +1,17 @@
 // Prayers and songs for the "Prayer and Music" page (/prayers), under Worship & Festivals.
 // Each prayer: id (used in the link /prayers#<id>), title, verses (blank-line separated stanzas,
-// one line per line of the prayer), and author. Add new prayers to the end of the list.
+// one line per line of the prayer), author, and listen (optional: a page where a recording can be heard).
+// Add new prayers to the end of the list.
+//
+// Recordings: the "Arati Songs" episodes of the Vedanta and Yoga podcast (sung in the Ramakrishna Order tradition),
+// and the Vedanta Society of Portland's arati songs on SoundCloud (LISTEN_ALL). They open on those websites.
+
+export const LISTEN_ALL = 'https://soundcloud.com/user-350874388/sets/arati-songs'
 
 export const PRAYERS = [
   {
     id: 'ramakrishna-vandana',
+    listen: 'https://playpodcasts.com/podcasts/vedanta-and-yoga/arati-song-1-khandana-bhava-bandhana',
     title: 'শ্রীশ্রীরামকৃষ্ণ বন্দনা',
     titleEn: 'Sri Sri Ramakrishna Vandana (Khandana Bhava Bandhana)',
     author: 'স্বামী বিবেকানন্দ',
@@ -43,6 +50,7 @@ export const PRAYERS = [
   },
   {
     id: 'ramakrishna-stotram',
+    listen: 'https://playpodcasts.com/podcasts/vedanta-and-yoga/arati-song-2-om-hrim-rtam',
     title: 'শ্রীরামকৃষ্ণস্তোত্রম্',
     titleEn: 'Sri Ramakrishna Stotram',
     author: 'স্বামী বিবেকানন্দ',
@@ -69,6 +77,7 @@ export const PRAYERS = [
   },
   {
     id: 'ramakrishna-pranam',
+    listen: 'https://playpodcasts.com/podcasts/vedanta-and-yoga/arati-song-2-om-hrim-rtam',
     title: 'শ্রীরামকৃষ্ণ-প্রণাম মন্ত্রম্',
     titleEn: 'Sri Ramakrishna Pranam Mantra',
     author: 'স্বামী বিবেকানন্দ',
@@ -82,6 +91,7 @@ export const PRAYERS = [
   },
   {
     id: 'devi-pranam',
+    listen: 'https://playpodcasts.com/podcasts/vedanta-and-yoga/arati-song-3-sarva-mangala',
     title: 'দেবী প্রণাম',
     titleEn: 'Devi Pranam',
     author: 'শ্রীশ্রীচণ্ডী',

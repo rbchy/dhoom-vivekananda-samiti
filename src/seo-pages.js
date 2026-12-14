@@ -41,6 +41,26 @@ export const SEO_PAGES = [
     }
   },
   {
+    path: '/disciple-registration',
+    priority: '0.5',
+    changefreq: 'yearly',
+    title: { en: 'Disciple / Member Registration', bn: 'শিষ্য / সদস্য নিবন্ধন' },
+    description: {
+      en: 'Disciples and devotees of Sri Ramakrishna, Holy Mother and Swami Vivekananda can register as members of Dhoom Vivekananda Samiti.',
+      bn: 'শ্রীরামকৃষ্ণ, শ্রীশ্রীমা ও স্বামী বিবেকানন্দের শিষ্য ও ভক্তরা ধুম বিবেকানন্দ সমিতির সদস্য হিসেবে নিবন্ধন করতে পারেন।'
+    }
+  },
+  {
+    path: '/blog',
+    priority: '0.5',
+    changefreq: 'weekly',
+    title: { en: "Devotees' Blog", bn: 'ভক্তদের ব্লগ' },
+    description: {
+      en: "Comments and advice from devotees about the prayers and songs of Dhoom Vivekananda Samiti.",
+      bn: 'ধুম বিবেকানন্দ সমিতির প্রার্থনা ও সঙ্গীত নিয়ে ভক্তদের মন্তব্য ও পরামর্শ।'
+    }
+  },
+  {
     path: '/smriti-stambha',
     priority: '0.6',
     changefreq: 'yearly',

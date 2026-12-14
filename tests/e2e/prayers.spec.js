@@ -20,3 +20,53 @@ test('all prayers are listed in order with a jump index', async ({ page }) => {
   await page.locator('.prayers-index a', { hasText: 'দেবী প্রণাম' }).click()
   await expect(page).toHaveURL(/#devi-pranam$/)
 })
+
+test('every prayer ends with a way back to the top; recordings open on another website', async ({ page }) => {
+  await page.goto('/prayers#devi-pranam')
+  const card = page.locator('#devi-pranam')
+  await expect(card.getByRole('link', { name: /Listen/ })).toHaveAttribute('href', /arati-song-3/)
+  await expect(card.getByRole('link', { name: /Listen/ })).toHaveAttribute('target', '_blank')
+  await expect(page.locator('#jayadhvani .prayer-listen')).toHaveCount(0)
+  await expect(page.locator('.prayer-back')).toHaveCount(5)
+  await card.getByRole('link', { name: 'Back to Prayer and Music' }).click()
+  await expect(page.getByRole('heading', { level: 1, name: /Prayer and Music/ })).toBeInViewport()
+})
+
+test('disciple registration: checks the form, then sends it as pending', async ({ page, db }) => {
+  await page.goto('/prayers')
+  await page.getByRole('link', { name: 'Disciple / Member Registration' }).click()
+  await expect(page).toHaveURL(/\/disciple-registration$/)
+  await page.getByRole('button', { name: 'Register' }).click()
+  await expect(page.getByRole('alert')).toBeVisible()
+  await page.getByLabel(/Full name/).fill('Test Shishya')
+  await page.getByLabel(/Phone number/).fill('01700 000000')
+  await page.getByLabel(/Address/).fill('Test Village, Mirsharai')
+  await page.getByLabel('I have taken initiation (diksha)').check()
+  await page.getByLabel('Initiated by').fill('Test Swami')
+  await page.getByLabel('Year of initiation').fill('2015')
+  await page.getByLabel('Festivals').check()
+  await page.getByRole('button', { name: 'Register' }).click()
+  await expect(page.getByRole('status')).toContainText('Thank you')
+  const sent = db.writes.find(w => w.table === 'disciple_registrations')
+  expect(sent.body).toMatchObject({ full_name: 'Test Shishya', phone: '01700 000000', is_initiated: true, diksha_guru: 'Test Swami', diksha_year: 2015, help_with: ['festival'], status: 'pending' })
+})
+
+// Test-only blog rows (invented names); the fake database answers with the approved one only, as the real one would
+const BLOG_ROWS = [{ id: 'bp-1', author_name: 'Test Bhakta', place: 'Test Village', kind: 'advice', prayer_id: 'devi-pranam', message: 'An approved test advice for the prayer page.', status: 'approved', created_at: '2026-11-01T00:00:00Z' }]
+
+test('blog: approved posts show; a new post is sent as pending', async ({ page, db }) => {
+  await page.route('**/rest/v1/blog_posts?*', route => route.request().method() === 'GET'
+    ? route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(BLOG_ROWS) })
+    : route.fallback())
+  await page.goto('/blog')
+  await expect(page.locator('.bl-post')).toHaveCount(1)
+  await expect(page.locator('.bl-post')).toContainText('An approved test advice')
+  await expect(page.locator('.bl-post')).toContainText('দেবী প্রণাম')
+  await page.getByLabel(/Full name/).fill('Test Writer')
+  await page.getByLabel('Type').selectOption('advice')
+  await page.getByLabel(/About which prayer/).selectOption('ramakrishna-stotram')
+  await page.getByLabel(/Your comment or advice/).fill('Please add the meaning of each stotram.')
+  await page.getByRole('button', { name: 'Send' }).click()
+  await expect(page.getByRole('status')).toContainText('Thank you')
+  expect(db.writes.find(w => w.table === 'blog_posts').body).toMatchObject({ author_name: 'Test Writer', kind: 'advice', prayer_id: 'ramakrishna-stotram', status: 'pending' })
+})

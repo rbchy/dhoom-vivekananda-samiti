@@ -1,13 +1,15 @@
 import { useEffect } from 'react'
-import { Music } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { ArrowUp, Headphones, MessagesSquare, Music, UserPlus } from 'lucide-react'
 import SubPageShell, { useSubPage, PageBanner } from '../components/SubPageShell'
-import { PRAYERS } from '../prayers'
+import { LISTEN_ALL, PRAYERS } from '../prayers'
 import '../calendar.css'
 import '../visits.css'
 import '../prayers.css'
 
 // Public page: /prayers — "Prayer and Music" (প্রার্থনা ও সঙ্গীত), under Worship & Festivals.
 // The prayers are in Bangla in every language; the English name is shown under the title for other languages.
+// Each prayer ends with a link back to the top of the page and, where there is one, a link to hear it sung.
 export default function PrayersPage() {
   const page = useSubPage('pr_title')
   const { t, language } = page
@@ -18,13 +20,24 @@ export default function PrayersPage() {
     if (id) document.getElementById(id)?.scrollIntoView()
   }, [])
 
+  const toTop = event => {
+    event.preventDefault()
+    document.getElementById('prayers-top')?.scrollIntoView({ behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+    window.history.replaceState(null, '', window.location.pathname + window.location.search)
+  }
+
   return <SubPageShell page={page} className="prayers-page">
     <PageBanner src="images/ramakrishna-mandir.webp" alt={t('pr_title')} framed fill="#f6e3c4" />
 
-    <section className="cal-hero">
+    <section className="cal-hero" id="prayers-top">
       <span className="section-eyebrow">{t('nav_puja')}</span>
       <h1><Music size={34} /> {t('pr_title')}</h1>
       <p>{t('pr_p')}</p>
+      <div className="prayers-actions">
+        <Link className="prayers-btn" to="/disciple-registration"><UserPlus size={18} /> {t('pr_register')}</Link>
+        <Link className="prayers-btn" to="/blog"><MessagesSquare size={18} /> {t('pr_blog')}</Link>
+        <a className="prayers-btn light" href={LISTEN_ALL} target="_blank" rel="noopener noreferrer"><Headphones size={18} /> {t('pr_listen_all')}</a>
+      </div>
     </section>
 
     <main className="prayers-main">
@@ -40,6 +53,10 @@ export default function PrayersPage() {
           </p>)}
         </div>
         {prayer.author && <p className="prayer-by">— <span lang="bn">{prayer.author}</span>{language !== 'bn' && prayer.authorEn && ` (${prayer.authorEn})`}</p>}
+        <div className="prayer-foot">
+          {prayer.listen && <a className="prayer-listen" href={prayer.listen} target="_blank" rel="noopener noreferrer"><Headphones size={17} /> {t('pr_listen')} <small>{t('pr_listen_note')}</small></a>}
+          <a className="prayer-back" href="#prayers-top" onClick={toTop}><ArrowUp size={17} /> {t('pr_back')}</a>
+        </div>
       </article>)}
     </main>
   </SubPageShell>
