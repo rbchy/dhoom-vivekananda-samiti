@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, UserPlus } from 'lucide-react'
-import SubPageShell, { useSubPage, PageBanner } from '../components/SubPageShell'
+import SubPageShell, { newId, useSubPage, PageBanner } from '../components/SubPageShell'
 import FormGuide, { guideText } from '../components/FormGuide'
 import { supabase } from '../lib/supabaseClient'
 import { checkPhone, EMAIL_PATTERN } from '../lib/validation'
@@ -11,7 +11,8 @@ import '../calendar.css'
 import '../prayers.css'
 
 // Public page: /disciple-registration — disciples and devotees register as members of the Samiti.
-// Saved as "pending" in disciple_registrations; only admins can read it (Admin → Disciples & Blog).
+// Saved as "pending" in disciple_registrations; only admins can read it (Admin → Disciples & Blog),
+// and the admin is told by e-mail (Edge Function notify-admin).
 export const HELP_OPTIONS = ['puja', 'seva', 'festival', 'clinic', 'study']
 const empty = { full_name: '', guardian_name: '', date_of_birth: '', phone: '', email: '', address: '', occupation: '', is_initiated: false, diksha_guru: '', diksha_year: '', help_with: [], message: '', website: '' }
 
@@ -45,15 +46,19 @@ export default function DiscipleRegistrationPage() {
     if (Object.values(found).some(Boolean)) { setStatus('fix'); return }
     setSending(true); setStatus('')
     const clean = v => v.trim() || null
+    const id = newId()
     const { error } = await supabase.from('disciple_registrations').insert({
-      full_name: form.full_name.trim(), guardian_name: clean(form.guardian_name), date_of_birth: form.date_of_birth || null,
+      id, full_name: form.full_name.trim(), guardian_name: clean(form.guardian_name), date_of_birth: form.date_of_birth || null,
       phone: form.phone.trim(), email: clean(form.email), address: form.address.trim(), occupation: clean(form.occupation),
       is_initiated: form.is_initiated, diksha_guru: form.is_initiated ? clean(form.diksha_guru) : null,
       diksha_year: form.is_initiated && year ? Number(year) : null, help_with: form.help_with, message: clean(form.message), status: 'pending'
     })
     setSending(false)
     setStatus(error ? 'failed' : 'sent')
-    if (!error) { setForm(empty); window.scrollTo({ top: 0 }) }
+    if (!error) {
+      supabase.functions.invoke('notify-admin', { body: { table: 'disciple_registrations', id } }).catch(() => {}) // e-mail the admin; saved either way
+      setForm(empty); window.scrollTo({ top: 0 })
+    }
   }
 
   const field = (name, label, props = {}) => <div>

@@ -53,6 +53,11 @@ export default function PrayersPage() {
           </p>)}
         </div>
         {prayer.author && <p className="prayer-by">— <span lang="bn">{prayer.author}</span>{language !== 'bn' && prayer.authorEn && ` (${prayer.authorEn})`}</p>}
+        {prayer.audio && <div className="prayer-audio"><span>🎵 {t('pr_our_recording')}</span><audio controls preload="none" src={`${import.meta.env.BASE_URL}${prayer.audio}`} /></div>}
+        {prayer.meaning && <details className="prayer-meaning">
+          <summary>{t('pr_meaning')}</summary>
+          <div lang="bn">{prayer.meaning.split(/\n\s*\n/).map((para, i) => <p key={i}>{para}</p>)}</div>
+        </details>}
         <div className="prayer-foot">
           {prayer.listen && <a className="prayer-listen" href={prayer.listen} target="_blank" rel="noopener noreferrer"><Headphones size={17} /> {t('pr_listen')} <small>{t('pr_listen_note')}</small></a>}
           <a className="prayer-back" href="#prayers-top" onClick={toTop}><ArrowUp size={17} /> {t('pr_back')}</a>
