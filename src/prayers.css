@@ -42,3 +42,35 @@
 .bl-post.advice .bl-tag{background:#e3f4ea;color:#2e7d5b}
 .bl-empty{text-align:center;color:#6b5a50}
 .sub-back{display:inline-flex;align-items:center;gap:6px;margin:0 0 16px;color:#811d29;font-weight:700;text-decoration:none}
+
+/* Meaning (folded) and the Samiti's own recording under each prayer */
+.prayer-meaning{margin:18px 0 0;text-align:left;border:1px solid #ecd2a0;border-radius:10px;background:#fffdf7}
+.prayer-meaning summary{cursor:pointer;padding:10px 16px;font-weight:700;color:#811d29;list-style-position:inside}
+.prayer-meaning[open] summary{border-bottom:1px solid #f0dcb6}
+.prayer-meaning div{padding:12px 18px 4px;font-family:'Noto Serif Bengali',serif;line-height:1.85;color:#3c2a22}
+.prayer-meaning p{margin:0 0 12px}
+.prayer-audio{margin:18px 0 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;color:#8a4a12;font-weight:700}
+.prayer-audio audio{width:min(100%,420px)}
+
+/* Voice recording on the blog */
+.bl-filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.bl-filter button{padding:6px 14px;border-radius:999px;border:1px solid #cba775;background:#fff;color:#811d29;font:inherit;cursor:pointer}
+.bl-filter button.active{background:#811d29;color:#fff;border-color:#811d29}
+.bl-post.memory{border-left-color:#5b4a9e}
+.bl-post.memory .bl-tag{background:#ece8fa;color:#4a3a8a}
+.bl-audio{display:flex;align-items:center;gap:8px;margin:10px 0 0;color:#8a4a12}
+.bl-audio audio{width:min(100%,420px)}
+.bl-hint{align-self:end;margin:0;font-size:14px;color:#5b4a9e;line-height:1.5}
+.bl-voice{margin:16px 0;padding:14px 16px;border:1px dashed #cba775;border-radius:10px;background:#fff}
+.bl-voice legend{padding:0 6px;font-weight:700;color:#811d29}
+.vr-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:0;background:#c76a00;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.vr-btn.stop{background:#b3261e}
+.vr-btn.light{background:#fff;color:#811d29;border:1px solid #cba775}
+.vr-time{font-variant-numeric:tabular-nums;animation:vr-blink 1.2s infinite}
+@keyframes vr-blink{50%{opacity:.5}}
+@media (prefers-reduced-motion:reduce){.vr-time{animation:none}}
+.vr-done{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.vr-done audio{width:min(100%,360px)}
+.vr-interim{margin:10px 0 0;padding:8px 12px;border-radius:8px;background:#fdf3e1;color:#5d4a3c;font-style:italic}
+.vr-note{margin:10px 0 0;font-size:13px;color:#6b5a50;line-height:1.5}
+.vr-link{border:0;background:none;color:#811d29;text-decoration:underline;font:inherit;cursor:pointer;padding:0}
