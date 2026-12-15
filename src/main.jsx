@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import HelpButton from './components/HelpButton'
 import { createRoot } from 'react-dom/client'
 import { VisitQr } from './components/QrCodeButton'
 import StambhaPillar, { localDigits } from './components/StambhaPillar'
@@ -313,6 +314,7 @@ function App() {
     <header className="header">
       <a className="brand" href="#home" onClick={closeMenu} aria-label={t('brand_name')}><span className="brand-seal"><img src={`${import.meta.env.BASE_URL}emblem.svg`} alt="" /></span><span><strong>{t('brand_name')}</strong><em>{t('tag_worship')} <b>•</b> {t('tag_service')} <b>•</b> {t('tag_harmony')}</em></span></a>
       <LanguageSwitcher language={language} onChange={code => { setLanguage(code); closeMenu() }} label={t('choose_language')} />
+      <HelpButton t={t} />
       <button type="button" className="search-link search-mobile" onClick={() => { closeMenu(); setSearchOpen(true) }} aria-label={t('search_label')}><Search size={22} /></button>
       <button className="menu-toggle" type="button" onClick={() => setMenuOpen(open => !open)} aria-label={t('toggle_nav')} aria-expanded={menuOpen}>{menuOpen ? <X /> : <Menu />}</button>
       <nav className={menuOpen ? 'nav nav-open' : 'nav'} aria-label="Main navigation">

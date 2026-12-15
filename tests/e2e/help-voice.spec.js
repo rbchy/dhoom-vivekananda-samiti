@@ -58,3 +58,15 @@ test('first visit: a welcome note points to the help page once, and not again', 
   await page.waitForTimeout(2000)
   await expect(page.getByRole('dialog', { name: /First time here/ })).toHaveCount(0)
 })
+
+test('a Help button sits beside the language button on every page', async ({ page }) => {
+  for (const path of ['/', '/calendar', '/prayers', '/org/clinic']) {
+    await page.goto(path)
+    const help = page.locator('.help-button').first()
+    await expect(help, path).toBeVisible()
+    await expect(help).toHaveAttribute('href', /\/help$/)
+  }
+  await page.locator('.help-button').first().click()
+  await expect(page).toHaveURL(/\/help$/)
+  await expect(page.locator('.help-button')).toHaveAttribute('aria-current', 'page')
+})

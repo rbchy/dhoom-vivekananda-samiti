@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import HelpButton from '../components/HelpButton'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { ArrowLeft, BadgeCheck, CalendarDays, Clock, Flame, HeartHandshake, Images, Landmark, MapPin, Stethoscope } from 'lucide-react'
 import LanguageSwitcher from '../components/LanguageSwitcher'
@@ -78,6 +79,7 @@ export default function OrgPage() {
       <p className="org-bar-title"><img className="org-bar-logo" src={logo} alt="" width="44" height="44" /><span>{title}</span></p>
       <div className="org-bar-actions">
         <LanguageSwitcher language={language} onChange={setLanguage} label={t('choose_language')} />
+        <HelpButton t={t} />
         <Link to="/" state={{ restoreScroll: true }} className="org-back"><ArrowLeft size={17} /> {t('smriti_back')}</Link>
       </div>
     </header>

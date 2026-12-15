@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import HelpButton from './HelpButton'
 import { Link } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import LanguageSwitcher from './LanguageSwitcher'
@@ -30,6 +31,7 @@ export default function SubPageShell({ page, className = '', children }) {
       <Link to="/" className="org-bar-brand"><img src={`${home}emblem.svg`} alt="" /><span>{t('brand_name')}</span></Link>
       <div className="org-bar-actions">
         <LanguageSwitcher language={language} onChange={setLanguage} label={t('choose_language')} />
+        <HelpButton t={t} />
         <Link to="/" state={{ restoreScroll: true }} className="org-back"><ArrowLeft size={17} /> {t('smriti_back')}</Link>
       </div>
     </header>

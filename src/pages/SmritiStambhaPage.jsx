@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import HelpButton from '../components/HelpButton'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, Flame } from 'lucide-react'
 import LanguageSwitcher from '../components/LanguageSwitcher'
@@ -29,6 +30,7 @@ export default function SmritiStambhaPage() {
       <Link to="/" className="smriti-brand"><img src={`${import.meta.env.BASE_URL}emblem.svg`} alt="" /><span>{t('brand_name')}</span></Link>
       <div className="smriti-bar-actions">
         <LanguageSwitcher language={language} onChange={setLanguage} label={t('choose_language')} />
+        <HelpButton t={t} />
         <Link to="/" state={{ restoreScroll: true }} className="smriti-back"><ArrowLeft size={17} /> {t('smriti_back')}</Link>
       </div>
     </header>
