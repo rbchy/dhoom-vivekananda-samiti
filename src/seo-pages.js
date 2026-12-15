@@ -61,6 +61,16 @@ export const SEO_PAGES = [
     }
   },
   {
+    path: '/help',
+    priority: '0.4',
+    changefreq: 'monthly',
+    title: { en: 'Help — how to use this website', bn: 'সাহায্য — সাইট ব্যবহারের নিয়ম' },
+    description: {
+      en: 'How to use the Dhoom Vivekananda Samiti website: menu, language, search, worship times, prayers, voice memories, registration, donating and contact — in English, Bangla and Hindi.',
+      bn: 'ধুম বিবেকানন্দ সমিতির ওয়েবসাইট ব্যবহারের নিয়ম: মেনু, ভাষা, খোঁজা, পূজার সময়, প্রার্থনা, ভয়েসে স্মৃতি, নিবন্ধন, দান ও যোগাযোগ — বাংলা, ইংরেজি ও হিন্দিতে।'
+    }
+  },
+  {
     path: '/smriti-stambha',
     priority: '0.6',
     changefreq: 'yearly',

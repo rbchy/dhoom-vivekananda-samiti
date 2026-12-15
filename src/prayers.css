@@ -74,3 +74,16 @@
 .vr-interim{margin:10px 0 0;padding:8px 12px;border-radius:8px;background:#fdf3e1;color:#5d4a3c;font-style:italic}
 .vr-note{margin:10px 0 0;font-size:13px;color:#6b5a50;line-height:1.5}
 .vr-link{border:0;background:none;color:#811d29;text-decoration:underline;font:inherit;cursor:pointer;padding:0}
+
+/* Help page (/help) */
+.help-main{max-width:860px;margin:0 auto;padding:10px 16px 56px}
+.help-card{margin:0 0 20px;padding:20px 26px;border-radius:12px;background:#fffaf0;border:1px solid #ecd2a0;scroll-margin-top:90px}
+.help-card h2{margin:0 0 10px;font-size:clamp(20px,2.4vw,24px);color:#811d29}
+.help-card ol{margin:0;padding-left:22px;line-height:1.75;color:#3c2a22}
+.help-card li{margin:0 0 6px}
+.help-card .prayer-back{margin-top:8px;font-size:14px}
+.help-note{font-size:14px;color:#8a4a12}
+@media print{
+  .org-bar,.page-banner,.back-to-menu,.org-foot,.help-no-print,.welcome-bhajan{display:none!important}
+  .help-card{break-inside:avoid;background:#fff;border-color:#ccc}
+}

@@ -51,7 +51,8 @@ export default function MainMenu({ t, language, onNavigate, has = {} }) {
       { to: '/visits', label: t('menu_visits') },
       { to: '/bhavadhara', label: t('menu_bhavadhara') },
       { to: '/committee', label: t('menu_committee') },
-      { to: '/donors', label: t('menu_donors') }
+      { to: '/donors', label: t('menu_donors') },
+      { to: '/help', label: t('menu_help'), divider: true }
     ] },
     { key: 'orgs', label: t('nav_institutions'), items: [
       ...ORGANISATIONS.map(org => ({ to: `/org/${org.id}`, label: name(org) })),
@@ -62,6 +63,7 @@ export default function MainMenu({ t, language, onNavigate, has = {} }) {
       { href: '#events', label: t('events_title') },
       { to: '/calendar', label: t('cal_title') },
       { to: '/prayers', label: t('pr_title') },
+      { to: '/blog', label: t('pr_blog') },
       has.deities && { href: '#deities', label: t('deities_title') },
       has.notices && { href: '#notices', label: t('notices_title') }
     ] },

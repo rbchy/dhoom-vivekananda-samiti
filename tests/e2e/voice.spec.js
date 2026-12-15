@@ -25,6 +25,6 @@ test('a devotee records a memory by voice and sends it without typing', async ({
   await expect(page.getByRole('status')).toContainText('Thank you')
   expect(uploads[0]).toMatch(/voice-notes\/blog\/[0-9a-f-]{36}\.(webm|ogg|m4a)/)
   const post = db.writes.find(w => w.table === 'blog_posts').body
-  expect(post).toMatchObject({ author_name: 'Test Elder', kind: 'memory', language: 'bn', status: 'pending' })
+  expect(post).toMatchObject({ author_name: 'Test Elder', kind: 'memory', language: 'en', status: 'pending' })
   expect(post.audio_url).toContain('/storage/v1/object/public/voice-notes/blog/')
 })

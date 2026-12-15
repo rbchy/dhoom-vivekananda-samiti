@@ -5,10 +5,12 @@ import { Music2, Pause, Play } from 'lucide-react'
 // touches the page, so if the first try is blocked it starts on the first tap or key press.
 // It plays once, fades in softly, and stays off for the rest of the visit once paused.
 const STOPPED_KEY = 'dvs-bhajan-stopped'
-const readStopped = () => { try { return sessionStorage.getItem(STOPPED_KEY) === '1' } catch { return false } }
-const saveStopped = value => { try { value ? sessionStorage.setItem(STOPPED_KEY, '1') : sessionStorage.removeItem(STOPPED_KEY) } catch { /* private mode */ } }
 
-export default function WelcomeBhajan({ url, title, t }) {
+// label: the small word above the title (default "Bhajan"); storageKey: remembers "paused" for this visit
+// (the blog's Abahan Sangeet uses its own key, so pausing it does not stop the home page bhajan)
+export default function WelcomeBhajan({ url, title, t, label, storageKey = STOPPED_KEY }) {
+  const readStopped = () => { try { return sessionStorage.getItem(storageKey) === '1' } catch { return false } }
+  const saveStopped = value => { try { value ? sessionStorage.setItem(storageKey, '1') : sessionStorage.removeItem(storageKey) } catch { /* private mode */ } }
   const audioRef = useRef(null)
   const fadeRef = useRef(null)
   const [state, setState] = useState('idle') // idle | waiting | playing | paused | ended
@@ -68,8 +70,8 @@ export default function WelcomeBhajan({ url, title, t }) {
     <button type="button" onClick={toggle} aria-label={playing ? t('bhajan_pause') : t('bhajan_play')} title={playing ? t('bhajan_pause') : t('bhajan_play')}>
       <span className="welcome-bhajan-icon">{playing ? <Pause size={16} /> : <Play size={16} />}</span>
       <span className="welcome-bhajan-text">
-        <small><Music2 size={12} /> {t('bhajan_label')}</small>
-        <strong>{state === 'waiting' ? t('bhajan_tap') : title || t('bhajan_label')}</strong>
+        <small><Music2 size={12} /> {label || t('bhajan_label')}</small>
+        <strong>{state === 'waiting' ? t('bhajan_tap') : title || label || t('bhajan_label')}</strong>
       </span>
       {playing && <span className="welcome-bhajan-bars" aria-hidden="true"><i /><i /><i /></span>}
     </button>

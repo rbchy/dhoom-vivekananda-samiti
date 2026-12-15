@@ -3,15 +3,18 @@
 //   - the clock is frozen at TODAY so dates in the tests never drift
 //   - any other internet request (maps, fonts, social widgets) is blocked, so the run is offline
 //   - an uncaught JavaScript error on the page fails the test
+//   - the first-visit welcome note is marked as seen (except in tests named "first visit …")
 import { test as base, expect } from '@playwright/test'
 import { installFakeSupabase, SUPABASE_URL } from './support/fakeSupabase.js'
 import { TODAY } from './support/data.js'
 
 export const test = base.extend({
-  db: [async ({ page }, use) => {
+  db: [async ({ page }, use, testInfo) => {
     await page.route(url => !['localhost', '127.0.0.1'].includes(url.hostname) && !url.href.startsWith(SUPABASE_URL), route => route.abort())
     const db = await installFakeSupabase(page)
     await page.clock.setFixedTime(new Date(TODAY))
+    // the first-visit welcome note is tested on its own (help-voice.spec.js); elsewhere it is already "seen"
+    if (!testInfo.title.includes('first visit')) await page.addInitScript(() => { try { localStorage.setItem('dvs-help-seen', '1') } catch { /* no storage */ } })
     await use(db)
   }, { auto: true }],
 
