@@ -1,0 +1,13 @@
+/* First-visit welcome note (bottom centre, above the floating buttons) */
+.fv-help{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:70;width:min(440px,calc(100vw - 24px));padding:18px 20px 16px;border-radius:14px;background:#fffaf0;border:1px solid #e9c98f;border-top:5px solid #c76a00;box-shadow:0 14px 40px rgba(60,25,10,.28);color:#3c2a22;animation:fv-in .4s ease-out}
+@keyframes fv-in{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (prefers-reduced-motion:reduce){.fv-help{animation:none}}
+.fv-help h2{display:flex;align-items:center;gap:8px;margin:0 28px 6px 0;font-size:19px;color:#811d29}
+.fv-help p{margin:0 0 8px;line-height:1.55}
+.fv-help ul{margin:0 0 12px;padding:0;list-style:none;line-height:1.6;font-size:14.5px}
+.fv-close{position:absolute;top:10px;right:10px;border:0;background:none;color:#811d29;cursor:pointer;padding:4px}
+.fv-actions{display:flex;gap:10px;flex-wrap:wrap}
+.fv-primary{padding:9px 18px;border-radius:8px;background:#811d29;color:#fff;text-decoration:none;font-weight:700}
+.fv-later{padding:9px 16px;border-radius:8px;border:1px solid #cba775;background:#fff;color:#811d29;font:inherit;font-weight:700;cursor:pointer}
+@media (max-width:600px){.fv-help{bottom:80px}}
+@media print{.fv-help{display:none}}
