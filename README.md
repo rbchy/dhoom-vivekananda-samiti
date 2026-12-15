@@ -5,8 +5,10 @@
 <!-- ============ STATUS BAR ============ -->
 [![CI](https://github.com/rbchy/dhoom-vivekananda-samiti/actions/workflows/ci.yml/badge.svg)](https://github.com/rbchy/dhoom-vivekananda-samiti/actions/workflows/ci.yml)
 [![Deploy](https://github.com/rbchy/dhoom-vivekananda-samiti/actions/workflows/deploy.yml/badge.svg)](https://github.com/rbchy/dhoom-vivekananda-samiti/actions/workflows/deploy.yml)
-![Security tests](https://img.shields.io/badge/DB%20security%20checks-72-22c55e?style=flat-square&logo=postgresql&logoColor=white)
-![E2E tests](https://img.shields.io/badge/Playwright%20E2E-76%20passed-2EAD33?style=flat-square&logo=playwright&logoColor=white)
+![Security tests](https://img.shields.io/badge/DB%20security%20checks-98-22c55e?style=flat-square&logo=postgresql&logoColor=white)
+![E2E tests](https://img.shields.io/badge/Playwright%20E2E-145%20passed-2EAD33?style=flat-square&logo=playwright&logoColor=white)
+![Unit tests](https://img.shields.io/badge/unit%20tests-38-22c55e?style=flat-square&logo=nodedotjs&logoColor=white)
+![All tests](https://img.shields.io/badge/CI%20tests-281%20%2F%20281-22c55e?style=flat-square&logo=githubactions&logoColor=white)
 ![Languages](https://img.shields.io/badge/UI%20languages-10-0d9488?style=flat-square&logo=googletranslate&logoColor=white)
 ![Roles](https://img.shields.io/badge/staff%20roles-3%20%2B%20approvals-155e75?style=flat-square)
 ![Status](https://img.shields.io/badge/Status-Pre--launch-f59e0b?style=flat-square)
@@ -48,7 +50,8 @@ where changes by the secretary wait for **approval** by the right admin.
 | 🌐 **Languages** | 10 (incl. Bangla, Arabic RTL) |
 | 👥 **Staff roles** | Main Admin · Accounts Admin · Secretary |
 | 🗄️ **Database** | Supabase PostgreSQL, RLS on every table |
-| ✅ **CI** | build + 14 unit tests + 76 Playwright end-to-end tests + 72 database security checks |
+| ✅ **CI** | build + 38 unit tests + 145 Playwright end-to-end tests + 98 database security checks = **281** |
+| 💾 **Backup** | weekly, encrypted, in GitHub Actions (database 90 days, photos 28 days) |
 | 🚀 **CD** | GitHub Pages after green CI |
 | 📱 **Apps** | Android / iOS via Capacitor |
 | 📖 **Help** | [docs/ADMIN-HELP.md](docs/ADMIN-HELP.md) (Bangla) |
@@ -91,6 +94,11 @@ Also: annual clothes distribution and a Gita learning centre for children.
 - **Share any event or notice** to WhatsApp, Facebook, Messenger, or copy ready-made text; shared links open the exact post
 - QR code to open the site on a phone
 - 10 languages, right-to-left Arabic, installable web app
+- **Prayer and Music**: Sri Sri Ramakrishna Vandana and other prayers with meanings in simple Bangla, listen links
+- **Devotees' blog**, **disciple registration** and **voice memories** (speak instead of typing; speech-to-text)
+- **Holy Visits**, **Bhavadhara** directory, **Smriti Stambha**, committee (founding 1923 to today) and honoured donors
+- Service pages: annual clothes distribution, Gita learning centre for children
+- Help page with a first-visit welcome note; a Help button beside the language button
 
 </td>
 <td width="50%" valign="top">
@@ -99,9 +107,11 @@ Also: annual clothes distribution and a Gita learning centre for children.
 
 - Temple content, events, gallery (photo auto-enhance), announcements, yearly event list
 - Worship schedule, temple info & committee, mission & deities
-- **Donations** — office entry, verify online donations, receipts
+- **Donations** — office entry, verify online donations, **numbered DVS money receipts** (print, A5 receipt-book pages) sent automatically by **e-mail and SMS** — [setup](docs/RECEIPT-SENDING.md)
 - **Monthly subscriptions** and payments
 - **Income & expenditure** ledger, account heads, statements, CSV export
+- **Accounts for audit**: every transaction verified by a second person and locked, fortnightly / monthly / periodical statements prepared by the system, archived and e-mailed — [guide](docs/FINANCE-REPORTS.md)
+- Disciples, blog posts, holy-visit memories, Bhavadhara entries and donor honours wait for approval
 - Website messages
 - **Approvals** — see before/after, approve or reject with a reason
 - **My Requests** for the secretary, **Staff & Roles** for the main admin
@@ -287,9 +297,9 @@ online `donations`, `subscriptions`.
 ```mermaid
 flowchart LR
   DEV["💻 commit on main<br/>or pull request"] --> CI{"CI<br/>ci.yml"}
-  CI --> J1["🔨 Build website<br/>npm ci · vite build<br/>app code present · no secrets"]
-  CI --> J3["🎭 End-to-end<br/>Playwright · Chromium<br/>desktop + phone · 76 tests"]
-  CI --> J2["🐘 Database & security<br/>PostgreSQL 16 service<br/>all SQL files + 72 checks"]
+  CI --> J1["🔨 Build website<br/>npm ci · 38 unit tests · vite build<br/>app code present · no secrets"]
+  CI --> J3["🎭 End-to-end<br/>Playwright · Chromium<br/>desktop + phone · 145 tests"]
+  CI --> J2["🐘 Database & security<br/>PostgreSQL 16 service<br/>all SQL files + 98 checks"]
   J1 & J2 & J3 -->|all green on main| CD["🚀 Deploy<br/>deploy.yml"]
   CD --> PAGES(["GitHub Pages<br/>rbchy.github.io/dhoom-vivekananda-samiti"])
   J1 & J2 & J3 -->|any red| STOP["⛔ no deploy"]
@@ -297,10 +307,12 @@ flowchart LR
 
 | Workflow | When | What it does |
 |---|---|---|
-| [`ci.yml`](.github/workflows/ci.yml) | every push to `main`, every pull request, manual | **Build:** installs packages, runs 14 unit tests of the social-post function against a fake Graph API, builds the site, checks the app code is in the bundle and no secret key leaked. **End-to-end:** builds the site against a fake Supabase and runs 76 Playwright tests in Chromium on a desktop and a Pixel 7 screen; the report is kept as an artifact when a test fails. **Database:** runs every file in `supabase/` on a fresh PostgreSQL 16 (twice where re-runs must be safe), seeds and removes test data, then [`99-security-tests.sql`](supabase/tests/99-security-tests.sql) |
+| [`ci.yml`](.github/workflows/ci.yml) | every push to `main`, every pull request, manual | **Build:** installs packages, runs 38 unit tests of the Edge Functions (14 for social-post against a fake Graph API, 24 for send-receipt and finance-report), builds the site, checks the app code is in the bundle and no secret key leaked. **End-to-end:** builds the site against a fake Supabase and runs 145 Playwright tests in Chromium on a desktop and a Pixel 7 screen; the report is kept as an artifact when a test fails. **Database:** runs every file in `supabase/` on a fresh PostgreSQL 16 (twice where re-runs must be safe), seeds and removes test data, then [`99-security-tests.sql`](supabase/tests/99-security-tests.sql) |
 | [`deploy.yml`](.github/workflows/deploy.yml) | after CI succeeds on `main`, manual | Builds with repository **variables** (`VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY`, donation details) and publishes to GitHub Pages; skipped until the variables are set |
+| [`supabase-weekly-backup.yml`](.github/workflows/supabase-weekly-backup.yml) | every Sunday, manual | `pg_dump` of the database and a copy of every Storage file, encrypted with AES-256 and kept as artifacts (database 90 days, photos 28 days) |
+| [`supabase-keep-alive.yml`](.github/workflows/supabase-keep-alive.yml) | every 3 days, manual | a small read query so the free Supabase project is not paused |
 
-**What the 72 database checks prove** (excerpt)
+**What the 98 database checks prove** (excerpt)
 
 | Area | Examples |
 |---|---|
@@ -311,6 +323,10 @@ flowchart LR
 | Secretary | **cannot** write any table directly or approve; requests go to the right admin and are applied only after approval (id cannot be changed) |
 | Workflow | reject needs a reason; rejected delete does not delete; settings upsert applied; main admin cannot remove their own role |
 | Social post log | only the main admin can read it; nobody can write or delete it from the website (only the Edge Function) |
+| Smriti Stambha | visitors see only published names; the secretary's new name waits for the main admin |
+| Pranam mantras and seeds | each deity gets its own mantra once; a mantra the admin wrote is never overwritten |
+| Accounts audit | a new expense starts unverified; the person who entered it cannot verify it; a verified entry cannot be changed, deleted or verified twice; only the main admin can take a verification back, with a reason; every step is logged and the log cannot be deleted |
+| Statements and receipts | only the accounts admin chooses who receives statements, and only e-mail addresses; nobody writes statements or reads receipt deliveries from the website |
 
 Run the same checks locally:
 
@@ -338,17 +354,27 @@ flowchart LR
 | Spec | Tests | What it proves |
 |---|---:|---|
 | [`home`](tests/e2e/home.spec.js) | 5 × 2 | six institutions; only active worship rows, today marked; only published, upcoming events, soonest first; gallery filters by category and institution; notices |
-| [`search`](tests/e2e/search.spec.js) | 6 + 5 | `/` and Ctrl+K open it; English **and** Bangla words find the same temple; Enter jumps to it; drafts are not searchable; "no results"; Escape |
+| [`hero`](tests/e2e/hero.spec.js) | 6 × 2 | banner slideshow and dots; the saying under each picture follows it in Bangla and Hindi; language change keeps the picture; the next saying on each return |
+| [`search`](tests/e2e/search.spec.js) | 6 + 5 | `/` and Ctrl+K open it; English **and** Bangla words find the same temple; Enter jumps to it; events, photos and worship times found; drafts are not searchable; Escape |
 | [`org-pages`](tests/e2e/org-pages.spec.js) | 11 × 2 | each of the six `/org/<id>` pages; full text and pranam mantra; only its own photos; a draft never shows; Bangla; unknown id goes home |
-| [`menu`](tests/e2e/menu.spec.js) | 2 × 2 | Institutions dropdown (accordion on a phone); Smriti Stambha order, drafts hidden |
+| [`menu`](tests/e2e/menu.spec.js) | 6 × 2 | Institutions dropdown (accordion on a phone); Smriti Stambha order, drafts hidden; About menu to Holy Visits and Bhavadhara; menu button on a phone |
+| [`visits-bhavadhara`](tests/e2e/visits-bhavadhara.spec.js) | 6 × 2 | holy visits newest first, only approved memories; a memory is sent as pending with a private contact; Bhavadhara grouped by country, search and filters |
+| [`donors-committee`](tests/e2e/donors-committee.spec.js) | 6 + 5 | donors highest first, Bangla names and digits; no donor shown without consent; current committee in position order, earlier committees below |
+| [`footer`](tests/e2e/footer.spec.js) | 3 × 2 | description and address; ধূম and Bangla digits in Bangla; an address saved by the admin |
+| [`prayers`](tests/e2e/prayers.spec.js) | 7 | Sri Sri Ramakrishna Vandana with stanzas and author; jump index; Bangla meanings folded until opened; disciple registration and blog posts sent as pending |
+| [`help-voice`](tests/e2e/help-voice.spec.js) | 6 | help page in English and Bangla; first-visit welcome note once; Help button beside the language button; record button opens the voice form; blog music |
+| [`voice`](tests/e2e/voice.spec.js) | 1 | a devotee records a memory by voice and sends it without typing |
 | [`language`](tests/e2e/language.spec.js) | 12 | all 10 languages without raw translation keys; Bangla kept after reload; Arabic right-to-left |
 | [`calendar`](tests/e2e/calendar.spec.js) | 4 | current month; yearly festivals "date to be announced"; dated festival not listed twice; month and year navigation; **.ics download** with the right date |
 | [`forms`](tests/e2e/forms.spec.js) | 6 | contact and donation validation (nothing sent on errors); the exact row sent: trimmed, `status: new` / `pending`, no "verified"; server error keeps the text |
 | [`admin`](tests/e2e/admin.spec.js) | 5 | `/admin` and the dashboard need a login; password checks; wrong password; **an account without a staff role is refused and signed out**; the main admin gets in |
+| [`images`](tests/e2e/images.spec.js) | 2 | an uploaded 2400 px PNG becomes a 1600 px WebP, with or without auto-enhance |
+| [`seo`](tests/e2e/seo.spec.js) | 2 | each public page has its own description and canonical link; admin pages are hidden from search engines |
+| [`share`](tests/e2e/share.spec.js) | 2 | share panel with WhatsApp, Facebook, e-mail and copy link; the link is shown when copying is blocked |
 | [`resilience`](tests/e2e/resilience.spec.js) | 2 | one table down: the rest of the page still works |
 
-Desktop runs all 53; the phone (Pixel 7) runs the 23 that depend on screen size. Checked by breaking the app on
-purpose: showing unpublished events and sending an untrimmed message both turn tests red.
+Desktop runs all 98; the phone (Pixel 7) runs the 47 that depend on screen size: **145** in each CI run. Checked by
+breaking the app on purpose: showing unpublished events and sending an untrimmed message both turn tests red.
 
 ```bash
 npx playwright install chromium   # once
@@ -396,12 +422,17 @@ mindmap
       Donations and subscriptions
       Contact and map
       10 languages
+      Prayer and Music
+      Blog and voice memories
+      Holy Visits and Bhavadhara
     Admin dashboard
       Content
       Accounts
         Donations
         Subscriptions
         Income and expenditure
+        Receipts by e-mail and SMS
+        Audit statements
       Approvals
       Staff and roles
     Supabase
@@ -410,7 +441,8 @@ mindmap
       Storage
       Approval functions
     Delivery
-      CI build and DB tests
+      CI build, E2E and DB tests
+      Weekly encrypted backup
       GitHub Pages
       Capacitor apps
 ```
@@ -439,15 +471,23 @@ dhoom-vivekananda-samiti/
 │   ├── security-audit.sql       read-only report
 │   ├── test-data-seed.sql / remove-test-data.sql
 │   ├── social-posts-schema.sql  log of Facebook / Instagram posts
-│   ├── functions/social-post/   Edge Function + unit tests (Meta Graph API)
-│   └── tests/                   CI-only Supabase mock, 72 checks, runner
+│   ├── finance-audit.sql        verification, lock and log of every transaction
+│   ├── functions/
+│   │   ├── social-post/         Facebook / Instagram posting + unit tests (Meta Graph API)
+│   │   ├── send-receipt/        money receipt by e-mail (Resend) and SMS + unit tests
+│   │   ├── finance-report/      statements for audit, archived and e-mailed + unit tests
+│   │   └── notify-admin/        e-mail notice to the admin
+│   └── tests/                   CI-only Supabase mock, 98 checks, runner
 ├── tests/e2e/                   Playwright specs, fake Supabase, sample data
 ├── playwright.config.js         desktop + phone projects, builds and serves the site
 ├── docs/
 │   ├── ADMIN-HELP.md            full help guide (Bangla)
 │   ├── SOCIAL-AUTOPOST.md       Facebook / Instagram auto-post setup (Bangla)
+│   ├── RECEIPT-SENDING.md       money receipts by e-mail and SMS (Bangla)
+│   ├── FINANCE-REPORTS.md       verification and statements for audit (Bangla)
 │   └── banner.svg
-├── .github/workflows/           ci.yml, deploy.yml
+├── scripts/                     SEO build, IndexNow, logos, storage backup
+├── .github/workflows/           ci.yml, deploy.yml, supabase-weekly-backup.yml, supabase-keep-alive.yml
 ├── capacitor.config.json        mobile app settings
 └── .env.example                 settings template (copy to .env)
 ```
@@ -495,6 +535,12 @@ Then turn off public sign-up, add staff logins and give roles in **Staff & Roles
 | 16 Nov 2026 | Home banner with Sri Ramakrishna and Belur Math; Facebook Page / Instagram auto-posting (Edge Function, log table, 14 unit + 7 DB tests) |
 | 20 Nov 2026 | Dropdown menu, site search, a page per institution, festival calendar (72 DB checks) |
 | 20 Nov 2026 | Playwright end-to-end tests: 76 tests on desktop and phone against a fake Supabase; new `e2e` job in CI, deploy waits for it |
+| 23 Nov 2026 | Numbered DVS money receipts, sent by e-mail and SMS; accounts for audit (every transaction verified, statements archived and e-mailed); a logo for every institution; service pages; subscriptions in cash, bKash, Nagad, Rocket or bank |
+| 26–28 Nov 2026 | Real temple and office photos; Bhavadhara slideshow with sayings of Thakur, Ma and Swamiji; back buttons; Income & Expenditure help in Bangla and English |
+| 4–6 Dec 2026 | Committee page with the founding (1923), 2nd and 3rd committees; land and financial donors; bigger Smriti Stambha photos |
+| 7 Dec 2026 | Weekly encrypted backup of the database and Storage photos; keep-alive for the free Supabase project |
+| 12 Dec 2026 | Admin forms new look; real photos of Ma Kali, Ramakrishna Mandir and GouriShankar Funeral Temple; Prayer and Music page |
+| 14 Dec 2026 | Prayers with Bangla meanings; disciple registration; devotees' blog; voice memories with speech-to-text; help page with first-visit note. CI: **281 / 281** (145 E2E · 98 DB · 38 unit) |
 
 ## 📈 Roadmap
 
@@ -507,9 +553,12 @@ Then turn off public sign-up, add staff logins and give roles in **Staff & Roles
 - [ ] `og:image` tags, `sitemap.xml`, `robots.txt`, 404 page
 - [x] Separate page per institution
 - [ ] Community clinic page with doctor schedule
-- [ ] PDF donation receipts and a public yearly accounts summary
+- [x] Printable money receipts, sent to the donor by e-mail and SMS
+- [x] Verification of every transaction and statements for audit
+- [ ] Public yearly accounts summary
 - [x] Playwright end-to-end tests for public pages, search, calendar, donation, contact and login
 - [ ] Playwright tests for the admin dashboard: secretary request → admin approval
+- [x] Weekly encrypted backup of the database and photos
 - [x] Automatic posting to the Facebook Page and Instagram (level 3) — needs the Meta setup in [docs/SOCIAL-AUTOPOST.md](docs/SOCIAL-AUTOPOST.md)
 
 ## 🔗 Related
