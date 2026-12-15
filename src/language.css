@@ -42,3 +42,9 @@ html:lang(en) .hero-orgs{padding-top:14px}
 @keyframes hero-orgs-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 [dir="rtl"] .hero-orgs-track{animation-direction:reverse}
 @media(prefers-reduced-motion:reduce){.hero-orgs{mask-image:none}.hero-orgs-track{animation:none;width:auto;justify-content:center}.hero-orgs ul{flex-wrap:wrap;justify-content:center;row-gap:6px}.hero-orgs ul+ul{display:none}.hero-orgs li:last-child::after{content:none}}
+/* Help button, beside the language button */
+.help-button{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #cba775;color:var(--maroon,#811d29);border-radius:4px;padding:7px 10px;font:600 13px 'DM Sans',sans-serif;text-decoration:none;white-space:nowrap}
+.help-button:hover,.help-button:focus-visible{background:#fbf2e2}
+.help-button[aria-current="page"]{background:#811d29;color:#fff;border-color:#811d29}
+@media(max-width:850px){.help-button{padding:6px 8px}}
+@media(max-width:600px){.help-button span{display:none}}
