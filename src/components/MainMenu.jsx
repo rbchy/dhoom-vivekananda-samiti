@@ -40,6 +40,7 @@ export default function MainMenu({ t, language, onNavigate, has = {} }) {
   const [openKey, setOpenKey] = useState(null)
   const navRef = useRef(null)
   const hoverTimer = useRef(null)
+  const hoverOpened = useRef({ key: null, at: 0 }) // which group the mouse just opened, and when
   const name = org => (language === 'bn' ? org.name_bn : org.name_en)
 
   const groups = [
@@ -107,7 +108,18 @@ export default function MainMenu({ t, language, onNavigate, has = {} }) {
   useEffect(() => () => clearTimeout(hoverTimer.current), [])
 
   const canHover = () => window.matchMedia('(hover: hover) and (min-width: 851px)').matches
-  function enter(key) { if (!canHover()) return; clearTimeout(hoverTimer.current); setOpenKey(key) }
+  function enter(key) {
+    if (!canHover()) return
+    clearTimeout(hoverTimer.current)
+    if (openKey !== key) hoverOpened.current = { key, at: performance.now() }
+    setOpenKey(key)
+  }
+  // A click on a group button toggles it — except right after the mouse opened it by hovering:
+  // then the click means "open", so the menu must not close again (seen in Firefox)
+  function toggle(key) {
+    const justHovered = hoverOpened.current.key === key && performance.now() - hoverOpened.current.at < 600
+    setOpenKey(current => (current === key && !justHovered ? null : key))
+  }
   function leave() { if (!canHover()) return; clearTimeout(hoverTimer.current); hoverTimer.current = setTimeout(() => setOpenKey(null), 180) }
   function pick() { setOpenKey(null); onNavigate?.() }
 
@@ -116,7 +128,7 @@ export default function MainMenu({ t, language, onNavigate, has = {} }) {
     {groups.map(group => {
       const open = openKey === group.key
       return <div className={open ? 'nav-dd open' : 'nav-dd'} key={group.key} onMouseEnter={() => enter(group.key)} onMouseLeave={leave}>
-        <button type="button" className="nav-dd-btn" data-group={group.key} aria-expanded={open} aria-controls={`menu-${group.key}`} onClick={() => setOpenKey(open ? null : group.key)}>
+        <button type="button" className="nav-dd-btn" data-group={group.key} aria-expanded={open} aria-controls={`menu-${group.key}`} onClick={() => toggle(group.key)}>
           {group.label}<ChevronDown size={15} aria-hidden="true" />
         </button>
         <ul className="nav-dd-menu" id={`menu-${group.key}`} hidden={!open}>

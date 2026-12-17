@@ -8,8 +8,10 @@ test('the Institutions menu lists all six and opens one', async ({ page, isMobil
   await page.goto('/')
   if (isMobile) await page.getByRole('button', { name: 'Toggle navigation' }).click()
   await page.getByRole('button', { name: 'Institutions' }).first().click()
-  for (const name of INSTITUTIONS) await expect(page.getByRole('link', { name, exact: true }).first()).toBeVisible()
-  await page.getByRole('link', { name: 'Sree Sree Basanti Durga Mandir', exact: true }).first().click()
+  // inside the open menu (the banner also has a moving strip with the same names)
+  const menu = page.locator('#menu-orgs')
+  for (const name of INSTITUTIONS) await expect(menu.getByRole('link', { name, exact: true })).toBeVisible()
+  await menu.getByRole('link', { name: 'Sree Sree Basanti Durga Mandir', exact: true }).click()
   await expect(page).toHaveURL(/\/org\/durga$|#org-durga$/)
 })
 
@@ -44,3 +46,16 @@ for (const width of [320, 360, 390]) {
     await expect(page.locator('nav.nav-open')).toBeVisible()
   })
 }
+
+test('a menu opened by the mouse stays open when its button is then clicked', async ({ page, browserName }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop' && testInfo.project.name !== 'firefox', 'needs a mouse (hover)')
+  await page.goto('/')
+  const button = page.getByRole('button', { name: 'Institutions' }).first()
+  await button.hover()
+  await expect(page.locator('#menu-orgs')).toBeVisible()
+  await button.click()
+  await expect(page.locator('#menu-orgs'), `${browserName}: the click must not close a menu the mouse just opened`).toBeVisible()
+  await page.waitForTimeout(800)
+  await button.click() // a later click closes it as before
+  await expect(page.locator('#menu-orgs')).toBeHidden()
+})
