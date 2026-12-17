@@ -45,10 +45,14 @@ test('home page loads with live data from Supabase', async ({ page }) => {
   await page.waitForLoadState('networkidle')
   await expect(page.locator('#events')).toBeVisible()
   await expect(page.getByText('Events are temporarily unavailable')).toHaveCount(0)
-  // the banner photo really loaded
-  const banner = page.locator('.hero img').first()
-  await expect(banner).toBeVisible()
-  expect(await banner.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true)
+  // the banner photo (a CSS background of .hero) is published and really is a picture
+  const hero = page.locator('.hero').first()
+  await expect(hero).toBeVisible()
+  const url = await hero.evaluate(el => (getComputedStyle(el).backgroundImage.match(/url\("?([^")]+)"?\)/) || [])[1])
+  expect(url, 'banner background image').toBeTruthy()
+  const picture = await page.request.get(url)
+  expect(picture.status(), url).toBe(200)
+  expect(picture.headers()['content-type'], url).toMatch(/^image\//)
 })
 
 test('prayers, help and blog show their content', async ({ page }) => {
