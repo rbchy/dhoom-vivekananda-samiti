@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import SearchButton from './components/SearchButton'
 import HelpButton from './components/HelpButton'
 import { createRoot } from 'react-dom/client'
 import { VisitQr } from './components/QrCodeButton'
@@ -9,7 +10,7 @@ import { loadSmritiNames, pickText as pickSmriti } from './lib/smriti'
 import './smriti.css'
 import { BrowserRouter, Link, MemoryRouter, Navigate, Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
 import { findSeoPage, NOINDEX_PREFIXES } from './seo-pages'
-import { CalendarDays, Church, Clock, ExternalLink, Flame, HeartHandshake, Images, Landmark, Mail, MapPin, Menu, Pause, Phone, Play, Repeat, Search, Stethoscope, X, Shirt, BookOpen, MapPinHouse, Sunrise, Sunset, ArrowRight } from 'lucide-react'
+import { CalendarDays, Church, Clock, ExternalLink, Flame, HeartHandshake, Images, Landmark, Mail, MapPin, Menu, Pause, Phone, Play, Repeat, Stethoscope, X, Shirt, BookOpen, MapPinHouse, Sunrise, Sunset, ArrowRight } from 'lucide-react'
 import './styles.css'
 import './language.css'
 import './organisations.css'
@@ -177,6 +178,15 @@ function App() {
   const [galleryOrg, setGalleryOrg] = useState('all')
   const [lightbox, setLightbox] = useState(null)
   const [searchOpen, setSearchOpen] = useState(false)
+  // The Search button on other pages leads here with ?search=1: open the search box, then tidy the address
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    if (!params.has('search')) return
+    params.delete('search')
+    const rest = params.toString()
+    history.replaceState(history.state, '', window.location.pathname + (rest ? `?${rest}` : '') + window.location.hash)
+    setSearchOpen(true)
+  }, [])
   useEffect(() => {
     const hash = window.location.hash
     if (!hash || hash.length < 2) return
@@ -315,11 +325,11 @@ function App() {
       <a className="brand" href="#home" onClick={closeMenu}><span className="brand-seal"><img src={`${import.meta.env.BASE_URL}emblem.svg`} alt="" /></span><span><strong>{t('brand_name')}</strong><em>{t('tag_worship')} <b>•</b> {t('tag_service')} <b>•</b> {t('tag_harmony')}</em></span></a>
       <LanguageSwitcher language={language} onChange={code => { setLanguage(code); closeMenu() }} label={t('choose_language')} />
       <HelpButton t={t} />
-      <button type="button" className="search-link search-mobile" onClick={() => { closeMenu(); setSearchOpen(true) }} aria-label={t('search_label')}><Search size={22} /></button>
+      <SearchButton t={t} onOpen={() => { closeMenu(); setSearchOpen(true) }} />
       <button className="menu-toggle" type="button" onClick={() => setMenuOpen(open => !open)} aria-label={t('toggle_nav')} aria-expanded={menuOpen}>{menuOpen ? <X /> : <Menu />}</button>
       <nav className={menuOpen ? 'nav nav-open' : 'nav'} aria-label="Main navigation">
         <MainMenu t={t} language={language} onNavigate={closeMenu} has={{ story: Boolean(story && (pick(story, 'body', language) || pick(story, 'title', language))), mission: missions.length > 0, deities: deities.length > 0, notices: announcements.length > 0, slideshow: gallery.length > 0 }} />
-        <StaffLoginBadge language={language} loginLabel={t('admin_login')} onNavigate={closeMenu} /><button type="button" className="search-link" onClick={() => { closeMenu(); setSearchOpen(true) }} aria-label={t('search_label')} title={`${t('search_label')} ( / )`}><Search size={20} /></button>
+        <StaffLoginBadge language={language} loginLabel={t('admin_login')} onNavigate={closeMenu} />
       </nav>
     </header>
     <main>
