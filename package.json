@@ -17,16 +17,16 @@
     "test:e2e:ui": "playwright test --ui"
   },
   "dependencies": {
-    "@supabase/supabase-js": "2.118.0",
-    "@vitejs/plugin-react": "6.1.2",
-    "lucide-react": "1.64.0",
+    "@supabase/supabase-js": "2.120.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "lucide-react": "1.91.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "react-router-dom": "7.18.5",
-    "vite": "8.3.8"
+    "react-router-dom": "7.18.7",
+    "vite": "8.4.2"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.1",
+    "@playwright/test": "1.66.0",
     "vite-plugin-singlefile": "2.3.4"
   }
 }
