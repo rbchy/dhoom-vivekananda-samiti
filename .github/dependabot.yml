@@ -1,0 +1,32 @@
+# Dependabot: proposes package updates as Pull Requests, so CI tests them before anything changes.
+# The versions in package.json are pinned (exact); nothing updates by itself.
+#   - npm: every Monday; small updates (minor + patch) come together in one Pull Request,
+#     big (major) updates one by one — read their notes before merging.
+#   - GitHub Actions used by the workflows: once a month.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "04:30"
+      timezone: Asia/Dhaka
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
+    commit-message:
+      prefix: "deps"
+    labels: ["dependencies"]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "ci"
+    labels: ["dependencies"]
