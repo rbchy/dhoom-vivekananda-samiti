@@ -108,7 +108,7 @@ export default function CalendarPage() {
 
   return <div className="org-page cal-page">
     <header className="org-bar">
-      <Link to="/" className="org-bar-brand"><img src={`${home}emblem.svg`} alt="" /><span>{t('brand_name')}</span></Link>
+      <Link to="/" className="org-bar-brand" aria-label={t('brand_name')}><img src={`${home}emblem.svg`} alt="" /><span>{t('brand_name')}</span></Link>
       <div className="org-bar-actions">
         <LanguageSwitcher language={language} onChange={setLanguage} label={t('choose_language')} />
         <HelpButton t={t} />
@@ -132,13 +132,13 @@ export default function CalendarPage() {
           <button type="button" onClick={() => goTo(year, month + 1)} aria-label={t('cal_next')}><ChevronRight size={22} /></button>
           <button type="button" className="cal-today-btn" onClick={() => goTo(now.getFullYear(), now.getMonth())}>{t('cal_today')}</button>
         </div>
-        <div className="cal-grid" role="grid">
-          {weekdays.map(w => <div className="cal-wd" role="columnheader" key={w}>{w}</div>)}
+        <div className="cal-grid">
+          {weekdays.map(w => <div className="cal-wd" key={w} aria-hidden="true">{w}</div>)}
           {cells.map((day, i) => {
             if (!day) return <div className="cal-cell empty" key={`e${i}`} />
             const key = dateKey(year, month, day)
             const list = byDay[key] || []
-            return <div key={key} role="gridcell" className={`cal-cell${key === today ? ' today' : ''}${list.length ? ' has-event' : ''}${key < today ? ' past' : ''}`}>
+            return <div key={key} className={`cal-cell${key === today ? ' today' : ''}${list.length ? ' has-event' : ''}${key < today ? ' past' : ''}`}>
               <span className="cal-day">{num(day)}</span>
               {list.map(event => <button type="button" key={event.id} className="cal-chip" onClick={() => setOpen(event)}>{pick(event, 'title', language)}</button>)}
             </div>

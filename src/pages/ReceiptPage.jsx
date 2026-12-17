@@ -133,7 +133,7 @@ function SharePanel({ type, data, fundName }) {
   const intl = intlPhone(phone)
 
   const refresh = () => loadDeliveries(type, data.id).then(setHistory)
-  useEffect(() => { refresh() }, [type, data.id]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { refresh() }, [type, data.id])
 
   async function send(channels) {
     setBusy(channels.join()); setOutcome(null)

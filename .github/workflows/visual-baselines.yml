@@ -1,0 +1,59 @@
+# Makes (or remakes) the expected pictures for the visual tests (tests/e2e/visual.spec.js)
+# and commits them to the branch it is run on.
+#
+# When: once at the start, and again after an INTENDED design change (new colours, new layout).
+# How:  GitHub → Actions → "Update visual baselines" → Run workflow → choose the branch → Run.
+# The pictures are made here, on GitHub's computer, so they match the CI test run exactly.
+name: Update visual baselines
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: visual-baselines-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  baselines:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install packages
+        run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Take the pictures (desktop and phone)
+        run: npx playwright test visual --update-snapshots=all
+        env:
+          CI: "true"
+
+      - name: Commit the pictures
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tests/e2e/__screenshots__
+          if git diff --cached --quiet; then
+            echo "The pictures did not change."
+          else
+            git commit -m "Visual test baselines updated by GitHub Actions"
+            git push
+          fi
+
+      - name: Keep the pictures as a download too
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-baselines
+          path: tests/e2e/__screenshots__/
+          retention-days: 14

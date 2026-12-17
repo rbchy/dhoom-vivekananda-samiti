@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { supabase } from '../lib/supabaseClient'
 import { db } from '../lib/staff'
 import { checkText, cleanErrors } from '../lib/validation'
 import { describeDbError } from '../lib/dbErrors'

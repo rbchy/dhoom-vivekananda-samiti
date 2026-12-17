@@ -74,7 +74,7 @@ export default function OrgPage() {
 
   return <div className="org-page">
     <header className="org-bar org-bar--titled">
-      <Link to="/" className="org-bar-brand"><img src={`${home}emblem.svg`} alt="" width="48" height="48" /><span>{t('brand_name')}</span></Link>
+      <Link to="/" className="org-bar-brand" aria-label={t('brand_name')}><img src={`${home}emblem.svg`} alt="" width="48" height="48" /><span>{t('brand_name')}</span></Link>
       {/* The institution's own name, in the middle of the same line as the Samiti's name */}
       <p className="org-bar-title"><img className="org-bar-logo" src={logo} alt="" width="44" height="44" /><span>{title}</span></p>
       <div className="org-bar-actions">

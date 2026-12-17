@@ -1,7 +1,7 @@
 /* Round record button on every public page (bottom left; above the Location button on the home page) */
-.voice-fab{position:fixed;left:18px;bottom:18px;z-index:59;display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border:0;border-radius:999px;background:#c76a00;color:#fff;font:inherit;font-weight:700;box-shadow:0 6px 18px rgba(120,60,10,.3);cursor:pointer}
+.voice-fab{position:fixed;left:18px;bottom:18px;z-index:59;display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border:0;border-radius:999px;background:#a65800;color:#fff;font:inherit;font-weight:700;box-shadow:0 6px 18px rgba(120,60,10,.3);cursor:pointer}
 .voice-fab.raised{bottom:84px}
-.voice-fab:hover,.voice-fab:focus-visible{background:#a85800}
+.voice-fab:hover,.voice-fab:focus-visible{background:#8a4900}
 .vf-intro{margin:0 0 12px;color:#5d4a3c;line-height:1.6}
 @media (max-width:600px){.voice-fab{left:10px;padding:12px}.voice-fab span{display:none}.voice-fab.raised{bottom:76px}}
 @media print{.voice-fab{display:none}}

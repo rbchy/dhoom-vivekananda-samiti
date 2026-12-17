@@ -67,7 +67,8 @@ export default function WelcomeBhajan({ url, title, t, label, storageKey = STOPP
   const playing = state === 'playing'
   return <div className={`welcome-bhajan ${state}`}>
     <audio ref={audioRef} src={url} preload="auto" onEnded={() => setState('ended')} />
-    <button type="button" onClick={toggle} aria-label={playing ? t('bhajan_pause') : t('bhajan_play')} title={playing ? t('bhajan_pause') : t('bhajan_play')}>
+    <button type="button" onClick={toggle} title={playing ? t('bhajan_pause') : t('bhajan_play')}>
+      <span className="visually-hidden">{playing ? t('bhajan_pause') : t('bhajan_play')}: </span>
       <span className="welcome-bhajan-icon">{playing ? <Pause size={16} /> : <Play size={16} />}</span>
       <span className="welcome-bhajan-text">
         <small><Music2 size={12} /> {label || t('bhajan_label')}</small>

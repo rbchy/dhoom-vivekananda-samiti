@@ -31,7 +31,7 @@ export default function LanguageSwitcher({ language, onChange, label }) {
         onClick={() => setOpen(value => !value)}
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-label={`${label}: ${current.native}`}
+        aria-label={`${current.short} — ${label}: ${current.native}`}
         title={label}
       >
         <Globe size={18} />
