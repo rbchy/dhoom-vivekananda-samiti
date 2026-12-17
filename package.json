@@ -12,20 +12,21 @@
     "app:ios": "vite build && npx cap sync ios && npx cap open ios",
     "app:icons": "npx @capacitor/assets generate --iconBackgroundColor '#54121a' --splashBackgroundColor '#54121a'",
     "build:demo": "vite build --mode demo && node demo/inline-public.mjs",
+    "build:uat": "vite build --mode uat --outDir dist-uat && node scripts/uat-build.mjs",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.118.0",
-    "@vitejs/plugin-react": "latest",
-    "lucide-react": "latest",
-    "react": "latest",
-    "react-dom": "latest",
-    "react-router-dom": "^7.18.5",
-    "vite": "latest"
+    "@supabase/supabase-js": "2.118.0",
+    "@vitejs/plugin-react": "6.1.2",
+    "lucide-react": "1.64.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router-dom": "7.18.5",
+    "vite": "8.3.5"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.1",
-    "vite-plugin-singlefile": "^2.3.4"
+    "@playwright/test": "1.65.1",
+    "vite-plugin-singlefile": "2.3.4"
   }
 }

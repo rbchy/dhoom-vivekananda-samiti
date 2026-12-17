@@ -18,6 +18,10 @@ create table storage.buckets (id text primary key, name text, public boolean, fi
 create table storage.objects (id uuid primary key default gen_random_uuid(), bucket_id text, name text);
 alter table storage.objects enable row level security;
 grant all on storage.objects to anon, authenticated;
+-- storage.foldername('blog/a.webm') = {blog} — the folder parts of a file path, as in Supabase
+create function storage.foldername(name text) returns text[] language sql immutable as
+  $$ select (string_to_array(name, '/'))[1:greatest(array_length(string_to_array(name, '/'), 1) - 1, 0)] $$;
+grant execute on function storage.foldername(text) to anon, authenticated;
 
 -- Tables made in the dashboard (shapes taken from the website code)
 create table public.admin_profiles (user_id uuid references auth.users, role text check (role = 'admin'));

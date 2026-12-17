@@ -82,7 +82,7 @@ begin
 end $$;
 
 -- Voice recordings: public bucket "voice-notes" (files have random names). Visitors may only ADD a file
--- under blog/, of an audio type, up to 10 MB; only admins can delete.
+-- under blog/, of an audio type, up to 10 MB; only admins can list and delete them.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('voice-notes', 'voice-notes', true, 10485760,
         array['audio/webm', 'audio/ogg', 'audio/mp4', 'audio/mpeg', 'audio/aac', 'audio/wav', 'audio/x-m4a'])
@@ -90,6 +90,10 @@ on conflict (id) do update set public = true, file_size_limit = excluded.file_si
 drop policy if exists "voice-notes public upload" on storage.objects;
 create policy "voice-notes public upload" on storage.objects
   for insert to anon, authenticated with check (bucket_id = 'voice-notes' and (storage.foldername(name))[1] = 'blog');
+-- Admins may list (and so delete) the files; deleting needs the file to be visible first
+drop policy if exists "voice-notes admin read" on storage.objects;
+create policy "voice-notes admin read" on storage.objects
+  for select using (bucket_id = 'voice-notes' and public.is_temple_admin());
 drop policy if exists "voice-notes admin delete" on storage.objects;
 create policy "voice-notes admin delete" on storage.objects
   for delete using (bucket_id = 'voice-notes' and public.is_temple_admin());

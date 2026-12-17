@@ -39,6 +39,13 @@ jobs:
       - name: Unit tests (send-receipt and finance-report functions)
         run: node --test supabase/functions/send-receipt/lib.test.mjs supabase/functions/finance-report/lib.test.mjs
 
+      - name: Unit tests (notify-admin function)
+        run: node --test supabase/functions/notify-admin/lib.test.mjs
+
+      - name: No known security holes in the website's packages
+        # Fails on a high or critical advisory in a package the website ships (test tools are left out)
+        run: npm audit --omit=dev --audit-level=high
+
       - name: Build
         run: npm run build
         env:
@@ -113,3 +120,6 @@ jobs:
 
       - name: Run SQL files and security tests
         run: bash supabase/tests/run-db-tests.sh
+
+      - name: Visitor submissions — registrations, blog, voice recordings, memories
+        run: bash supabase/tests/run-visitor-db-tests.sh
