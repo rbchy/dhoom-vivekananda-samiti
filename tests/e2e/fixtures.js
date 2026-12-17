@@ -31,5 +31,5 @@ export { expect }
 // Open the language menu and choose a language by its own name (e.g. "বাংলা")
 export async function chooseLanguage(page, nativeName) {
   await page.locator('.lang-button').first().click()
-  await page.getByRole('option', { name: nativeName }).click()
+  await page.locator('.lang-option').filter({ hasText: nativeName }).first().click()
 }
