@@ -189,7 +189,9 @@ select[aria-invalid="true"]{border-color:#b3261e!important;background:#fff7f6!im
 .footer-brand{display:block;font-family:'Playfair Display',serif;font-size:19px;color:#fff;margin-bottom:8px}
 .site-footer h4{margin:0 0 10px;color:#d4a056;font-size:13px;letter-spacing:1px;text-transform:uppercase}
 .site-footer p{margin:0 0 6px;line-height:1.55}
-.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+/* Each footer link is at least 26px tall, easy to tap (WCAG 2.2 target size) */
+.site-footer li>a{display:inline-flex;align-items:center;min-height:26px}
 .site-footer a{color:#e7ddd5}
 .site-footer a:hover{color:#ffd9a0}
 .footer-copy{text-align:center;margin:30px 0 0!important;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);font-size:12px}
