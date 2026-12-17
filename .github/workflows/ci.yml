@@ -36,6 +36,9 @@ jobs:
       - name: Lint (ESLint — errors stop the build, warnings are only shown)
         run: npm run lint
 
+      - name: Unit tests (form checks, money, translations, prayers and help content)
+        run: npm run test:unit
+
       - name: Unit tests (social-post function)
         run: node --test supabase/functions/social-post/lib.test.mjs
 
@@ -84,10 +87,10 @@ jobs:
       - name: Install packages
         run: npm ci
 
-      - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+      - name: Install the browsers (Chromium, iPhone's WebKit, Firefox)
+        run: npx playwright install --with-deps chromium webkit firefox
 
-      - name: Run the tests (desktop and phone)
+      - name: Run the tests (desktop, Android phone, iPhone, Firefox)
         # Builds the site against a fake Supabase that the tests answer themselves (tests/e2e/support).
         # Includes accessibility (a11y.spec.js) and, once their expected pictures exist, visual checks (visual.spec.js).
         run: npx playwright test
