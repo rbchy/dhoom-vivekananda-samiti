@@ -18,6 +18,8 @@ test('the Institutions menu lists all six and opens one', async ({ page, isMobil
 test('Smriti Stambha lists the published founders in their order', async ({ page }) => {
   await page.goto('/smriti-stambha')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Smriti Stambha')
+  // the names come from the database a moment after the heading: wait for them
+  await expect(page.getByText('Sri Gopal Chandra Nath').first()).toBeVisible()
   const body = await page.locator('body').innerText()
   expect(body.indexOf('Sri Haripada Chowdhury')).toBeLessThan(body.indexOf('Sri Gopal Chandra Nath'))
   await expect(page.getByText('Hidden Draft Name')).toHaveCount(0)
