@@ -73,7 +73,7 @@ jobs:
           ls -lh dvs_backup_*.gpg
 
       - name: Backup সংরক্ষণ (৯০ দিন)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: dvs-db-backup-${{ env.STAMP }}
           path: dvs_backup_*.tar.gz.gpg
@@ -85,7 +85,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: রেপো থেকে স্ক্রিপ্ট আনা
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Storage bucket-এর সব ফাইল ডাউনলোড
         env:
@@ -116,7 +116,7 @@ jobs:
           ls -lh dvs_storage_*.gpg
 
       - name: Storage backup সংরক্ষণ (২৮ দিন)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: dvs-storage-backup-${{ env.STAMP }}
           path: dvs_storage_*.tar.gz.gpg
