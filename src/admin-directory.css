@@ -9,7 +9,7 @@
 .filter-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
 .filter-tabs button{padding:6px 12px;border:1px solid #d5c8b8;border-radius:999px;background:#fff;cursor:pointer;font:inherit;font-size:14px}
 .filter-tabs button.active{background:#811d29;border-color:#811d29;color:#fff}
-.badge-count{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;background:#d97a2b;color:#fff;font-size:13px;vertical-align:middle}
+.badge-count{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;background:#ad6122;color:#fff;font-size:13px;vertical-align:middle}
 .admin-memory,.admin-org{border:1px solid #e2d6c6;border-left:4px solid #d97a2b;border-radius:8px;padding:12px 14px;margin:0 0 12px;background:#fff}
 .admin-memory.status-approved,.admin-org.status-approved{border-left-color:#1f6b2c}
 .admin-memory.status-rejected,.admin-org.status-rejected{border-left-color:#9a8f86;opacity:.8}

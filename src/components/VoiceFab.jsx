@@ -20,7 +20,7 @@ export default function VoiceFab() {
   const show = () => { setLanguage(getInitialLanguage()); setOpen(true) }
 
   return <>
-    <button type="button" className={`voice-fab${pathname === '/' ? ' raised' : ''}`} onClick={show} aria-label={t('vf_btn')} title={t('vf_btn')}>
+    <button type="button" className={`voice-fab${pathname === '/' ? ' raised' : ''}`} onClick={show} aria-label={`${t('vf_short')} — ${t('vf_btn')}`} title={t('vf_btn')}>
       <Mic size={22} /><span>{t('vf_short')}</span>
     </button>
     {open && <Modal title={t('vf_title')} closeLabel={t('close')} onClose={() => setOpen(false)}>

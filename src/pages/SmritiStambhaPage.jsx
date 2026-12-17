@@ -27,7 +27,7 @@ export default function SmritiStambhaPage() {
 
   return <div className="smriti-page">
     <header className="smriti-bar">
-      <Link to="/" className="smriti-brand"><img src={`${import.meta.env.BASE_URL}emblem.svg`} alt="" /><span>{t('brand_name')}</span></Link>
+      <Link to="/" className="smriti-brand" aria-label={t('brand_name')}><img src={`${import.meta.env.BASE_URL}emblem.svg`} alt="" /><span>{t('brand_name')}</span></Link>
       <div className="smriti-bar-actions">
         <LanguageSwitcher language={language} onChange={setLanguage} label={t('choose_language')} />
         <HelpButton t={t} />

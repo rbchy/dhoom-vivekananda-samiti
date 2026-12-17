@@ -8,4 +8,4 @@
 .qr-note{margin:10px auto 0;max-width:380px;font-size:13px;color:#8a5a1f;background:#fff6e5;border-radius:6px;padding:8px 10px}
 .qr-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px}
 .qr-actions button{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border:0;border-radius:6px;background:#811d29;color:#fff;font:inherit;font-weight:600;cursor:pointer}
-.qr-actions button+button{background:#d97a2b}
+.qr-actions button+button{background:#ad6122}

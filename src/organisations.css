@@ -21,7 +21,7 @@
 .org-cover:hover img{transform:scale(1.03)}
 .org-photos-link{margin-top:10px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid #d9b98a;border-radius:999px;background:#fff;color:#811d29;font-weight:600;font-size:13px;cursor:pointer}
 .org-photos-link:hover{background:#811d29;color:#fff;border-color:#811d29}
-.org-no-photos{margin:8px 0 0;font-size:13px;color:#9a8f86;font-style:italic}
+.org-no-photos{margin:8px 0 0;font-size:13px;color:#6f665f;font-style:italic}
 
 /* Gallery: organisation filter, clickable photos and large view */
 .org-filters{margin-bottom:-6px}

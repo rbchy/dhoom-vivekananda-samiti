@@ -28,7 +28,7 @@ export default function SubPageShell({ page, className = '', children }) {
   const { language, setLanguage, t } = page
   return <div className={`org-page ${className}`}>
     <header className="org-bar">
-      <Link to="/" className="org-bar-brand"><img src={`${home}emblem.svg`} alt="" /><span>{t('brand_name')}</span></Link>
+      <Link to="/" className="org-bar-brand" aria-label={t('brand_name')}><img src={`${home}emblem.svg`} alt="" /><span>{t('brand_name')}</span></Link>
       <div className="org-bar-actions">
         <LanguageSwitcher language={language} onChange={setLanguage} label={t('choose_language')} />
         <HelpButton t={t} />

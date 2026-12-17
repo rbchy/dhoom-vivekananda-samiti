@@ -1,0 +1,56 @@
+# Smoke test and daily watch of the LIVE website (tests/smoke, playwright.smoke.config.js).
+# Opens the real site with the real database, read only — no form is ever sent:
+#   every public page answers with its title · home page shows live data from Supabase ·
+#   prayers, help, blog, calendar, an institution page and the admin login open · no script errors.
+# Runs: after every successful deploy, every morning, by hand, and on a Pull Request that changes it.
+# If it fails, GitHub e-mails the repository owner, so an outage is noticed the same day.
+name: Live site check
+
+on:
+  workflow_run:
+    workflows: ["Deploy to GitHub Pages"]
+    types: [completed]
+  schedule:
+    - cron: "13 0 * * *"   # every day, 00:13 UTC (06:13 in Bangladesh)
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "tests/smoke/**"
+      - "playwright.smoke.config.js"
+      - ".github/workflows/smoke.yml"
+
+jobs:
+  smoke:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install packages
+        run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Give GitHub Pages a minute to publish
+        if: github.event_name == 'workflow_run'
+        run: sleep 60
+
+      - name: Check the live site (desktop and phone)
+        run: npm run test:smoke
+        env:
+          CI: "true"
+
+      - name: Keep the report when something fails
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: live-site-check
+          path: test-results/
+          retention-days: 14

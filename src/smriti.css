@@ -31,7 +31,7 @@
 .smriti-plaque.late .smriti-medallion img{filter:grayscale(.35)}
 .smriti-late{position:absolute;top:14px;inset-inline-end:14px;display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;background:#fbefd9;color:#9a3a24;font-size:12px;font-weight:700}
 .smriti-plaque h2{margin:0 0 4px;font-family:'Playfair Display','Noto Serif Bengali',serif;font-size:21px;color:#2f2420}
-.smriti-role{margin:0;color:#c96a26;font-weight:700;font-size:14.5px}
+.smriti-role{margin:0;color:#a6571f;font-weight:700;font-size:14.5px}
 .smriti-years{margin:4px 0 0;color:#7a5a1e;font-size:13.5px;font-variant-numeric:tabular-nums;letter-spacing:.5px}
 .smriti-tribute{margin:12px 0 0;padding-top:12px;border-top:1px dashed #e3d4b8;color:#5c4a40;font-size:14.5px;line-height:1.6;font-style:italic}
 .smriti-empty{text-align:center;font-style:italic;color:#6d6258}
@@ -100,7 +100,7 @@
 .welcome-bhajan button{display:flex;align-items:center;gap:10px;max-width:290px;padding:8px 14px 8px 8px;border:1px solid #e9c98f;border-radius:999px;background:#fffaf0f2;color:#6d1822;box-shadow:0 8px 22px rgba(60,20,10,.25);cursor:pointer;text-align:start;backdrop-filter:blur(4px)}
 .welcome-bhajan-icon{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#811d29;color:#fff}
 .welcome-bhajan-text{display:flex;flex-direction:column;min-width:0}
-.welcome-bhajan-text small{display:flex;align-items:center;gap:4px;font-size:11px;color:#c96a26;font-weight:700}
+.welcome-bhajan-text small{display:flex;align-items:center;gap:4px;font-size:11px;color:#a6571f;font-weight:700}
 .welcome-bhajan-text strong{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .welcome-bhajan.waiting button{animation:bhajan-nudge 2.4s ease-in-out infinite}
 .welcome-bhajan-bars{display:flex;align-items:flex-end;gap:2px;height:16px}
@@ -136,3 +136,6 @@
   .stambha-monument--wide .stambha-shaft{width:75%}
   .stambha-monument--wide .stambha-names{columns:1}
 }
+
+/* Text read by screen readers but not shown */
+.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}

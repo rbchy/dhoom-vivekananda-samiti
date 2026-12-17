@@ -17,9 +17,9 @@
 .prayers-btn.light:hover,.prayers-btn.light:focus-visible{background:#fff4e2}
 .prayer-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin:22px 0 0;padding:14px 0 0;border-top:1px dashed #e0bf86}
 .prayer-listen,.prayer-back{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:700}
-.prayer-listen{background:#c76a00;color:#fff}
+.prayer-listen{background:#a65800;color:#fff}
 .prayer-listen small{font-weight:400;opacity:.9}
-.prayer-listen:hover,.prayer-listen:focus-visible{background:#a85800}
+.prayer-listen:hover,.prayer-listen:focus-visible{background:#8a4900}
 .prayer-back{margin-left:auto;background:#fff;color:#811d29;border:1px solid #cba775}
 .prayer-back:hover,.prayer-back:focus-visible{background:#fff4e2}
 
@@ -63,7 +63,7 @@
 .bl-hint{align-self:end;margin:0;font-size:14px;color:#5b4a9e;line-height:1.5}
 .bl-voice{margin:16px 0;padding:14px 16px;border:1px dashed #cba775;border-radius:10px;background:#fff}
 .bl-voice legend{padding:0 6px;font-weight:700;color:#811d29}
-.vr-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:0;background:#c76a00;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.vr-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:0;background:#a65800;color:#fff;font:inherit;font-weight:700;cursor:pointer}
 .vr-btn.stop{background:#b3261e}
 .vr-btn.light{background:#fff;color:#811d29;border:1px solid #cba775}
 .vr-time{font-variant-numeric:tabular-nums;animation:vr-blink 1.2s infinite}

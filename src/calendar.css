@@ -10,10 +10,10 @@
 .cal-toolbar button:hover{background:#fbefdc}
 .cal-toolbar .cal-today-btn{width:auto;padding:0 16px;border-radius:999px;font:inherit;font-weight:700;font-size:14px}
 .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-.cal-wd{padding:6px 2px;text-align:center;font-size:12px;font-weight:700;color:#a9762e;text-transform:uppercase}
+.cal-wd{padding:6px 2px;text-align:center;font-size:12px;font-weight:700;color:#865d24;text-transform:uppercase}
 .cal-cell{min-height:92px;padding:6px;border-radius:8px;background:#fbf7ef;border:1px solid transparent;display:flex;flex-direction:column;gap:4px;overflow:hidden}
 .cal-cell.empty{background:transparent}
-.cal-cell.past .cal-day{color:#b3aaa2}
+.cal-cell.past .cal-day{color:#746e69}
 .cal-cell.today{border-color:#811d29;background:#fff3e2}
 .cal-cell.today .cal-day{background:#811d29;color:#fff}
 .cal-cell.has-event{background:#fdecd2}
@@ -44,7 +44,7 @@
 .cal-year-month li::before{content:'';position:absolute;left:2px;top:10px;width:7px;height:7px;border-radius:50%;background:#e6c08a}
 .cal-year-month li.dated::before{background:#811d29}
 .cal-year-month li b{color:#811d29}
-.cal-year-none{color:#b3aaa2}
+.cal-year-none{color:#746e69}
 .cal-legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px;color:#6b6460;font-size:14px}
 .cal-legend .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#e6c08a;margin-left:10px}
 .cal-legend .dot.dated{background:#811d29;margin-left:0}

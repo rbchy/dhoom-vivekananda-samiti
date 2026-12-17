@@ -13,7 +13,10 @@
     "app:icons": "npx @capacitor/assets generate --iconBackgroundColor '#54121a' --splashBackgroundColor '#54121a'",
     "build:demo": "vite build --mode demo && node demo/inline-public.mjs",
     "build:uat": "vite build --mode uat --outDir dist-uat && node scripts/uat-build.mjs",
+    "lint": "eslint .",
+    "test:unit": "vitest run",
     "test:e2e": "playwright test",
+    "test:smoke": "playwright test --config playwright.smoke.config.js",
     "test:e2e:ui": "playwright test --ui"
   },
   "dependencies": {
@@ -26,7 +29,13 @@
     "vite": "8.4.2"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "9.39.5",
     "@playwright/test": "1.66.0",
-    "vite-plugin-singlefile": "2.3.4"
+    "eslint": "9.39.5",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.0",
+    "vite-plugin-singlefile": "2.3.4",
+    "vitest": "3.2.7"
   }
 }
