@@ -34,7 +34,7 @@ export default function SubPageShell({ page, className = '', children }) {
         <LanguageSwitcher language={language} onChange={setLanguage} label={t('choose_language')} />
         <HelpButton t={t} />
         <SearchButton t={t} />
-        <Link to="/" state={{ restoreScroll: true }} className="org-back"><ArrowLeft size={17} /> {t('smriti_back')}</Link>
+        <Link to="/" state={{ restoreScroll: true }} className="org-back"><ArrowLeft size={17} aria-hidden="true" /> <span className="back-word">{t('smriti_back')}</span></Link>
       </div>
     </header>
     {children}

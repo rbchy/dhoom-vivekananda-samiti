@@ -116,4 +116,4 @@
 .org-hero-screen img{width:100%;height:calc(100svh - var(--org-bar-h,69px));object-fit:cover;object-position:center bottom}
 @media(max-width:560px){.org-hero-screen img{height:auto}}
 /* Phones: Language, Help, Search and Back all fit on one row even at 320px wide (or at large zoom) */
-@media(max-width:600px){.org-bar{gap:6px;padding-left:8px;padding-right:8px}.org-bar-actions{gap:5px}.org-back{flex-direction:column;justify-content:center;gap:1px;min-height:44px;padding:4px 6px;font-size:11px;line-height:1.1}}
+@media(max-width:600px){.org-bar{gap:6px;padding-left:8px;padding-right:8px}.org-bar-actions{gap:5px}.org-back{flex-direction:row;justify-content:center;gap:4px;min-height:40px;padding:6px 7px;font-size:12.5px;line-height:1.1;white-space:nowrap}}

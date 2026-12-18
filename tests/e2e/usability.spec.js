@@ -51,6 +51,15 @@ test.describe('very small screens', () => {
       await page.waitForLoadState('networkidle')
       const { scroll, client } = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }))
       expect(scroll, `page is ${scroll - client}px wider than the screen`).toBeLessThanOrEqual(client + 1)
+      // The magnifier and the word "Search" sit side by side, and all header buttons share one line
+      const layout = await page.evaluate(() => {
+        const btn = document.querySelector('.search-button')
+        const c = el => { const r = el.getBoundingClientRect(); return r.top + r.height / 2 }
+        const bar = [...document.querySelectorAll('.lang-button,.help-button,.search-button,.org-back,.smriti-bar .smriti-back,.menu-toggle')].filter(e => e.offsetParent)
+        return { iconVsWord: Math.abs(c(btn.querySelector('svg')) - c(btn.querySelector('span'))), spread: Math.max(...bar.map(c)) - Math.min(...bar.map(c)) }
+      })
+      expect(layout.iconVsWord, 'icon and word on one line').toBeLessThan(6)
+      expect(layout.spread, 'header buttons on one line').toBeLessThan(8)
       // Language, Help and Search stay on screen and visible
       for (const sel of ['.help-button', '.search-button']) {
         const box = await page.locator(sel).first().boundingBox()

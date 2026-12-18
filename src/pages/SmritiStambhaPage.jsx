@@ -33,7 +33,7 @@ export default function SmritiStambhaPage() {
         <LanguageSwitcher language={language} onChange={setLanguage} label={t('choose_language')} />
         <HelpButton t={t} />
         <SearchButton t={t} />
-        <Link to="/" state={{ restoreScroll: true }} className="smriti-back"><ArrowLeft size={17} /> {t('smriti_back')}</Link>
+        <Link to="/" state={{ restoreScroll: true }} className="smriti-back"><ArrowLeft size={17} aria-hidden="true" /> <span className="back-word">{t('smriti_back')}</span></Link>
       </div>
     </header>
 
@@ -71,7 +71,7 @@ export default function SmritiStambhaPage() {
     <BackToMenuButton label={t('back_to_menu')} />
     <footer className="smriti-footer">
       <p>{t('visit_blessing')}</p>
-      <Link to="/" state={{ restoreScroll: true }} className="smriti-back"><ArrowLeft size={17} /> {t('smriti_back')}</Link>
+      <Link to="/" state={{ restoreScroll: true }} className="smriti-back"><ArrowLeft size={17} aria-hidden="true" /> <span className="back-word">{t('smriti_back')}</span></Link>
     </footer>
   </div>
 }
