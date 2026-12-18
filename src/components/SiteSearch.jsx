@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { BookOpen, CalendarDays, Clock, HeartHandshake, Images, Landmark, Megaphone, Search, Sparkles, X } from 'lucide-react'
+import VoiceSearch from './VoiceSearch.jsx'
+import { BookOpen, CalendarDays, Clock, HeartHandshake, Images, Landmark, Megaphone, Mic, Search, Sparkles, X } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { ACTIVITIES, ORGANISATIONS } from '../i18n-org'
 import { translate } from '../i18n'
@@ -118,11 +119,13 @@ export default function SiteSearch({ t, language, data, pick, orgName, scheduleL
       <div className="search-input-row">
         <Search size={20} aria-hidden="true" />
         <input ref={inputRef} type="search" value={query} onChange={event => setQuery(event.target.value)} onKeyDown={onKey} placeholder={t('search_placeholder')} aria-label={t('search_label')} aria-controls="search-results" aria-activedescendant={flat[active] ? `sr-${flat[active].key}` : undefined} maxLength={80} autoComplete="off" />
+        <VoiceSearch t={t} language={language} onText={setQuery} />
         <button type="button" className="search-close" onClick={onClose} aria-label={t('close')}><X size={20} /></button>
       </div>
       <div className="search-results" id="search-results" ref={listRef} role="listbox">
         {!words.length && <div className="search-quick">
           <p>{t('search_tip')}</p>
+          {(typeof window !== 'undefined' && (window.SpeechRecognition || window.webkitSpeechRecognition)) && <p className="search-voice-tip"><Mic size={15} aria-hidden="true" /> {t('voice_tip')}</p>}
           <div>{quick.map(([href, key, Icon]) => <button type="button" key={href} onClick={() => choose({ href })}><Icon size={16} /> {t(key)}</button>)}</div>
         </div>}
         {words.length > 0 && !flat.length && <p className="search-none">{t('search_none')} “{query}”</p>}
