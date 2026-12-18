@@ -4,10 +4,9 @@ import { BookOpen, CalendarDays, Clock, HeartHandshake, Images, Landmark, Megaph
 import { useNavigate } from 'react-router-dom'
 import { ACTIVITIES, ORGANISATIONS } from '../i18n-org'
 import { translate } from '../i18n'
+import { normalize, searchWords, wordForms } from '../searchText.js'
 import './site-search.css'
 
-// Lower-case, and ignore accents in English text, so "Sree", "sree" and "SREE" all match
-const normalize = text => String(text || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 const MAX_PER_GROUP = 6
 
 // Search across the whole home page: institutions, service work, events, photos, worship times, notices and sections.
@@ -57,24 +56,43 @@ export default function SiteSearch({ t, language, data, pick, orgName, scheduleL
       searchTitle: both(item, 'title'), searchText: both(item, 'message'), href: `#notice-${item.id}`
     }))
     // Sections of the page, so words such as "donate", "contact" or "দান" lead somewhere
-    ;[['about', 'menu_intro'], ['worship', 'hours_title'], ['events', 'events_title'], ['gallery', 'gallery_title'], ['donate', 'donate_title'], ['contact', 'visit_title'], ['organisations', 'orgs_title'], ['services', 'acts_title']]
-      .forEach(([id, key]) => add('pages', { key: `sec-${id}`, title: t(key), sub: '', searchTitle: `${enBn(key)} ${id}`, searchText: '', href: `#${id}` }))
+    // The names of the buttons that lead to each section count too, so saying a button's words
+    // ("দর্শনে আসুন", "মন্দির খোলার সময়") finds the place that button goes to.
+    ;[['about', 'menu_intro', ['nav_about']], ['worship', 'hours_title', ['hero_btn_hours']], ['events', 'events_title', ['hero_btn_events']], ['gallery', 'gallery_title', []],
+      ['donate', 'donate_title', ['nav_donate', 'donate_online_btn', 'donate_monthly_btn']], ['contact', 'visit_title', ['visit_btn', 'location_btn', 'contact_form_btn', 'nav_contact']],
+      ['organisations', 'orgs_title', ['nav_orgs']], ['services', 'acts_title', []]]
+      .forEach(([id, key, buttons]) => add('pages', { key: `sec-${id}`, title: t(key), sub: buttons[0] ? t(buttons[0]) : '', searchTitle: `${enBn(key)} ${id}`, searchText: buttons.map(enBn).join(' '), href: `#${id}` }))
     // Stand-alone pages
     ;[['/help', 'help_title', 'help_intro', 'help how to use guide record microphone voice সাহায্য ব্যবহার নির্দেশিকা রেকর্ড मदद सहायता'], ['/disciple-registration', 'dr_title', 'dr_intro', 'disciple member registration register diksha initiation শিষ্য সদস্য নিবন্ধন দীক্ষা'], ['/blog', 'bl_title', 'bl_intro', 'blog comment advice suggestion ব্লগ মন্তব্য পরামর্শ'], ['/prayers', 'pr_title', 'pr_p', 'prayer music hymn song bandana vandana khandana arati প্রার্থনা সঙ্গীত বন্দনা খণ্ডন আরতি স্তোত্র'], ['/visits', 'menu_visits', 'hv_intro', 'maharaj swami monk visit'], ['/bhavadhara', 'menu_bhavadhara', 'bd_intro', 'vedanta math mission ashram world directory'], ['/donors', 'menu_donors', 'dn_intro', 'donor donors honour board দাতা দান'], ['/committee', 'menu_committee', 'cm_intro', 'committee officials president secretary treasurer সভাপতি সম্পাদক কোষাধ্যক্ষ কর্মকর্তা']]
       .forEach(([to, key, text, extra]) => add('pages', { key: `page-${to}`, title: t(key), sub: '', searchTitle: enBn(key), searchText: `${enBn(text)} ${extra}`, to }))
     return entries
   }, [data, language])
 
-  const words = normalize(query).split(/\s+/).filter(Boolean)
-  const results = useMemo(() => {
-    if (!words.length) return []
-    const found = index
-      .filter(entry => words.every(word => entry.haystack.includes(word)))
-      .map(entry => ({ ...entry, score: words.reduce((sum, word) => sum + (entry.haystackTitle.includes(word) ? 3 : 1) + (entry.haystackTitle.startsWith(word) ? 2 : 0), 0) }))
-      .sort((a, b) => b.score - a.score)
+  const words = searchWords(query)
+  const [results, close] = useMemo(() => {
+    if (!words.length) return [[], false]
+    const scored = index.map(entry => {
+      let hits = 0, score = 0
+      for (const word of words) {
+        const form = wordForms(word).find(f => entry.haystack.includes(f))
+        if (!form) continue
+        hits += 1
+        score += (entry.haystackTitle.includes(form) ? 3 : 1) + (entry.haystackTitle.startsWith(form) ? 2 : 0)
+      }
+      return { ...entry, hits, score }
+    })
+    // First choice: items with every word. If there are none (common with spoken sentences),
+    // show the closest items — those with the most of the words.
+    let found = scored.filter(entry => entry.hits === words.length)
+    const isClose = !found.length
+    if (isClose) {
+      const best = Math.max(0, ...scored.map(entry => entry.hits))
+      found = best ? scored.filter(entry => entry.hits === best) : []
+    }
+    found.sort((a, b) => b.score - a.score)
     const groups = {}
     for (const entry of found) { (groups[entry.group] ||= []); if (groups[entry.group].length < MAX_PER_GROUP) groups[entry.group].push(entry) }
-    return ['orgs', 'service', 'events', 'worship', 'gallery', 'notices', 'pages'].filter(g => groups[g]).map(g => ({ group: g, items: groups[g] }))
+    return [['orgs', 'service', 'events', 'worship', 'gallery', 'notices', 'pages'].filter(g => groups[g]).map(g => ({ group: g, items: groups[g] })), isClose && found.length > 0]
   }, [index, query])
   const flat = results.flatMap(group => group.items)
 
@@ -105,10 +123,10 @@ export default function SiteSearch({ t, language, data, pick, orgName, scheduleL
   const LABELS = { orgs: t('nav_institutions'), service: t('nav_service'), events: t('events_title'), worship: t('hours_title'), gallery: t('gallery_title'), notices: t('notices_title'), pages: t('search_pages') }
   const mark = text => {
     const value = String(text || '')
-    const word = words[0]
+    const plain = normalize(value)
+    const word = words.flatMap(wordForms).find(f => plain.includes(f))
     if (!word) return value
-    const at = normalize(value).indexOf(word)
-    if (at < 0) return value
+    const at = plain.indexOf(word)
     return <>{value.slice(0, at)}<mark>{value.slice(at, at + word.length)}</mark>{value.slice(at + word.length)}</>
   }
   const quick = [['#worship', 'hours_title', Clock], ['#events', 'events_title', CalendarDays], ['#organisations', 'nav_institutions', Landmark], ['#gallery', 'gallery_title', Images], ['#donate', 'nav_donate', HeartHandshake], ['#contact', 'visit_btn', Sparkles]]
@@ -128,6 +146,7 @@ export default function SiteSearch({ t, language, data, pick, orgName, scheduleL
           {(typeof window !== 'undefined' && (window.SpeechRecognition || window.webkitSpeechRecognition)) && <p className="search-voice-tip"><Mic size={15} aria-hidden="true" /> {t('voice_tip')}</p>}
           <div>{quick.map(([href, key, Icon]) => <button type="button" key={href} onClick={() => choose({ href })}><Icon size={16} /> {t(key)}</button>)}</div>
         </div>}
+        {close && <p className="search-close-note">{t('search_close')} “{query}”</p>}
         {words.length > 0 && !flat.length && <p className="search-none">{t('search_none')} “{query}”</p>}
         {results.map(({ group, items }) => { const Icon = ICONS[group]; return <section key={group} className="search-group">
           <h3><Icon size={15} aria-hidden="true" /> {LABELS[group]}</h3>
