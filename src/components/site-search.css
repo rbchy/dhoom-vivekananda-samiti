@@ -43,3 +43,4 @@
 .voice-search-status{order:10;flex-basis:100%;margin:2px 0 0;font-size:15px;font-weight:600;color:#54121a}
 .voice-search-status.listening{color:#9b1d16}
 .search-voice-tip{display:flex;align-items:center;gap:6px;color:#6f4a17;font-weight:600}
+.search-close-note{margin:4px 6px 8px;font-size:14px;color:#6f4a17;font-weight:600}

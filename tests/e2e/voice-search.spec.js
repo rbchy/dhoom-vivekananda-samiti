@@ -67,3 +67,22 @@ test('no microphone button in a browser without speech recognition', async ({ pa
   await expect(searchDialog(page).getByRole('searchbox')).toBeVisible()
   await expect(searchDialog(page).getByRole('button', { name: 'Speak to search' })).toHaveCount(0)
 })
+
+test('a spoken button name finds its place: "দর্শনে আসুন"', async ({ page }) => {
+  await fakeSpeech(page, { say: 'দর্শনে আসুন' })
+  await page.goto('/')
+  await chooseLanguage(page, 'বাংলা')
+  await page.locator('.search-button').click()
+  await searchDialog(page).getByRole('button', { name: 'বলে খুঁজুন' }).click()
+  await expect(searchDialog(page).getByRole('searchbox')).toHaveValue('দর্শনে আসুন')
+  await expect(page.getByRole('option').first()).toBeVisible()
+  await expect(searchDialog(page).getByText('কোনো ফলাফল পাওয়া যায়নি')).toHaveCount(0)
+})
+
+test('a whole spoken sentence still finds the closest matches', async ({ page }) => {
+  await fakeSpeech(page, { say: 'I want to see the clinic timings please' })
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Search', exact: true }).click()
+  await searchDialog(page).getByRole('button', { name: 'Speak to search' }).click()
+  await expect(page.getByRole('option').first()).toBeVisible()
+})
