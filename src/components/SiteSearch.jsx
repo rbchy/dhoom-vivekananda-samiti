@@ -25,7 +25,7 @@ export default function SiteSearch({ t, language, data, pick, orgName, scheduleL
   // Everything that can be found, built once per data change
   const index = useMemo(() => {
     const entries = []
-    const add = (group, entry) => entries.push({ group, ...entry, haystackTitle: normalize(entry.searchTitle), haystack: normalize(`${entry.searchTitle} ${entry.searchText || ''}`) })
+    const add = (group, entry) => entries.push({ group, ...entry, haystackTitle: normalize(entry.searchTitle), haystack: normalize(`${entry.searchTitle} ${entry.searchText || ''}`), joined: normalize(`${entry.searchTitle} ${entry.searchText || ''}`).replace(/\s+/g, '') })
 
     ORGANISATIONS.forEach(org => add('orgs', {
       key: `org-${org.id}`, title: bn ? org.name_bn : org.name_en, sub: t(`org_type_${org.type}`),
@@ -63,7 +63,7 @@ export default function SiteSearch({ t, language, data, pick, orgName, scheduleL
       ['organisations', 'orgs_title', ['nav_orgs']], ['services', 'acts_title', []]]
       .forEach(([id, key, buttons]) => add('pages', { key: `sec-${id}`, title: t(key), sub: buttons[0] ? t(buttons[0]) : '', searchTitle: `${enBn(key)} ${id}`, searchText: buttons.map(enBn).join(' '), href: `#${id}` }))
     // Stand-alone pages
-    ;[['/help', 'help_title', 'help_intro', 'help how to use guide record microphone voice সাহায্য ব্যবহার নির্দেশিকা রেকর্ড मदद सहायता'], ['/disciple-registration', 'dr_title', 'dr_intro', 'disciple member registration register diksha initiation শিষ্য সদস্য নিবন্ধন দীক্ষা'], ['/blog', 'bl_title', 'bl_intro', 'blog comment advice suggestion ব্লগ মন্তব্য পরামর্শ'], ['/prayers', 'pr_title', 'pr_p', 'prayer music hymn song bandana vandana khandana arati প্রার্থনা সঙ্গীত বন্দনা খণ্ডন আরতি স্তোত্র'], ['/visits', 'menu_visits', 'hv_intro', 'maharaj swami monk visit'], ['/bhavadhara', 'menu_bhavadhara', 'bd_intro', 'vedanta math mission ashram world directory'], ['/donors', 'menu_donors', 'dn_intro', 'donor donors honour board দাতা দান'], ['/committee', 'menu_committee', 'cm_intro', 'committee officials president secretary treasurer সভাপতি সম্পাদক কোষাধ্যক্ষ কর্মকর্তা']]
+    ;[['/help', 'help_title', 'help_intro', 'help how to use guide record microphone voice সাহায্য ব্যবহার নির্দেশিকা রেকর্ড मदद सहायता'], ['/disciple-registration', 'dr_title', 'dr_intro', 'disciple member registration register diksha initiation শিষ্য সদস্য নিবন্ধন দীক্ষা'], ['/blog', 'bl_title', 'bl_intro', 'blog comment advice suggestion ব্লগ মন্তব্য পরামর্শ'], ['/prayers', 'pr_title', 'pr_p', 'prayer music hymn song bandana vandana khandana arati প্রার্থনা সঙ্গীত বন্দনা খণ্ডন আরতি স্তোত্র'], ['/visits', 'menu_visits', 'hv_intro', 'maharaj swami monk visit'], ['/bhavadhara', 'menu_bhavadhara', 'bd_intro', 'vedanta math mission ashram world directory'], ['/donors', 'menu_donors', 'dn_intro', 'donor donors honour board দাতা দান'], ['/smriti-stambha', 'smriti_title', 'smriti_p', 'smriti stambha memorial pillar remembrance late departed names স্মৃতি স্তম্ভ স্মৃতিস্তম্ভ স্মরণ প্রয়াত স্বর্গীয় নাম फलक स्मृति'], ['/calendar', 'cal_title', 'cal_p', 'calendar panjika festival dates month tithi ক্যালেন্ডার পঞ্জিকা উৎসব তারিখ তিথি মাস पंचांग कैलेंडर त्योहार'], ['/committee', 'menu_committee', 'cm_intro', 'committee officials president secretary treasurer সভাপতি সম্পাদক কোষাধ্যক্ষ কর্মকর্তা']]
       .forEach(([to, key, text, extra]) => add('pages', { key: `page-${to}`, title: t(key), sub: '', searchTitle: enBn(key), searchText: `${enBn(text)} ${extra}`, to }))
     return entries
   }, [data, language])
@@ -74,7 +74,8 @@ export default function SiteSearch({ t, language, data, pick, orgName, scheduleL
     const scored = index.map(entry => {
       let hits = 0, score = 0
       for (const word of words) {
-        const form = wordForms(word).find(f => entry.haystack.includes(f))
+        // also match with the spaces taken out, because speech often joins or splits words (স্মৃতিস্তম্ভ / স্মৃতি স্তম্ভ)
+        const form = wordForms(word).find(f => entry.haystack.includes(f) || entry.joined.includes(f))
         if (!form) continue
         hits += 1
         score += (entry.haystackTitle.includes(form) ? 3 : 1) + (entry.haystackTitle.startsWith(form) ? 2 : 0)
