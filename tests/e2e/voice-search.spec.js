@@ -86,3 +86,20 @@ test('a whole spoken sentence still finds the closest matches', async ({ page })
   await searchDialog(page).getByRole('button', { name: 'Speak to search' }).click()
   await expect(page.getByRole('option').first()).toBeVisible()
 })
+
+for (const said of ['স্মৃতিস্তম্ভ', 'স্মৃতি স্তম্ভ', 'Smriti Stambha', 'পঞ্জিকা']) {
+  test(`every page can be found: "${said}"`, async ({ page }) => {
+    await page.goto('/')
+    await page.locator('.search-button').click()
+    await searchDialog(page).getByRole('searchbox').fill(said)
+    await expect(page.getByRole('option').first()).toBeVisible()
+  })
+}
+
+test('choosing the Smriti Stambha result opens that page', async ({ page }) => {
+  await page.goto('/')
+  await page.locator('.search-button').click()
+  await searchDialog(page).getByRole('searchbox').fill('স্মৃতিস্তম্ভ')
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL(/\/smriti-stambha/)
+})
