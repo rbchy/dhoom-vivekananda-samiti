@@ -1,0 +1,53 @@
+# Keeps portfolio-stats.json (this project's test counts) up to date.
+# The portfolio site, resume and GitHub profile (repository rbchy/rbchy) read that file every few hours,
+# so new tests here show up there by themselves.
+#
+# When: after every green CI run on main, or by hand (Actions → "Portfolio stats" → Run workflow).
+name: Portfolio stats
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: portfolio-stats
+  cancel-in-progress: false
+
+jobs:
+  stats:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install packages
+        run: npm ci
+
+      - name: Count the tests
+        run: node scripts/portfolio-stats.mjs
+
+      - name: Commit portfolio-stats.json if the numbers changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add portfolio-stats.json
+          if git diff --cached --quiet; then
+            echo "The numbers did not change."
+          else
+            git commit -m "Portfolio stats: $(node -p "require('./portfolio-stats.json').result")"
+            git push
+          fi
