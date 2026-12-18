@@ -48,4 +48,14 @@ html:lang(en) .hero-orgs{padding-top:14px}
 .help-button[aria-current="page"]{background:#811d29;color:#fff;border-color:#811d29}
 @media(max-width:850px){.help-button,.search-button{padding:6px 8px}}
 /* Phones: the word stays visible (smaller, under the icon) so everyone knows what the button does */
-@media(max-width:600px){.help-button,.search-button{flex-direction:column;gap:1px;min-width:44px;min-height:44px;padding:4px 5px;font-size:11px;line-height:1.1}}
+/* Phones: icon and word side by side on one line (e.g. 🔍 Search / খুঁজুন), still a big tap area */
+@media(max-width:600px){.help-button,.search-button{flex-direction:row;gap:4px;min-height:40px;padding:6px 7px;font-size:12.5px;line-height:1.1;white-space:nowrap}.help-button svg,.search-button svg{flex:none}}
+@media(max-width:380px){.help-button,.search-button{gap:3px;padding:6px 5px;font-size:12px}}
+/* Phones: a smaller emblem leaves room so Language, Help, Search and Back all stay on one line */
+@media(max-width:600px){.org-bar .org-bar-brand img,.smriti-bar .smriti-brand img{width:36px;height:36px}}
+/* Very narrow phones: the Back button shows only its arrow; the words stay for screen readers */
+@media(max-width:385px){.org-back .back-word,.smriti-bar .smriti-back .back-word{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.org-back,.smriti-bar .smriti-back{min-width:40px;padding:6px 8px}}
+/* Home page on narrow phones: the emblem alone stands for the name (the big title is just below),
+   so Language, Help, Search and the menu fit on one line without covering the name */
+@media(max-width:420px){.header .brand>span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+.org-back .back-word,.smriti-back .back-word{color:inherit}
