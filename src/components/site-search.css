@@ -32,3 +32,14 @@
 /* On phones the search button sits next to the ☰ button (the one inside the menu is hidden there) */
 .header .search-mobile{display:none}
 @media(max-width:850px){.header .search-mobile{display:grid!important;color:var(--maroon,#811d29);padding:7px}}
+/* Microphone: speak instead of typing */
+.search-input-row{flex-wrap:wrap}
+.voice-search{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:#811d29;color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s,box-shadow .2s}
+.voice-search:hover{background:#6d1822}
+.voice-search:focus-visible{outline:3px solid #f2c063;outline-offset:2px}
+.voice-search.listening{background:#b3261e;animation:voice-pulse 1.2s ease-out infinite}
+@keyframes voice-pulse{0%{box-shadow:0 0 0 0 rgba(179,38,30,.55)}100%{box-shadow:0 0 0 14px rgba(179,38,30,0)}}
+@media(prefers-reduced-motion:reduce){.voice-search.listening{animation:none;box-shadow:0 0 0 4px rgba(179,38,30,.4)}}
+.voice-search-status{order:10;flex-basis:100%;margin:2px 0 0;font-size:15px;font-weight:600;color:#54121a}
+.voice-search-status.listening{color:#9b1d16}
+.search-voice-tip{display:flex;align-items:center;gap:6px;color:#6f4a17;font-weight:600}
