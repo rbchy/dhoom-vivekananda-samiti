@@ -188,7 +188,7 @@ export const SEO_PAGES = [
 ]
 
 // Pages search engines must not list
-export const NOINDEX_PREFIXES = ['/admin']
+export const NOINDEX_PREFIXES = ['/admin', '/new-home']
 
 export const ORG_ADDRESS = {
   streetAddress: 'Dhoom',
