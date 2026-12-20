@@ -10,9 +10,10 @@
 //   deps.now()                           → current time in ms (tests freeze it)
 // Returns { status, body } for the HTTP reply.
 
-export const TABLES = ['disciple_registrations', 'blog_posts']
+export const TABLES = ['disciple_registrations', 'blog_posts', 'site_feedback']
 export const WINDOW_MINUTES = 15
 const KIND_BN = { comment: 'মন্তব্য', advice: 'পরামর্শ', memory: 'স্মৃতি' }
+const DEVICE_BN = { iphone: 'iPhone', ipad: 'iPad', android: 'Android', mac: 'Mac', windows: 'Windows', linux: 'Linux', other: 'অন্য' }
 const DEFAULT_SITE = 'https://rbchy.github.io/dhoom-vivekananda-samiti/'
 
 export const esc = v => String(v ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
@@ -37,6 +38,16 @@ export function buildMail(table, row, siteUrl = DEFAULT_SITE) {
       subject: `নতুন শিষ্য / সদস্য নিবন্ধন: ${row.full_name}`,
       text: `${lines.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\nঅ্যাডমিন প্যানেল → Disciples & Blog: ${admin}`,
       html: `<h2>নতুন শিষ্য / সদস্য নিবন্ধন</h2><table>${lines.map(([k, v]) => `<tr><th align="left">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</table><p><a href="${esc(admin)}">অ্যাডমিন প্যানেল → Disciples &amp; Blog</a></p>`
+    }
+  }
+  if (table === 'site_feedback') {
+    const stars = row.rating ? `${'★'.repeat(row.rating)}${'☆'.repeat(5 - row.rating)} (${row.rating}/5)` : ''
+    const lines = [['তারা', stars], ['পাতা', row.page], ['যন্ত্র', [DEVICE_BN[row.device] || row.device, row.browser, row.screen].filter(Boolean).join(' · ')],
+      ['নাম', row.author_name], ['মতামত', row.message]].filter(([, v]) => v)
+    return {
+      subject: `ওয়েবসাইট নিয়ে নতুন মতামত${row.rating ? ` ${row.rating}/5` : ''}${row.audio_url ? ' (ভয়েস)' : ''}: ${row.page}`,
+      text: `${lines.map(([k, v]) => `${k}: ${v}`).join('\n')}${row.audio_url ? `\nভয়েস: ${row.audio_url}` : ''}\n\nএটা ওয়েবসাইটে দেখা যায় না। অ্যাডমিন প্যানেল → Website feedback: ${admin}`,
+      html: `<h2>ওয়েবসাইট নিয়ে নতুন মতামত</h2><table>${lines.map(([k, v]) => `<tr><th align="left">${esc(k)}</th><td style="white-space:pre-line">${esc(v)}</td></tr>`).join('')}</table>${row.audio_url ? `<p>🎙️ <a href="${esc(row.audio_url)}">ভয়েস রেকর্ডিং শুনুন</a></p>` : ''}<p>এটা ওয়েবসাইটে দেখা যায় না। <a href="${esc(admin)}">অ্যাডমিন প্যানেল → Website feedback</a></p>`
     }
   }
   const kind = KIND_BN[row.kind] || 'লেখা'

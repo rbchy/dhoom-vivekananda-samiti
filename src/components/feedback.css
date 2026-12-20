@@ -1,0 +1,17 @@
+/* "মতামত দিন / Feedback" — a tab on the right edge, half-way down, clear of the other round buttons */
+.feedback-tab{position:fixed;right:0;top:50%;z-index:58;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px;min-width:44px;border:0;border-radius:12px 0 0 12px;background:#811d29;color:#fff;font:inherit;font-weight:700;font-size:14px;line-height:1.1;box-shadow:-3px 4px 14px rgba(80,20,20,.3);cursor:pointer}
+.feedback-tab span{writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.02em}
+.feedback-tab:hover,.feedback-tab:focus-visible{background:#6d1822}
+.feedback-tab:focus-visible{outline:3px solid #f2c063;outline-offset:2px}
+@media (max-width:600px){.feedback-tab{top:auto;bottom:150px;transform:none;padding:10px 6px;font-size:12.5px}}
+@media print{.feedback-tab{display:none}}
+.fb-form .fb-stars{border:0;padding:0;margin:0}
+.fb-form .fb-stars legend{font-weight:700;margin-bottom:4px}
+.fb-star-row{display:flex;gap:4px}
+.fb-star-row label{position:relative;display:grid;place-items:center;width:48px;height:48px;font-size:36px;line-height:1;color:#c9bfb3;cursor:pointer;border-radius:10px}
+.fb-star-row label.on{color:#d28a00}
+.fb-star-row input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.fb-star-row label:focus-within{outline:3px solid #811d29;outline-offset:1px}
+.fb-star-word{margin:2px 0 0;font-weight:600;color:#6f4a17;min-height:1.3em}
+.fb-private{font-size:14px;color:#5b4f45;margin:4px 0}
+.fb-thanks{text-align:center}
