@@ -25,8 +25,9 @@ function fakes({ row = POST, env = ENV, emailOk = true, emailThrows = false } = 
   } }
 }
 
-test('only the two visitor tables and a real id are accepted', () => {
+test('only the three visitor tables and a real id are accepted', () => {
   assert.equal(validateRequest({ table: 'blog_posts', id: ID }), '')
+  assert.equal(validateRequest({ table: 'site_feedback', id: ID }), '')
   assert.equal(validateRequest({ table: 'disciple_registrations', id: ID }), '')
   assert.equal(validateRequest({ table: 'donations', id: ID }), 'Bad request')
   assert.equal(validateRequest({ table: 'blog_posts', id: '1 or 1=1' }), 'Bad request')
@@ -125,4 +126,19 @@ test('SITE_URL changes the admin link', async () => {
   const { state, deps } = fakes({ env: { ...ENV, SITE_URL: 'https://example.org/samiti/' } })
   await handleNotify({ table: 'blog_posts', id: ID }, deps)
   assert.match(state.mails[0].text, /https:\/\/example\.org\/samiti\/admin\/login/)
+})
+
+test('website feedback: stars, page, device and comment in the e-mail, HTML escaped', () => {
+  const mail = buildMail('site_feedback', { id: ID, rating: 4, page: '/prayers', device: 'iphone', browser: 'Safari', screen: '390x844', author_name: null, message: '<b>Text</b> too small', audio_url: null })
+  assert.match(mail.subject, /মতামত 4\/5: \/prayers/)
+  assert.match(mail.text, /★★★★☆ \(4\/5\)/)
+  assert.match(mail.text, /iPhone · Safari · 390x844/)
+  assert.ok(mail.html.includes('&lt;b&gt;Text&lt;/b&gt;'))
+  assert.ok(!mail.html.includes('<b>Text</b>'))
+})
+
+test('website feedback with only a recording links to it', () => {
+  const mail = buildMail('site_feedback', { id: ID, rating: null, page: '/', device: 'android', message: '', audio_url: 'https://x.supabase.co/storage/v1/object/public/voice-notes/feedback/a.webm' })
+  assert.match(mail.subject, /\(ভয়েস\)/)
+  assert.ok(mail.html.includes('voice-notes/feedback/a.webm'))
 })

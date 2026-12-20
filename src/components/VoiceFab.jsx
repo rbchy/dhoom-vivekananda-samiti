@@ -2,7 +2,8 @@ import { lazy, Suspense, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { Mic } from 'lucide-react'
 import Modal from './Modal'
-import { getInitialLanguage, translate } from '../i18n'
+import { translate } from '../i18n'
+import { useSiteLanguage } from '../lib/useSiteLanguage'
 import './voice-fab.css'
 
 // The round 🎙️ button on every public page: opens the devotees' blog form in a pop-up, so a visitor can
@@ -14,10 +15,10 @@ const HIDDEN = [/^\/admin/, /^\/blog/]
 export default function VoiceFab() {
   const { pathname } = useLocation()
   const [open, setOpen] = useState(false)
-  const [language, setLanguage] = useState(getInitialLanguage)
+  const language = useSiteLanguage()
   if (HIDDEN.some(re => re.test(pathname))) return null
   const t = key => translate(language, key)
-  const show = () => { setLanguage(getInitialLanguage()); setOpen(true) }
+  const show = () => setOpen(true)
 
   return <>
     <button type="button" className={`voice-fab${pathname === '/' ? ' raised' : ''}`} onClick={show} aria-label={`${t('vf_short')} — ${t('vf_btn')}`} title={t('vf_btn')}>

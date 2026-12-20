@@ -18,3 +18,4 @@
 .admin-memory-visit,.admin-memory-contact,.admin-org p{margin:4px 0;font-size:14px;color:#5a4f48}
 .admin-org-status{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:12px;background:#f3e6d2;color:#5a3a1e}
 .admin-search{width:100%;max-width:360px;padding:8px 12px;border:1px solid #d5c8b8;border-radius:6px;font:inherit;margin:0 0 12px}
+.fbm-summary{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.fbm-note{display:flex;gap:8px;align-items:center;margin:6px 0}.fbm-note input{flex:1;min-width:0}
