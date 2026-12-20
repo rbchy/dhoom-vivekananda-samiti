@@ -31,6 +31,7 @@ import { supabase } from './lib/supabaseClient'
 import { getInitialLanguage, getLanguage, saveLanguage, translate, TRANSLATIONS } from './i18n'
 import { MAP_LOCATION, ORGANISATIONS, SERVICES, locationFromMapsLink, ACTIVITIES, pageOf, pagePath } from './i18n-org'
 import PageLoading from './components/PageLoading'
+import { AmritaBani, ConnectBand, HeroToday, MediaTabs, MonthEvents, PreviewNote, QuickTiles } from './components/NewHome'
 
 // Code splitting: the home page loads first; every other page, the admin, the search box and the
 // forms come in their own small files, downloaded only when a visitor opens them.
@@ -128,7 +129,7 @@ function pick(item, field, language) {
   return language === 'bn' ? (bangla || english) : (english || bangla)
 }
 
-function App() {
+function App({ layout = 'classic' }) {
   const [menuOpen, setMenuOpen] = useState(false)
   // Coming back to the home page:
   // - from a page's "Back to Menu" button: show the top of the page with the main menu ready
@@ -320,25 +321,17 @@ function App() {
   // A title every slot shares (e.g. "Temple open") adds nothing in the table, so it is only shown when it differs
   const sharedTitle = scheduleRows.length > 1 && scheduleRows.every(row => row.title_en === scheduleRows[0].title_en) ? scheduleRows[0].title_en : null
 
-  const closeMenu = () => setMenuOpen(false)
-  return <div className="site">
-    <header className="header">
-      <a className="brand" href="#home" onClick={closeMenu}><span className="brand-seal"><img src={`${import.meta.env.BASE_URL}emblem.svg`} alt="" /></span><span><strong>{t('brand_name')}</strong><em>{t('tag_worship')} <b>•</b> {t('tag_service')} <b>•</b> {t('tag_harmony')}</em></span></a>
-      <LanguageSwitcher language={language} onChange={code => { setLanguage(code); closeMenu() }} label={t('choose_language')} />
-      <HelpButton t={t} />
-      <SearchButton t={t} onOpen={() => { closeMenu(); setSearchOpen(true) }} />
-      <button className="menu-toggle" type="button" onClick={() => setMenuOpen(open => !open)} aria-label={t('toggle_nav')} aria-expanded={menuOpen}>{menuOpen ? <X /> : <Menu />}</button>
-      <nav className={menuOpen ? 'nav nav-open' : 'nav'} aria-label="Main navigation">
-        <MainMenu t={t} language={language} onNavigate={closeMenu} has={{ story: Boolean(story && (pick(story, 'body', language) || pick(story, 'title', language))), mission: missions.length > 0, deities: deities.length > 0, notices: announcements.length > 0, slideshow: gallery.length > 0 }} />
-        <StaffLoginBadge language={language} loginLabel={t('admin_login')} onNavigate={closeMenu} />
-      </nav>
-    </header>
-    <main>
+  // The sections of the home page; the classic page (/) and the trial page (/new-home) arrange them differently
+  const heroBlock = <>
       <section className="hero" id="home"><HeroTicker text={[settings.ticker_message?.value_en, settings.ticker_message?.value_bn].filter(Boolean).join('\n')} audioUrl={bhajanAutoplay ? '' : setting('ticker_audio_url')} t={t} /><HeroSlides index={heroSlide} setIndex={setHeroSlide} t={t} /><HeroQuote quote={heroQuote} /></section>
       {heroCaption && <p className="hero-caption" key={`${heroQuote.slide.id}-${heroQuote.position}`}>{heroCaption[0]} {heroCaption[1]}<span>{heroCaption[2]}</span></p>}
+  </>
+  const heroOrgsBlock = <>
       <div className="hero-orgs" aria-label={t('nav_orgs')}>
         <div className="hero-orgs-track">{[0, 1].map(copy => <ul key={copy} aria-hidden={copy === 1 ? true : undefined}>{ORGANISATIONS.map(org => <li key={org.id}><Link to={`/org/${org.id}`} tabIndex={copy === 1 ? -1 : undefined}>{language === 'bn' ? org.name_bn : org.name_en}</Link></li>)}</ul>)}</div>
       </div>
+  </>
+  const heroActionsBlock = <>
       <div className="hero-actions">
         <a className="hero-btn primary" href="#worship"><Clock size={18} /> {t('hero_btn_hours')}</a>
         <a className="hero-btn" href="#events">{t('hero_btn_events')} →</a>
@@ -348,7 +341,11 @@ function App() {
           <button type="button" className="hero-btn hero-message-btn" onClick={() => setOpenForm('contact')}><Mail size={18} /> {t('contact_form_btn')}</button>
         </div>
       </div>
+  </>
+  const featureBlock = <>
       <section className="feature-grid" aria-label={t('nav_about')}>{featureCards.map(({ key, href, Icon }) => <a href={href} className="feature-card" key={key}><span className="feature-icon"><Icon size={33} strokeWidth={1.55} /></span><h2>{t(`${key}_t`)}</h2><p>{t(`${key}_c`)}</p><span className="feature-action">{t(`${key}_a`)} <b>→</b></span></a>)}</section>
+  </>
+  const welcomeBlock = <>
       <section className="content-section welcome-section" id="about"><figure className="welcome-office"><img src={`${import.meta.env.BASE_URL}images/samiti-office-front.webp`} alt={t('brand_name')} width="1400" height="1054" loading="lazy" /></figure><div className="welcome-intro"><span className="section-eyebrow">{t('welcome_eyebrow')}</span><h1>{t('welcome_title')}</h1><div className="welcome-intro-text"><p>{t('welcome_p1')}</p>
         {TRANSLATIONS[language]?.welcome_history && <p>{TRANSLATIONS[language].welcome_history}</p>}
         {TRANSLATIONS[language]?.welcome_heritage && <p>{TRANSLATIONS[language].welcome_heritage}</p>}</div></div>
@@ -356,6 +353,8 @@ function App() {
         <ul className="acts-grid" id="services">{ACTIVITIES.map(act => { const Icon = ORG_ICONS[act.icon] || Landmark; const org = ORGANISATIONS.find(o => o.id === act.id); const name = org ? (language === 'bn' ? org.name_bn : org.name_en) : t(`act_${act.id}_t`); return <li key={act.id} id={`act-${act.id}`} className={`act-item act-${act.icon}`}><span className="act-icon"><Icon size={20} strokeWidth={1.8} /></span><div><strong>{pageOf(act.id) ? <Link to={pagePath(act.id)}>{name}</Link> : name}</strong><small>{t(`act_${act.id}_d`)}</small></div></li> })}</ul>
         <p>{t('welcome_p2')}</p>
         <a className="donate-btn welcome-visit-btn" href="#contact"><MapPinHouse size={18} /> {t('visit_btn')}</a><img className="welcome-emblem" src={`${import.meta.env.BASE_URL}emblem.svg`} alt={t('brand_name')} loading="lazy" /><blockquote>{t('blessing')}</blockquote></div><figure className="welcome-photo"><picture><source srcSet={`${import.meta.env.BASE_URL}images/belur-math-front.webp`} type="image/webp" /><img src={`${import.meta.env.BASE_URL}images/belur-math-front.jpg`} alt={t('belur_alt')} width="820" height="1016" loading="lazy" /></picture><figcaption>{t('belur_caption')}</figcaption></figure></section>
+  </>
+  const smritiBlock = <>
       {smriti.length > 0 && <section className="smriti-teaser" id="smriti" aria-labelledby="smriti-title">
         <StambhaPillar compact label={t('smriti_title')} />
         <div className="smriti-teaser-text">
@@ -366,7 +365,11 @@ function App() {
           <Link to="/smriti-stambha" className="smriti-back">{t('smriti_btn')} <ArrowRight size={17} /></Link>
         </div>
       </section>}
+  </>
+  const slideshowBlock = <>
       <PhotoSlideshow photos={gallery} t={t} language={language} getTitle={item => pick(item, 'title', language) || t('gallery_title')} getOrg={item => (item.organisation ? orgName(item.organisation) : '')} />
+  </>
+  const orgsBlock = <>
       <section className="org-section" id="organisations">
         <span className="section-eyebrow">{t('orgs_eyebrow')}</span><h2>{t('orgs_title')}</h2><p className="org-intro">{t('orgs_p')}</p>
         <div className="org-grid">{ORGANISATIONS.map(org => { const Icon = ORG_ICONS[org.type] || Landmark; const photos = orgPhotos(org.id); return <article className={`org-card org-${org.type}`} id={`org-${org.id}`} key={org.id}>
@@ -382,15 +385,21 @@ function App() {
           </div>
         </article> })}</div>
       </section>
+  </>
+  const storyBlock = <>
       {story && (pick(story, 'body', language) || pick(story, 'title', language)) && <section className="content-section story-section" id="story">
         <span className="section-eyebrow">{t('story_eyebrow')}</span>
         <h2>{pick(story, 'title', language)}</h2>
         <div className="story-body">{pick(story, 'body', language)}</div>
       </section>}
+  </>
+  const missionBlock = <>
       {missions.length > 0 && <section className="highlight-section mission-section" id="mission">
         <span className="section-eyebrow">{t('mission_eyebrow')}</span><h2>{t('mission_title')}</h2>
         <div className="mission-grid">{missions.map(item => <article className="mission-card" key={item.id}><h3>{pick(item, 'title', language)}</h3><p>{pick(item, 'body', language)}</p></article>)}</div>
       </section>}
+  </>
+  const deitiesBlock = <>
       {deities.length > 0 && <section className="highlight-section deity-section" id="deities">
         <span className="section-eyebrow">{t('deities_eyebrow')}</span><h2>{t('deities_title')}</h2>
         <div className="deity-grid">{deities.map(item => <article className="deity-card" key={item.id}>
@@ -399,6 +408,8 @@ function App() {
         </article>)}</div>
         <div className="join-box"><h3>{t('join_title')}</h3><p>{t('join_p')}</p><button type="button" className="donate-btn" onClick={() => setOpenForm('contact')}>{t('join_btn')}</button></div>
       </section>}
+  </>
+  const worshipBlock = <>
       <section className="worship-section" id="worship"><figure className="worship-banner"><img src={`${import.meta.env.BASE_URL}images/ramakrishna-mandir-watercolor.webp`} alt={t('brand_name')} width="1600" height="673" loading="lazy" /></figure><span className="section-eyebrow">{t('worship_eyebrow')}</span><h2>{t('hours_title')}</h2><p>{t('worship_p')}</p>
         {scheduleRows.length === 0 ? <p className="hours-empty">{t('hours_none')}</p> : <div className="hours-table-wrap">
           <table className="hours-table">
@@ -418,6 +429,8 @@ function App() {
         {setting('festival_hours_note') && <p className="hours-festival">{setting('festival_hours_note')}</p>}
         {setting('panjika_url') && <a className="panjika-link" href={setting('panjika_url')} target="_blank" rel="noopener noreferrer">{t('panjika_btn')} <ExternalLink size={16} /></a>}
       </section>
+  </>
+  const eventsBlock = <>
       <section className="events-section" id="events"><div className="section-heading"><div><span className="section-eyebrow">{t('events_eyebrow')}</span><h2>{t('events_title')}</h2></div><p>{t('events_p')}<Link className="events-cal-link" to="/calendar"><CalendarDays size={17} /> {t('cal_open')} →</Link></p></div>{eventsStatus === 'loading' && <p className="events-message">{t('events_loading')}</p>}{eventsStatus === 'unavailable' && <p className="events-message">{t('events_unavailable')}</p>}{eventsStatus === 'ready' && events.length === 0 && <p className="events-message">{t('events_none')}</p>}{events.length > 0 && <div className="events-grid">{events.map(event => { const title = pick(event, 'title', language); return <article className="event-card" id={`event-${event.id}`} key={event.id}>{event.image_url ? <img src={event.image_url} alt={title || t('events_title')} /> : <div className="event-photo-fallback"><CalendarDays size={34} /></div>}<div><time dateTime={event.event_date ? String(event.event_date).slice(0, 10) : undefined}>{formatEventDate(event.event_date, currentLanguage.locale, t('date_tba'))}</time><h3>{title}</h3>{language !== 'bn' && event.title_bn && event.title_bn !== event.title_en && <p className="event-bengali" lang="bn">{event.title_bn}</p>}{pick(event, 'subtitle', language) && <p className="event-subtitle">{pick(event, 'subtitle', language)}</p>}
               {(event.opens_at || event.puja_starts_at || event.closes_at) && <ul className="event-times">
                 {event.opens_at && <li><span>{t('ev_opens')}</span><b>{formatTime(event.opens_at, currentLanguage.locale)}</b></li>}
@@ -429,16 +442,26 @@ function App() {
               {pick(event, 'description', language) && <p className="event-description">{pick(event, 'description', language)}</p>}
               <PostShare kind="event" item={event} language={language} t={t} />
             </div></article> })}</div>}</section>
+  </>
+  const galleryBlock = <>
       <section className="content-section gallery-section" id="gallery"><div><span className="section-eyebrow">{t('gallery_eyebrow')}</span><h2>{galleryOrg === 'all' ? t('gallery_title') : orgName(galleryOrg)}</h2><p>{t('gallery_p')}</p>
         {usedOrgFilters.length > 2 && <div className="gallery-filters org-filters" role="group" aria-label={t('nav_orgs')}>{usedOrgFilters.map(id => <button type="button" key={id} className={galleryOrg === id ? 'active' : ''} aria-pressed={galleryOrg === id} onClick={() => { setGalleryOrg(id); setGalleryFilter('all') }}>{orgName(id)}</button>)}</div>}
         {usedGalleryFilters.length > 2 && <div className="gallery-filters" role="group" aria-label={t('gallery_title')}>{usedGalleryFilters.map(f => <button type="button" key={f} className={galleryFilter === f ? 'active' : ''} aria-pressed={galleryFilter === f} onClick={() => setGalleryFilter(f)}>{t(`gallery_${f}`)}</button>)}</div>}</div>
         {gallery.length > 0 ? <div className="gallery-grid">{shownGallery.map(item => { const title = pick(item, 'title', language); return <figure className="gallery-item" key={item.id}><button type="button" className="gallery-open" onClick={() => setLightbox(item)} aria-label={title || t('gallery_title')}><img src={item.image_url} alt={title || t('gallery_title')} loading="lazy" /></button><figcaption>{title}{item.organisation && galleryOrg === 'all' && <small>{orgName(item.organisation)}</small>}</figcaption></figure> })}</div> : <img src={`${import.meta.env.BASE_URL}temple-photo.webp`} alt={t('welcome_img_alt')} />}</section>
+  </>
+  const searchBlock = <>
       {searchOpen && <Suspense fallback={null}><SiteSearch t={t} language={language} pick={pick} orgName={orgName}
         data={{ events, gallery, schedule, highlights, announcements }}
         scheduleLabel={row => [row.day_of_week === null || row.day_of_week === undefined ? t('hours_daily') : weekdayName(row.day_of_week, currentLanguage.locale), row.is_closed ? t('hours_closed') : [formatTime(row.start_time, currentLanguage.locale), formatTime(row.end_time, currentLanguage.locale)].filter(Boolean).join(' – ')].filter(Boolean).join(' · ')}
         onOpenPhoto={photo => setLightbox(photo)} onClose={() => setSearchOpen(false)} /></Suspense>}
+  </>
+  const lightboxBlock = <>
       {lightbox && <Modal title={pick(lightbox, 'title', language) || t('gallery_title')} closeLabel={t('close')} onClose={() => setLightbox(null)}><figure className="lightbox"><img src={lightbox.image_url} alt={pick(lightbox, 'title', language) || t('gallery_title')} />{(lightbox.organisation || pick(lightbox, 'description', language)) && <figcaption>{lightbox.organisation && <b>{orgName(lightbox.organisation)}</b>}{pick(lightbox, 'description', language) && <span>{pick(lightbox, 'description', language)}</span>}</figcaption>}</figure></Modal>}
+  </>
+  const noticesBlock = <>
       {announcements.length > 0 && <section className="announcements-section" id="notices"><span className="section-eyebrow">{t('notices_eyebrow')}</span><h2>{t('notices_title')}</h2><div className="announcements-grid">{announcements.map(item => <article className="announcement-card" id={`notice-${item.id}`} key={item.id}><h3>{pick(item, 'title', language)}</h3><p>{pick(item, 'message', language)}</p><PostShare kind="notice" item={item} language={language} t={t} /></article>)}</div></section>}
+  </>
+  const donateBlock = <>
       <section className="donate-section" id="donate"><figure className="donate-photo"><img src={`${import.meta.env.BASE_URL}images/samiti-office-banner.webp`} alt={t('brand_name')} width="1376" height="700" loading="lazy" /></figure><HeartHandshake size={34} /><h2>{t('donate_title')}</h2><p>{t('donate_p')}</p>
         <div className="donate-actions">
           <button type="button" className="donate-btn" onClick={() => setOpenForm('donate')}><HeartHandshake size={18} /> {t('donate_online_btn')}</button>
@@ -446,8 +469,13 @@ function App() {
         </div>
         <p className="donate-office-note">{t('donate_office_note')}</p>
       </section>
+  </>
+  const formsBlock = <>
       {openForm === 'donate' && <Modal title={t('donate_online_btn')} closeLabel={t('close')} guide={guideText(t)} onClose={() => setOpenForm(null)}><Suspense fallback={<PageLoading inline />}><OnlineDonationForm t={t} language={language} /></Suspense></Modal>}
-      {openForm === 'monthly' && <Modal title={t('donate_monthly_btn')} closeLabel={t('close')} guide={guideText(t)} onClose={() => setOpenForm(null)}><Suspense fallback={<PageLoading inline />}><SubscriptionForm t={t} /></Suspense></Modal>}      <section className="contact-section" id="contact"><span className="section-eyebrow visit-eyebrow">{t('visit_eyebrow')}</span><h2>{t('visit_title')}</h2><p className="visit-text">{t('visit_p')}</p><p className="visit-blessing">{t('visit_blessing')}</p><VisitQr t={t} /><p>{t('contact_p')}</p>
+      {openForm === 'monthly' && <Modal title={t('donate_monthly_btn')} closeLabel={t('close')} guide={guideText(t)} onClose={() => setOpenForm(null)}><Suspense fallback={<PageLoading inline />}><SubscriptionForm t={t} /></Suspense></Modal>}
+  </>
+  const contactBlock = <>
+      <section className="contact-section" id="contact"><span className="section-eyebrow visit-eyebrow">{t('visit_eyebrow')}</span><h2>{t('visit_title')}</h2><p className="visit-text">{t('visit_p')}</p><p className="visit-blessing">{t('visit_blessing')}</p><VisitQr t={t} /><p>{t('contact_p')}</p>
         <div className="contact-grid">
           {address && <div className="contact-item"><span className="contact-icon"><MapPin size={20} /></span><div><small>{t('contact_address')}</small><p>{address}</p>{mapUrl && <a className="contact-link" href={mapUrl} target="_blank" rel="noopener noreferrer">{t('directions')} <ExternalLink size={14} /></a>}</div></div>}
           {(setting('temple_phone') || committee.some(c => c.phone)) && <div className="contact-item"><span className="contact-icon"><Phone size={20} /></span><div><small>{t('contact_phone')}</small>
@@ -458,7 +486,46 @@ function App() {
         </div>
         {address && <iframe className="contact-map" title={t('map_title')} src={mapEmbedUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />}
       </section>
+  </>
+  const contactModalBlock = <>
       {openForm === 'contact' && <Modal title={t('contact_form_title')} closeLabel={t('close')} guide={guideText(t)} onClose={() => setOpenForm(null)}><Suspense fallback={<PageLoading inline />}><PublicContactForm t={t} /></Suspense></Modal>}
+  </>
+
+  // Today's times for the trial home page: the every-day slots plus this weekday's, earliest first
+  const todayGroups = hoursByDay.filter(g => g.key === 'daily' || g.key === todayKey)
+  const byStart = (a, b) => String(a.start_time || '').localeCompare(String(b.start_time || ''))
+  const todayHours = todayGroups.length === 0 ? null : {
+    closed: todayGroups.some(g => g.key === todayKey && g.closed),
+    morning: todayGroups.flatMap(g => g.morning).sort(byStart),
+    evening: todayGroups.flatMap(g => g.evening).sort(byStart)
+  }
+  const closeMenu = () => setMenuOpen(false)
+  return <div className="site">
+    <header className="header">
+      <a className="brand" href="#home" onClick={closeMenu}><span className="brand-seal"><img src={`${import.meta.env.BASE_URL}emblem.svg`} alt="" /></span><span><strong>{t('brand_name')}</strong><em>{t('tag_worship')} <b>•</b> {t('tag_service')} <b>•</b> {t('tag_harmony')}</em></span></a>
+      <LanguageSwitcher language={language} onChange={code => { setLanguage(code); closeMenu() }} label={t('choose_language')} />
+      <HelpButton t={t} />
+      <SearchButton t={t} onOpen={() => { closeMenu(); setSearchOpen(true) }} />
+      <button className="menu-toggle" type="button" onClick={() => setMenuOpen(open => !open)} aria-label={t('toggle_nav')} aria-expanded={menuOpen}>{menuOpen ? <X /> : <Menu />}</button>
+      <nav className={menuOpen ? 'nav nav-open' : 'nav'} aria-label="Main navigation">
+        <MainMenu t={t} language={language} onNavigate={closeMenu} has={{ story: Boolean(story && (pick(story, 'body', language) || pick(story, 'title', language))), mission: missions.length > 0, deities: deities.length > 0, notices: announcements.length > 0, slideshow: gallery.length > 0 }} />
+        <StaffLoginBadge language={language} loginLabel={t('admin_login')} onNavigate={closeMenu} />
+      </nav>
+    </header>
+    <main>
+      {layout === 'new' ? <>
+        <PreviewNote t={t} />
+        <HeroToday t={t} today={todayHours} formatTime={formatTime} locale={currentLanguage.locale} pickTitle={row => (language === 'bn' ? row.title_bn || row.title_en : row.title_en || row.title_bn)} ticker={<HeroTicker text={[settings.ticker_message?.value_en, settings.ticker_message?.value_bn].filter(Boolean).join('\n')} audioUrl={bhajanAutoplay ? '' : setting('ticker_audio_url')} t={t} />} />
+        <QuickTiles t={t} />
+        <MonthEvents t={t} events={events} status={eventsStatus} locale={currentLanguage.locale} pick={pick} language={language} formatTime={formatTime} />
+        <AmritaBani t={t} />
+        <MediaTabs t={t} youtube={setting('youtube_url')} gallery={gallery} pick={pick} language={language} onOpenPhoto={setLightbox} />
+        {orgsBlock}{worshipBlock}{welcomeBlock}{smritiBlock}{storyBlock}{missionBlock}{deitiesBlock}{slideshowBlock}{galleryBlock}{searchBlock}{lightboxBlock}{noticesBlock}
+        <ConnectBand t={t} socialLinks={socialLinks} onDonate={() => setOpenForm('donate')} onMonthly={() => setOpenForm('monthly')} />
+        {formsBlock}{contactBlock}{contactModalBlock}
+      </> : <>
+        {heroBlock}{heroOrgsBlock}{heroActionsBlock}{featureBlock}{welcomeBlock}{smritiBlock}{slideshowBlock}{orgsBlock}{storyBlock}{missionBlock}{deitiesBlock}{worshipBlock}{eventsBlock}{galleryBlock}{searchBlock}{lightboxBlock}{noticesBlock}{donateBlock}{formsBlock}{contactBlock}{contactModalBlock}
+      </>}
     </main><footer className="site-footer">
       <div className="footer-grid">
         <div><img className="footer-emblem" src={`${import.meta.env.BASE_URL}emblem.svg`} alt={t('brand_name')} loading="lazy" /><strong className="footer-brand">{t('brand_name')}</strong><p>{t('footer_about')}</p><p className="footer-address"><MapPin size={14} aria-hidden="true" /> {address || t('footer_address')}</p><SocialLinks links={socialLinks} t={t} variant="dark" /></div>
@@ -521,4 +588,4 @@ const Router = import.meta.env.MODE === 'demo' ? MemoryRouter : BrowserRouter
 const UAT_BANNER = import.meta.env.MODE === 'uat'
   ? <div role="note" style={{ position: 'sticky', top: 0, zIndex: 2000, background: '#9a3412', color: '#fff', textAlign: 'center', padding: '6px 10px', fontSize: '14px', fontWeight: 600 }}>TEST SITE — nothing here is real · পরীক্ষার সাইট — এখানের কোনো তথ্য আসল নয়</div>
   : null
-createRoot(document.getElementById('root')).render(<Router basename={import.meta.env.MODE === 'demo' ? undefined : import.meta.env.BASE_URL.replace(/\/$/, '') || undefined}>{UAT_BANNER}<Suspense fallback={<PageLoading />}><Routes><Route path="/" element={<App />} /><Route path="/smriti-stambha" element={<SmritiStambhaPage />} /><Route path="/org/:orgId" element={<OrgPage />} /><Route path="/service/:orgId" element={<OrgPage />} /><Route path="/calendar" element={<CalendarPage />} /><Route path="/prayers" element={<PrayersPage />} /><Route path="/disciple-registration" element={<DiscipleRegistrationPage />} /><Route path="/blog" element={<BlogPage />} /><Route path="/help" element={<HelpPage />} /><Route path="/visits" element={<VisitsPage />} /><Route path="/bhavadhara" element={<BhavadharaPage />} /><Route path="/donors" element={<DonorsPage />} /><Route path="/committee" element={<CommitteePage />} /><Route path="/admin" element={<Navigate to="/admin/login" replace />} /><Route path="/admin/login" element={<AdminLogin />} /><Route path="/admin/dashboard" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} /><Route path="/service/:orgId" element={<OrgPage />} /><Route path="/admin/receipt" element={<ProtectedRoute><ReceiptPage /></ProtectedRoute>} /><Route path="*" element={<Navigate to="/" replace />} /></Routes><RouteSeo /><VoiceFab /><FeedbackTab /><FirstVisitHelp /></Suspense></Router>)
+createRoot(document.getElementById('root')).render(<Router basename={import.meta.env.MODE === 'demo' ? undefined : import.meta.env.BASE_URL.replace(/\/$/, '') || undefined}>{UAT_BANNER}<Suspense fallback={<PageLoading />}><Routes><Route path="/" element={<App />} /><Route path="/new-home" element={<App layout="new" />} /><Route path="/smriti-stambha" element={<SmritiStambhaPage />} /><Route path="/org/:orgId" element={<OrgPage />} /><Route path="/service/:orgId" element={<OrgPage />} /><Route path="/calendar" element={<CalendarPage />} /><Route path="/prayers" element={<PrayersPage />} /><Route path="/disciple-registration" element={<DiscipleRegistrationPage />} /><Route path="/blog" element={<BlogPage />} /><Route path="/help" element={<HelpPage />} /><Route path="/visits" element={<VisitsPage />} /><Route path="/bhavadhara" element={<BhavadharaPage />} /><Route path="/donors" element={<DonorsPage />} /><Route path="/committee" element={<CommitteePage />} /><Route path="/admin" element={<Navigate to="/admin/login" replace />} /><Route path="/admin/login" element={<AdminLogin />} /><Route path="/admin/dashboard" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} /><Route path="/service/:orgId" element={<OrgPage />} /><Route path="/admin/receipt" element={<ProtectedRoute><ReceiptPage /></ProtectedRoute>} /><Route path="*" element={<Navigate to="/" replace />} /></Routes><RouteSeo /><VoiceFab /><FeedbackTab /><FirstVisitHelp /></Suspense></Router>)
