@@ -129,6 +129,10 @@ function pick(item, field, language) {
   return language === 'bn' ? (bangla || english) : (english || bangla)
 }
 
+// Played when the home page opens if the admin has not chosen a song: the instrumental (vocals removed)
+// of the recording the Samiti sent (public/audio/welcome-instrumental.m4a). A song set in Admin → Temple info wins.
+const DEFAULT_WELCOME_MUSIC = `${import.meta.env.BASE_URL}audio/welcome-instrumental.m4a`
+
 function App({ layout = 'classic' }) {
   const [menuOpen, setMenuOpen] = useState(false)
   // Coming back to the home page:
@@ -173,6 +177,7 @@ function App({ layout = 'classic' }) {
   const [announcements, setAnnouncements] = useState([])
   const [schedule, setSchedule] = useState([])
   const [settings, setSettings] = useState({})
+  const [settingsLoaded, setSettingsLoaded] = useState(false)
   const [committee, setCommittee] = useState([])
   const [story, setStory] = useState(null)
   const [highlights, setHighlights] = useState([])
@@ -271,6 +276,7 @@ function App({ layout = 'classic' }) {
       setHighlights(highlightResult.data || [])
       setSchedule(scheduleResult.data || [])
       setSettings(Object.fromEntries((settingsResult.data || []).map(row => [row.key, row])))
+      setSettingsLoaded(true)
       setCommittee(committeeResult.data || [])
     })
   }, [])
@@ -544,7 +550,8 @@ function App({ layout = 'classic' }) {
       <p className="footer-copy">© {new Date().getFullYear()} RbcTcsWorld <span>·</span> {t('rights')}</p>
     </footer>
     <BackToTopButton label={t('back_to_menu')} />
-    {bhajanAutoplay && <WelcomeBhajan url={setting('ticker_audio_url')} title={setting('bhajan_title')} t={t} />}
+    {bhajanAutoplay ? <WelcomeBhajan url={setting('ticker_audio_url')} title={setting('bhajan_title')} t={t} />
+      : settingsLoaded && !setting('ticker_audio_url') && <WelcomeBhajan url={DEFAULT_WELCOME_MUSIC} title={t('welcome_music_title')} label={t('welcome_music_label')} t={t} />}
     <div className={mapOpen ? 'location-float open' : 'location-float'}>
       {mapOpen && <div className="location-panel" role="dialog" aria-label={t('map_title')}>
         <div className="location-panel-head"><strong><MapPin size={16} /> {t('map_title')}</strong><button type="button" onClick={() => setMapOpen(false)} aria-label={t('close')}><X size={18} /></button></div>
