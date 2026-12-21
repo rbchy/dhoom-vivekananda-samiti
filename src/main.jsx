@@ -462,7 +462,7 @@ function App({ layout = 'classic' }) {
       {announcements.length > 0 && <section className="announcements-section" id="notices"><span className="section-eyebrow">{t('notices_eyebrow')}</span><h2>{t('notices_title')}</h2><div className="announcements-grid">{announcements.map(item => <article className="announcement-card" id={`notice-${item.id}`} key={item.id}><h3>{pick(item, 'title', language)}</h3><p>{pick(item, 'message', language)}</p><PostShare kind="notice" item={item} language={language} t={t} /></article>)}</div></section>}
   </>
   const donateBlock = <>
-      <section className="donate-section" id="donate"><figure className="donate-photo"><img src={`${import.meta.env.BASE_URL}images/samiti-office-banner.webp`} alt={t('brand_name')} width="1376" height="700" loading="lazy" /></figure><HeartHandshake size={34} /><h2>{t('donate_title')}</h2><p>{t('donate_p')}</p>
+      <section className="donate-section" id="donate"><figure className="donate-photo temples"><picture><source media="(max-width: 640px)" srcSet={`${import.meta.env.BASE_URL}images/samiti-temples-tall.webp`} width="800" height="1000" /><img src={`${import.meta.env.BASE_URL}images/samiti-temples-wide.webp`} alt={t('donate_photo_alt')} width="1600" height="600" loading="lazy" /></picture></figure><HeartHandshake size={34} /><h2>{t('donate_title')}</h2><p>{t('donate_p')}</p>
         <div className="donate-actions">
           <button type="button" className="donate-btn" onClick={() => setOpenForm('donate')}><HeartHandshake size={18} /> {t('donate_online_btn')}</button>
           <button type="button" className="donate-btn secondary" onClick={() => setOpenForm('monthly')}><Repeat size={18} /> {t('donate_monthly_btn')}</button>
