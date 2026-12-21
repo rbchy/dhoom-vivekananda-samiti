@@ -69,7 +69,7 @@ export async function handleNotify(body, deps) {
   if (!row) return { status: 200, body: { skipped: 'Nothing new to tell' } }
 
   const mail = buildMail(body.table, row, deps.env('SITE_URL') || DEFAULT_SITE)
-  let ok = false
+  let ok
   try {
     const res = await deps.fetchFn('https://api.resend.com/emails', {
       method: 'POST',

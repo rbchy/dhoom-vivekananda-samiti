@@ -14,8 +14,7 @@ export default function StaffLoginBadge({ language, loginLabel, onNavigate }) {
     async function show(session) {
       const user = session?.user
       if (!user) { if (active) setStaff(null); return }
-      let role = null
-      try { role = await fetchStaffRole(user.id) } catch { role = null }
+      const role = await fetchStaffRole(user.id).catch(() => null)
       if (active) setStaff({ email: user.email || '', role })
     }
     supabase.auth.getSession().then(({ data }) => show(data?.session))
