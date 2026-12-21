@@ -16,7 +16,9 @@ permissions:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # On a pull request a new push replaces the older run. On main every merge keeps its own run,
+  # so merging several PRs in a row no longer leaves a list of cancelled runs (and each one deploys).
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   build:
