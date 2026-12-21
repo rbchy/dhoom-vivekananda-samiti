@@ -88,8 +88,26 @@ export function useHeroSlide() { return useState(0) }
 
 // Cross-fading layers inside the banner. The first banner is the page's own background, so the page
 // never waits: Ma's and Swamiji's pictures load only after the page has finished loading.
+// Each change of picture comes in a different way: wipes, slides up and down, a soft zoom, a circle opening.
+// Going back to Thakur (the banner's own background), Ma's or Swamiji's picture leaves the same way in reverse.
+const EFFECTS = ['wipe-right', 'slide-up', 'zoom', 'slide-down', 'circle', 'wipe-down']
+
 export default function HeroSlides({ index, setIndex, t }) {
   const [ready, setReady] = useState(picturesReady)
+  const [change, setChange] = useState({ step: -1, prev: null })
+  const lastIndex = useRef(index)
+  useEffect(() => {
+    if (lastIndex.current === index) return
+    const prev = lastIndex.current
+    lastIndex.current = index
+    setChange(c => ({ step: c.step + 1, prev }))
+  }, [index])
+  const effect = EFFECTS[((change.step % EFFECTS.length) + EFFECTS.length) % EFFECTS.length]
+  const layerClass = n => {
+    if (index === n) return `hero-slide active fx-${effect}`
+    if (change.prev === n) return index === 0 ? `hero-slide leaving fx-${effect}` : 'hero-slide under'
+    return 'hero-slide'
+  }
   const [paused, setPaused] = useState(false)
   const reduceMotion = useRef(typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
   const base = import.meta.env.BASE_URL.replace(/\/$/, '')
@@ -124,7 +142,7 @@ export default function HeroSlides({ index, setIndex, t }) {
   if (!ready) return null
   return <>
     <div className="hero-slides" aria-hidden="true">
-      {HERO_SLIDES.slice(1).map((slide, i) => <div key={slide.id} className={index === i + 1 ? 'hero-slide active' : 'hero-slide'} style={{ backgroundImage: `url('${base}${slide.image}')` }} />)}
+      {HERO_SLIDES.slice(1).map((slide, i) => <div key={slide.id} className={layerClass(i + 1)} style={{ backgroundImage: `url('${base}${slide.image}')` }} />)}
     </div>
     <div className="hero-dots" role="group" aria-label={t('hero_slides_label')}>
       {HERO_SLIDES.map((slide, i) => <button type="button" key={slide.id} className={index === i ? 'active' : ''} aria-label={t(slide.name)} aria-pressed={index === i}
