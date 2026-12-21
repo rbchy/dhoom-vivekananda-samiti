@@ -1,7 +1,32 @@
 /* Ma and Swamiji fade in over the Thakur banner (the banner's own background) */
 .hero-slides{position:absolute;inset:0;z-index:1;pointer-events:none}
-.hero-slide{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity 1.4s ease-in-out}
-.hero-slide.active{opacity:1}
+.hero-slides{overflow:hidden}
+.hero-slide{position:absolute;inset:0;background:center/cover no-repeat;opacity:0}
+/* The new picture comes in over the one before (kept underneath until it is covered), then drifts slowly */
+.hero-slide.under{opacity:1;z-index:1}
+.hero-slide.active,.hero-slide.leaving{opacity:1;z-index:2;animation-duration:1.5s,9s;animation-timing-function:cubic-bezier(.45,0,.2,1),linear;animation-fill-mode:both}
+.hero-slide.active{animation-name:hero-fade-in,hero-drift}
+.hero-slide.active.fx-wipe-right{animation-name:hero-wipe-right,hero-drift}
+.hero-slide.active.fx-wipe-down{animation-name:hero-wipe-down,hero-drift}
+.hero-slide.active.fx-slide-up{animation-name:hero-slide-up,hero-drift}
+.hero-slide.active.fx-slide-down{animation-name:hero-slide-down,hero-drift}
+.hero-slide.active.fx-zoom{animation-name:hero-zoom,hero-drift}
+.hero-slide.active.fx-circle{animation-name:hero-circle,hero-drift}
+.hero-slide.leaving{animation-name:hero-fade-in;animation-direction:reverse}
+.hero-slide.leaving.fx-wipe-right{animation-name:hero-wipe-right}
+.hero-slide.leaving.fx-wipe-down{animation-name:hero-wipe-down}
+.hero-slide.leaving.fx-slide-up{animation-name:hero-slide-down}
+.hero-slide.leaving.fx-slide-down{animation-name:hero-slide-up}
+.hero-slide.leaving.fx-zoom{animation-name:hero-zoom}
+.hero-slide.leaving.fx-circle{animation-name:hero-circle}
+@keyframes hero-fade-in{from{opacity:0}to{opacity:1}}
+@keyframes hero-wipe-right{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes hero-wipe-down{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes hero-slide-up{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@keyframes hero-slide-down{from{transform:translateY(-100%)}to{transform:translateY(0)}}
+@keyframes hero-zoom{from{opacity:0;transform:scale(1.18)}to{opacity:1;transform:scale(1)}}
+@keyframes hero-circle{from{clip-path:circle(0% at 50% 55%)}to{clip-path:circle(75% at 50% 55%)}}
+@keyframes hero-drift{from{scale:1}to{scale:1.06}}
 .hero-dots{position:absolute;z-index:3;right:clamp(10px,2vw,24px);bottom:clamp(8px,1.4vw,16px);display:flex;gap:0}
 /* The tap area is 26px (WCAG 2.2 target size); the visible dot stays small */
 .hero-dots button{position:relative;width:26px;height:26px;padding:0;border:0;background:none;cursor:pointer}
@@ -9,7 +34,7 @@
 .hero-dots button.active::before{background:#f2c063;border-color:#f2c063;transform:scale(1.2)}
 .hero-dots button:focus-visible{outline:2px solid #fff;outline-offset:-2px;border-radius:50%}
 @media(max-width:560px){.hero-slide{background-size:100% auto;background-position:center 30px}.hero-dots{bottom:0;gap:0}.hero-dots button::before{inset:8.5px}}
-@media(prefers-reduced-motion:reduce){.hero-slide{transition:none}}
+@media(prefers-reduced-motion:reduce){.hero-slide.active,.hero-slide.leaving{animation:none}.hero-slide.leaving{opacity:0}}
 /* The saying over the banner. The area has the picture's own shape (1536 × 367) and sits at the bottom of the
    banner, so it lines up with the picture on desktop (picture fills the banner) and on phones (picture under the ticker).
    Sizes are in cqw (1% of the picture's width), so the words scale with the picture like the old printed text. */
