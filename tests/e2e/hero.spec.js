@@ -1,4 +1,5 @@
 // Banner slideshow: Thakur, Ma and Swamiji take turns; the caption follows in Bangla
+import { statSync } from 'node:fs'
 import { test, expect, chooseLanguage } from './fixtures.js'
 
 test('the banner turns to Ma and Swamiji, and the dots choose a picture', async ({ page }) => {
@@ -87,8 +88,8 @@ test('the home page opens with the instrumental music when the admin has not cho
   const player = page.locator('.welcome-bhajan')
   await expect(player).toContainText('Instrumental')
   await expect(player.locator('audio')).toHaveAttribute('src', /audio\/welcome-instrumental\.m4a$/)
-  const status = await page.evaluate(async src => (await fetch(src, { method: 'HEAD' })).status, await player.locator('audio').getAttribute('src'))
-  expect(status).toBe(200)
+  // the real file is in the site (the tests play one second of silence in its place)
+  expect(statSync(new URL('../../public/audio/welcome-instrumental.m4a', import.meta.url)).size).toBeGreaterThan(1_000_000)
 })
 
 test('a song chosen by the admin plays instead of the instrumental', async ({ page }) => {
