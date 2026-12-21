@@ -5,7 +5,7 @@ test('the donate section shows the picture of the Samiti’s temples, uncropped'
   await page.goto('/')
   const img = page.locator('#donate .donate-photo img')
   await img.scrollIntoViewIfNeeded()
-  await expect(img).toHaveAttribute('alt', /Ramakrishna Temple.*Basanti Durga.*Dakshin Kalika.*Gourishankar.*clinic/)
+  await expect(img).toHaveAttribute('alt', /Ramakrishna Temple.*Basanti Durga.*Dakshin Kalika.*Gourishankar.*Shiv Temple/)
   await expect.poll(() => img.evaluate(el => el.complete && el.naturalWidth)).toBeGreaterThan(0)
   const src = await img.evaluate(el => el.currentSrc)
   const wide = (page.viewportSize()?.width ?? 1280) > 640
