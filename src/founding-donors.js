@@ -30,7 +30,7 @@ export const FOUNDING_DONORS = [
       { bn: 'রাখাল দে', en: 'Rakhal Dey' },
       { bn: 'রতন ঘোষ', en: 'Ratan Ghosh' },
       { bn: 'উত্তম কুমার নাথ', en: 'Uttam Kumar Nath' },
-      { bn: 'সরণজিৎ আচার্য', en: 'Saranjit Acharya' },
+      { bn: 'মরণজিৎ আচার্য', en: 'Moranjit Acharya' },
       { bn: 'বিপুল দে', en: 'Bipul Dey' },
       { bn: 'মিল্টন রায়', en: 'Milton Roy' }
     ]
