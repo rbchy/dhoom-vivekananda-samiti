@@ -26,11 +26,11 @@ export const FOUNDING_DONORS = [
       { bn: 'নারায়ন নাথ', en: 'Narayan Nath' },
       { bn: 'দুলাল নাথ', en: 'Dulal Nath' },
       { bn: 'নিখিল নাথ', en: 'Nikhil Nath' },
-      { bn: 'নেপাল আচার্য‍্য', en: 'Nepal Acharjya' },
+      { bn: 'নেপাল আচার্য‍্য', en: 'Nepal Acharya' },
       { bn: 'রাখাল দে', en: 'Rakhal Dey' },
       { bn: 'রতন ঘোষ', en: 'Ratan Ghosh' },
       { bn: 'উত্তম কুমার নাথ', en: 'Uttam Kumar Nath' },
-      { bn: 'মরণজিৎ আচার্য‍্য', en: 'Maranjit Acharjya' },
+      { bn: 'মরণজিৎ আচার্য‍্য', en: 'Maranjit Acharya' },
       { bn: 'বিপুল দে', en: 'Bipul Dey' },
       { bn: 'মিল্টন রায়', en: 'Milton Roy' }
     ]
