@@ -22,9 +22,9 @@ set name_en = 'Sri Dhirendra Kumar Dutta', name_bn = 'শ্রী ধীরে�
 where id = 'd1922000-0000-4000-8000-000000000004';
 
 update public.smriti_stambha
-set name_en = 'Dr. Bipin Acharya', name_bn = 'ডা. বিপিন আচার্য',
+set name_en = 'Dr. Bipin Acharya', name_bn = 'ডা. বিপিন আচার্য‍্য',
     tribute_en = replace(tribute_en, 'Bipin Dutta', 'Bipin Acharya'),
-    tribute_bn = replace(tribute_bn, 'বিপিন দত্ত', 'বিপিন আচার্য')
+    tribute_bn = replace(tribute_bn, 'বিপিন দত্ত', 'বিপিন আচার্য‍্য')
 where id = 'd1922000-0000-4000-8000-000000000005';
 
 insert into public.smriti_stambha (id, name_en, name_bn, role_en, role_bn, is_late, sort_order) values
@@ -37,15 +37,15 @@ insert into public.smriti_stambha (id, name_en, name_bn, role_en, role_bn, is_la
   ('d2016000-0000-4000-8000-000000000009', $q$Sri Malay Kar Chowdhury$q$, $q$শ্রী মলয় কর চৌধুরী$q$, $q$Memorial Member$q$, $q$স্মরণীয় সদস্য$q$, true, 209),
   ('d2016000-0000-4000-8000-000000000010', $q$Sri Mukul Kar Chowdhury$q$, $q$শ্রী মুকুল কর চৌধুরী$q$, $q$Memorial Member$q$, $q$স্মরণীয় সদস্য$q$, true, 210),
   ('d2016000-0000-4000-8000-000000000011', $q$Sri Parijat Dutta$q$, $q$শ্রী পারিজাত দত্ত$q$, $q$Memorial Member$q$, $q$স্মরণীয় সদস্য$q$, true, 211),
-  ('d2016000-0000-4000-8000-000000000012', $q$Sri Akshay Kumar Acharya$q$, $q$শ্রী অক্ষয় কুমার আচার্য$q$, $q$Memorial Member$q$, $q$স্মরণীয় সদস্য$q$, true, 212),
-  ('d2016000-0000-4000-8000-000000000015', $q$Sri Phanibhushan Acharya$q$, $q$শ্রী ফণিভূষণ আচার্য$q$, $q$Memorial Member$q$, $q$স্মরণীয় সদস্য$q$, true, 215),
-  ('d2016000-0000-4000-8000-000000000016', $q$Sri Dhirendra Kumar Acharya$q$, $q$শ্রী ধীরেন্দ্র কুমার আচার্য$q$, $q$Memorial Member$q$, $q$স্মরণীয় সদস্য$q$, true, 216),
-  ('d2016000-0000-4000-8000-000000000017', $q$Sri Rebati Acharya$q$, $q$শ্রী রেবতী আচার্য$q$, $q$Memorial Member$q$, $q$স্মরণীয় সদস্য$q$, true, 217),
-  ('d2016000-0000-4000-8000-000000000018', $q$Sri Balai Acharya$q$, $q$শ্রী বলাই আচার্য$q$, $q$Memorial Member$q$, $q$স্মরণীয় সদস্য$q$, true, 218),
-  ('d2016000-0000-4000-8000-000000000019', $q$Sri Shambhucharan Acharya$q$, $q$শ্রী শম্ভুচরণ আচার্য$q$, $q$Memorial Member$q$, $q$স্মরণীয় সদস্য$q$, true, 219),
-  ('d2016000-0000-4000-8000-000000000020', $q$Sri Anil Acharya$q$, $q$শ্রী অনিল আচার্য$q$, $q$Memorial Member$q$, $q$স্মরণীয় সদস্য$q$, true, 220),
-  ('d2016000-0000-4000-8000-000000000021', $q$Sri Dhanaranjan Acharya$q$, $q$শ্রী ধনারঞ্জন আচার্য$q$, $q$Memorial Member$q$, $q$স্মরণীয় সদস্য$q$, true, 221),
-  ('d2016000-0000-4000-8000-000000000022', $q$Sri Manoranjan Acharya$q$, $q$শ্রী মনোরঞ্জন আচার্য$q$, $q$Memorial Member$q$, $q$স্মরণীয় সদস্য$q$, true, 222),
+  ('d2016000-0000-4000-8000-000000000012', $q$Sri Akshay Kumar Acharya$q$, $q$শ্রী অক্ষয় কুমার আচার্য‍্য$q$, $q$Memorial Member$q$, $q$স্মরণীয় সদস্য$q$, true, 212),
+  ('d2016000-0000-4000-8000-000000000015', $q$Sri Phanibhushan Acharya$q$, $q$শ্রী ফণিভূষণ আচার্য‍্য$q$, $q$Memorial Member$q$, $q$স্মরণীয় সদস্য$q$, true, 215),
+  ('d2016000-0000-4000-8000-000000000016', $q$Sri Dhirendra Kumar Acharya$q$, $q$শ্রী ধীরেন্দ্র কুমার আচার্য‍্য$q$, $q$Memorial Member$q$, $q$স্মরণীয় সদস্য$q$, true, 216),
+  ('d2016000-0000-4000-8000-000000000017', $q$Sri Rebati Acharya$q$, $q$শ্রী রেবতী আচার্য‍্য$q$, $q$Memorial Member$q$, $q$স্মরণীয় সদস্য$q$, true, 217),
+  ('d2016000-0000-4000-8000-000000000018', $q$Sri Balai Acharya$q$, $q$শ্রী বলাই আচার্য‍্য$q$, $q$Memorial Member$q$, $q$স্মরণীয় সদস্য$q$, true, 218),
+  ('d2016000-0000-4000-8000-000000000019', $q$Sri Shambhucharan Acharya$q$, $q$শ্রী শম্ভুচরণ আচার্য‍্য$q$, $q$Memorial Member$q$, $q$স্মরণীয় সদস্য$q$, true, 219),
+  ('d2016000-0000-4000-8000-000000000020', $q$Sri Anil Acharya$q$, $q$শ্রী অনিল আচার্য‍্য$q$, $q$Memorial Member$q$, $q$স্মরণীয় সদস্য$q$, true, 220),
+  ('d2016000-0000-4000-8000-000000000021', $q$Sri Dhanaranjan Acharya$q$, $q$শ্রী ধনারঞ্জন আচার্য‍্য$q$, $q$Memorial Member$q$, $q$স্মরণীয় সদস্য$q$, true, 221),
+  ('d2016000-0000-4000-8000-000000000022', $q$Sri Manoranjan Acharya$q$, $q$শ্রী মনোরঞ্জন আচার্য‍্য$q$, $q$Memorial Member$q$, $q$স্মরণীয় সদস্য$q$, true, 222),
   ('d2016000-0000-4000-8000-000000000023', $q$Sri Gyanada Nath$q$, $q$শ্রী জ্ঞানদা নাথ$q$, $q$Memorial Member$q$, $q$স্মরণীয় সদস্য$q$, true, 223),
   ('d2016000-0000-4000-8000-000000000024', $q$Sri Dhirendra Nath$q$, $q$শ্রী ধীরেন্দ্র নাথ$q$, $q$Memorial Member$q$, $q$স্মরণীয় সদস্য$q$, true, 224),
   ('d2016000-0000-4000-8000-000000000025', $q$Sri Kiran Nath$q$, $q$শ্রী কিরণ নাথ$q$, $q$Memorial Member$q$, $q$স্মরণীয় সদস্য$q$, true, 225),

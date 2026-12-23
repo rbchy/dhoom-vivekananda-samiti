@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import { handleSendReceipt, validateRequest } from './lib.js'
 import { amountInWords, bdMobile, bnWords, receiptSms, receiptText, subscriptionReceiptNo } from './receipt-text.js'
 
-const DONATION = { id: 'd1', status: 'verified', receipt_no: 'DVS-20261123-101500', donated_on: '2026-11-23', donor_name: 'শ্রী সুধীর আচার্য',
+const DONATION = { id: 'd1', status: 'verified', receipt_no: 'DVS-20261123-101500', donated_on: '2026-11-23', donor_name: 'শ্রী সুধীর আচার্য‍্য',
   email: 'sudhir@example.com', phone: '01712-345678', amount: 12550, currency: 'BDT', method: 'bkash', transaction_ref: 'BK7Q2X9', purpose: 'শ্যামাপূজা' }
 const FULL = { resendKey: 're_test', emailFrom: 'Samiti <receipt@example.org>', smsKey: 'sms_test' }
 

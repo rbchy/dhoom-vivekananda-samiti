@@ -3,6 +3,7 @@
 #
 # When: once at the start, and again after an INTENDED design change (new colours, new layout).
 # How:  GitHub → Actions → "Update visual baselines" → Run workflow → choose the branch → Run.
+#       If the pictures change, CI then runs on the branch by itself.
 # The pictures are made here, on GitHub's computer, so they match the CI test run exactly.
 name: Update visual baselines
 
@@ -11,6 +12,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # to start CI on the new pictures (see the last step)
 
 concurrency:
   group: visual-baselines-${{ github.ref }}
@@ -40,6 +42,7 @@ jobs:
           CI: "true"
 
       - name: Commit the pictures
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -47,9 +50,18 @@ jobs:
           if git diff --cached --quiet; then
             echo "The pictures did not change."
           else
-            git commit -m "Visual test baselines updated by GitHub Actions"
+            # [skip ci]: a push by this bot would start an empty CI run that shows as failed;
+            # the next step starts a proper one instead
+            git commit -m "Visual test baselines updated by GitHub Actions [skip ci]"
             git push
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Run CI on the new pictures
+        if: steps.commit.outputs.pushed == 'true'
+        run: gh workflow run ci.yml --ref "$GITHUB_REF_NAME"
+        env:
+          GH_TOKEN: ${{ github.token }}
 
       - name: Keep the pictures as a download too
         uses: actions/upload-artifact@v7

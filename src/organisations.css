@@ -213,3 +213,5 @@
     border-radius:0;box-shadow:none;
   }
 }
+.donate-photo.temples img{height:auto;aspect-ratio:8/3;object-position:center}
+@media(max-width:640px){.donate-photo.temples img{aspect-ratio:4/5}}

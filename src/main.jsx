@@ -129,6 +129,10 @@ function pick(item, field, language) {
   return language === 'bn' ? (bangla || english) : (english || bangla)
 }
 
+// Played when the home page opens if the admin has not chosen a song: the instrumental (vocals removed)
+// of the recording the Samiti sent (public/audio/welcome-instrumental.m4a). A song set in Admin → Temple info wins.
+const DEFAULT_WELCOME_MUSIC = `${import.meta.env.BASE_URL}audio/welcome-instrumental.m4a`
+
 function App({ layout = 'classic' }) {
   const [menuOpen, setMenuOpen] = useState(false)
   // Coming back to the home page:
@@ -173,6 +177,7 @@ function App({ layout = 'classic' }) {
   const [announcements, setAnnouncements] = useState([])
   const [schedule, setSchedule] = useState([])
   const [settings, setSettings] = useState({})
+  const [settingsLoaded, setSettingsLoaded] = useState(false)
   const [committee, setCommittee] = useState([])
   const [story, setStory] = useState(null)
   const [highlights, setHighlights] = useState([])
@@ -271,6 +276,7 @@ function App({ layout = 'classic' }) {
       setHighlights(highlightResult.data || [])
       setSchedule(scheduleResult.data || [])
       setSettings(Object.fromEntries((settingsResult.data || []).map(row => [row.key, row])))
+      setSettingsLoaded(true)
       setCommittee(committeeResult.data || [])
     })
   }, [])
@@ -462,7 +468,7 @@ function App({ layout = 'classic' }) {
       {announcements.length > 0 && <section className="announcements-section" id="notices"><span className="section-eyebrow">{t('notices_eyebrow')}</span><h2>{t('notices_title')}</h2><div className="announcements-grid">{announcements.map(item => <article className="announcement-card" id={`notice-${item.id}`} key={item.id}><h3>{pick(item, 'title', language)}</h3><p>{pick(item, 'message', language)}</p><PostShare kind="notice" item={item} language={language} t={t} /></article>)}</div></section>}
   </>
   const donateBlock = <>
-      <section className="donate-section" id="donate"><figure className="donate-photo"><img src={`${import.meta.env.BASE_URL}images/samiti-office-banner.webp`} alt={t('brand_name')} width="1376" height="700" loading="lazy" /></figure><HeartHandshake size={34} /><h2>{t('donate_title')}</h2><p>{t('donate_p')}</p>
+      <section className="donate-section" id="donate"><figure className="donate-photo temples"><picture><source media="(max-width: 640px)" srcSet={`${import.meta.env.BASE_URL}images/samiti-temples-tall.webp`} width="800" height="1000" /><img src={`${import.meta.env.BASE_URL}images/samiti-temples-wide.webp`} alt={t('donate_photo_alt')} width="1600" height="600" loading="lazy" /></picture></figure><HeartHandshake size={34} /><h2>{t('donate_title')}</h2><p>{t('donate_p')}</p>
         <div className="donate-actions">
           <button type="button" className="donate-btn" onClick={() => setOpenForm('donate')}><HeartHandshake size={18} /> {t('donate_online_btn')}</button>
           <button type="button" className="donate-btn secondary" onClick={() => setOpenForm('monthly')}><Repeat size={18} /> {t('donate_monthly_btn')}</button>
@@ -544,7 +550,8 @@ function App({ layout = 'classic' }) {
       <p className="footer-copy">© {new Date().getFullYear()} RbcTcsWorld <span>·</span> {t('rights')}</p>
     </footer>
     <BackToTopButton label={t('back_to_menu')} />
-    {bhajanAutoplay && <WelcomeBhajan url={setting('ticker_audio_url')} title={setting('bhajan_title')} t={t} />}
+    {bhajanAutoplay ? <WelcomeBhajan url={setting('ticker_audio_url')} title={setting('bhajan_title')} t={t} />
+      : settingsLoaded && !setting('ticker_audio_url') && <WelcomeBhajan url={DEFAULT_WELCOME_MUSIC} title={t('welcome_music_title')} label={t('welcome_music_label')} t={t} />}
     <div className={mapOpen ? 'location-float open' : 'location-float'}>
       {mapOpen && <div className="location-panel" role="dialog" aria-label={t('map_title')}>
         <div className="location-panel-head"><strong><MapPin size={16} /> {t('map_title')}</strong><button type="button" onClick={() => setMapOpen(false)} aria-label={t('close')}><X size={18} /></button></div>
