@@ -19,12 +19,12 @@ export const PAST_COMMITTEES = [
     officers: [
       ['president', late('চিত্তহরণ দত্ত', 'Chittaharan Dutta')],
       ['vice', late('ননী গোপাল দত্ত', 'Noni Gopal Dutta')],
-      ['secretary', late('রুহিনী কুমার আচার্য', 'Ruhini Kumar Acharya')],
+      ['secretary', late('রুহিনী কুমার আচার্য‍্য', 'Ruhini Kumar Acharya')],
       ['treasurer', late('ধীরেন্দ্র কুমার দত্ত', 'Dhirendra Kumar Dutta')]
     ],
     members: [
-      late('বিপিন আচার্য', 'Bipin Acharya'), late('সারদা আচার্য', 'Sarada Acharya'), late('রজনী আচার্য', 'Rajani Acharya'),
-      late('রজনী কুমার ভৌমিক', 'Rajani Kumar Bhowmik'), late('রেবতী আচার্য', 'Rebati Acharya'),
+      late('বিপিন আচার্য‍্য', 'Bipin Acharya'), late('সারদা আচার্য‍্য', 'Sarada Acharya'), late('রজনী আচার্য‍্য', 'Rajani Acharya'),
+      late('রজনী কুমার ভৌমিক', 'Rajani Kumar Bhowmik'), late('রেবতী আচার্য‍্য', 'Rebati Acharya'),
       late('নব গোপাল দত্ত', 'Nabo Gopal Dutta'), late('দ্বিজ গোপাল দত্ত', 'Dwija Gopal Dutta')
     ]
   },
@@ -34,12 +34,12 @@ export const PAST_COMMITTEES = [
     officers: [
       ['president', late('মুকুল কর চৌধুরী', 'Mukul Kar Chowdhury')],
       ['vice', late('প্রমোদ গোপাল দত্ত', 'Pramod Gopal Dutta')],
-      ['secretary', p('নিখিল চন্দ্র আচার্য', 'Nikhil Chandra Acharya')],
+      ['secretary', p('নিখিল চন্দ্র আচার্য‍্য', 'Nikhil Chandra Acharya')],
       ['treasurer', p('নিত্য গোপাল দত্ত', 'Nitya Gopal Dutta')]
     ],
     members: [
       p('বিনোদ বন্ধু ভৌমিক', 'Binod Bandhu Bhowmik'), p('পারিজাত দত্ত', 'Parijat Dutta'), p('নারায়ন নাথ', 'Narayan Nath'),
-      p('মনোজ কুমার দত্ত', 'Monoj Kumar Dutta'), p('সন্তোষ আচার্য', 'Santosh Acharya'), p('সুধীর আচার্য', 'Sudhir Acharya'),
+      p('মনোজ কুমার দত্ত', 'Monoj Kumar Dutta'), p('সন্তোষ আচার্য‍্য', 'Santosh Acharya'), p('সুধীর আচার্য‍্য', 'Sudhir Acharya'),
       p('পিযুষ কুমার দত্ত', 'Piyush Kumar Dutta')
     ]
   },
@@ -50,11 +50,11 @@ export const PAST_COMMITTEES = [
       ['president', p('মনোজ কুমার দত্ত', 'Monoj Kumar Dutta')],
       ['vice', p('অধ্যাপক দুলাল কান্তি নাথ', 'Professor Dulal Kanti Nath')],
       ['secretary', p('বিনোদ বন্ধু ভৌমিক', 'Binod Bandhu Bhowmik')],
-      ['treasurer', p('সন্তোষ আচার্য', 'Santosh Acharya')]
+      ['treasurer', p('সন্তোষ আচার্য‍্য', 'Santosh Acharya')]
     ],
     members: [
-      p('সুধীর আচার্য', 'Sudhir Acharya'), p('নারায়ন নাথ', 'Narayan Nath'), p('করুনা রঞ্জন নাথ', 'Karuna Ranjan Nath'),
-      p('বলরাম আচার্য', 'Balaram Acharya'), p('বলাই পাল', 'Balai Pal'), p('শম্ভু চরন আচার্য', 'Shambhu Charan Acharya')
+      p('সুধীর আচার্য‍্য', 'Sudhir Acharya'), p('নারায়ন নাথ', 'Narayan Nath'), p('করুনা রঞ্জন নাথ', 'Karuna Ranjan Nath'),
+      p('বলরাম আচার্য‍্য', 'Balaram Acharya'), p('বলাই পাল', 'Balai Pal'), p('শম্ভু চরন আচার্য‍্য', 'Shambhu Charan Acharya')
     ]
   }
 ]
