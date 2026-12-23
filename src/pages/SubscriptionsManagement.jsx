@@ -5,6 +5,7 @@ import { db, getCurrentStaffRole } from '../lib/staff'
 import { checkAmount, checkOptionalEmail, checkPhone, checkText, checkTransactionRef, cleanErrors, todayISO } from '../lib/validation'
 import { CURRENCIES, PAYMENT_METHODS, formatMoney, methodLabel, monthLabel, monthStart } from '../lib/money'
 import { describeDbError } from '../lib/dbErrors'
+import { confirmUniqueRef } from '../lib/duplicateRef'
 import { downloadCsv } from '../lib/csv'
 import { BackToMainButton, ErrorSummary, FieldError, invalidProps } from '../components/FormHelpers'
 
@@ -132,6 +133,7 @@ export default function SubscriptionsManagement() {
     })
     setPayErrors(found)
     if (Object.keys(found).length) return
+    if (payForm.transaction_ref.trim() && !(await confirmUniqueRef(payForm.transaction_ref))) return
     setBusyId(paying.id)
     const paymentId = crypto.randomUUID()
     const { error } = await db('subscription_payments').insert({

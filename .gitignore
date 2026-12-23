@@ -7,6 +7,7 @@ dist-ssr/
 .env
 .env.*
 !.env.example
+!.env.uat.example
 
 # Local backups and design files (kept on this computer only)
 _archive/
@@ -22,8 +23,12 @@ Thumbs.db
 .vscode/
 .idea/
 dist-demo/
+dist-uat/
 
 # Playwright end-to-end tests
 dist-e2e/
 test-results/
 playwright-report/
+
+# Test copies for sharing (not for GitHub)
+test-copies/

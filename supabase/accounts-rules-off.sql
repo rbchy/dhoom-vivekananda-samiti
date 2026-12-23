@@ -3,7 +3,7 @@
 --
 -- Suspends two accounts rules so one person can try everything alone:
 --   1. two-person rule: the person who entered a transaction may verify it;
---   2. lock: a verified transaction may be edited or deleted.
+--   2. lock: a verified transaction (donations too) may be edited or deleted.
 -- Everything else stays: only the main admin / accounts admin can verify,
 -- every verification is still logged, donations work as before, and a
 -- secretary's entries still go for approval.
@@ -44,6 +44,13 @@ begin
     raise exception 'Verification can only be given with the Verify button';
   end if;
   return new;
+end $$;
+
+-- TESTING: a verified donation may be changed or deleted too (accounts-controls.sql)
+create or replace function public.lock_verified_donation()
+returns trigger language plpgsql as $$
+begin
+  return case when tg_op = 'DELETE' then old else new end;
 end $$;
 
 select 'ACCOUNTS RULES ARE OFF (testing). Run accounts-rules-on.sql when the checking is finished.' as status;

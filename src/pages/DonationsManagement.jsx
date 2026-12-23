@@ -5,6 +5,7 @@ import { db, getCurrentStaffRole } from '../lib/staff'
 import { checkAmount, checkOptionalEmail, checkPhone, checkText, checkTransactionRef, cleanErrors, todayISO } from '../lib/validation'
 import { CURRENCIES, PAYMENT_METHODS, formatMoney, methodLabel } from '../lib/money'
 import { describeDbError } from '../lib/dbErrors'
+import { confirmUniqueRef } from '../lib/duplicateRef'
 import { downloadCsv } from '../lib/csv'
 import { BackToMainButton, ErrorSummary, FieldError, invalidProps } from '../components/FormHelpers'
 
@@ -78,6 +79,7 @@ export default function DonationsManagement() {
     event.preventDefault()
     setMessage('')
     if (!validate()) return
+    if (form.transaction_ref.trim() && !(await confirmUniqueRef(form.transaction_ref))) return
     setSaving(true)
     const picked = catalog.find(item => item.id === form.purpose_choice)
     const payload = {
@@ -116,6 +118,7 @@ export default function DonationsManagement() {
   }
 
   async function setStatus(item, status) {
+    if (status === 'verified' && item.transaction_ref && !(await confirmUniqueRef(item.transaction_ref, { table: 'donations', id: item.id }))) return
     setBusyId(item.id)
     const patch = { status }
     if (status === 'verified' && !item.receipt_no) patch.receipt_no = newReceiptNo()
@@ -125,6 +128,18 @@ export default function DonationsManagement() {
       setMessage(status === 'verified' ? 'Donation verified.' : 'Donation marked as rejected.'); await loadItems()
       if (status === 'verified') await autoSendReceipt(item.id, item, 'Donation verified.')
     }
+    setBusyId(null)
+  }
+
+  // A verified donation is locked (supabase/accounts-controls.sql). Only the main admin can take the
+  // verification back, with a reason that is kept in the verification log; then it can be corrected.
+  async function takeBack(item) {
+    const reason = window.prompt(`Take back the verification of ${formatMoney(item.amount, item.currency)} from ${item.donor_name}?\nReason (at least 5 letters) — it is kept in the log:`, '')
+    if (reason === null) return
+    setBusyId(item.id)
+    const { error } = await supabase.rpc('unverify_donation', { p_id: item.id, p_reason: reason })
+    if (error) setMessage('Error: ' + describeDbError(error))
+    else { setMessage('Verification taken back. The donation is pending again and can be corrected.'); await loadItems() }
     setBusyId(null)
   }
 
@@ -290,7 +305,8 @@ export default function DonationsManagement() {
               {item.status !== 'verified' && <button type="button" disabled={busyId === item.id} onClick={() => setStatus(item, 'verified')}>Verify</button>}
               {item.status === 'pending' && <button type="button" disabled={busyId === item.id} onClick={() => setStatus(item, 'rejected')}>Reject</button>}
               {item.status === 'verified' && <a className="button-link" href={receiptUrl('donation', item.id)} target="_blank" rel="noopener">রসিদ / Receipt</a>}
-              <button type="button" disabled={busyId === item.id} onClick={() => handleDelete(item)}>Delete</button>
+              {item.status === 'verified' && getCurrentStaffRole() === 'admin' && <button type="button" disabled={busyId === item.id} onClick={() => takeBack(item)}>Take back</button>}
+              {item.status !== 'verified' && <button type="button" disabled={busyId === item.id} onClick={() => handleDelete(item)}>Delete</button>}
             </td>
           </tr>)}</tbody>
         </table></div>

@@ -65,6 +65,29 @@ test('statement: verified only, opening and closing balance', () => {
   assert.equal(all.statements[0].totalIncome, 2549)
 })
 
+test('an opening balance entry adds to the opening balance, never to the income of a period', () => {
+  const opening = { id: 'ob1', entry_date: '2026-10-31', category: 'opening_balance', description: 'Cash and bank on 31 Oct 2026', amount: 25000, currency: 'BDT', method: 'bank', ...V }
+  const ledger = buildLedger({ ...DATA, income: [...DATA.income, opening] }, NUMBERS)
+  assert.equal(ledger.find(r => r.id === 'ob1').type, 'opening')
+  // November: 25,000 + October's 500 − 100 brought forward; income and expense of November unchanged
+  const nov = summarize(ledger, '2026-11-01', '2026-11-30').statements[0]
+  assert.equal(nov.opening, 25400)
+  assert.equal(nov.totalIncome, 1500)
+  assert.equal(nov.totalExpense, 400)
+  assert.equal(nov.closing, 26500)
+  // A period that contains the opening date: still opening, not income, and not in the account book
+  const all = summarize(ledger, '2026-10-01', '2026-11-30')
+  assert.equal(all.statements[0].opening, 25000)
+  assert.equal(all.statements[0].totalIncome, 2000)
+  assert.equal(all.statements[0].closing, 26500)
+  assert.ok(!all.rows.some(r => r.id === 'ob1'))
+  // An opening balance not yet verified is left out and listed as waiting
+  const waiting = buildLedger({ ...DATA, income: [{ ...opening, verified_at: null }] }, NUMBERS)
+  const oct = summarize(waiting, '2026-10-01', '2026-10-31')
+  assert.equal(oct.statements[0].opening, 0)
+  assert.ok(oct.pending.some(r => r.id === 'ob1'))
+})
+
 test('statement HTML and CSV carry the figures and the account book', () => {
   const s = summarize(buildLedger(DATA, NUMBERS), '2026-11-01', '2026-11-15')
   const html = statementHtml(s, { kind: 'last_fortnight', reportNo: 'R1' })

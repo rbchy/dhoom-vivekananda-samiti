@@ -230,9 +230,9 @@ select pg_temp.expect($$select public.unverify_transaction('expense_entries', (s
 select pg_temp.expect($$select public.unverify_transaction('expense_entries', (select id from public.expense_entries where voucher_no = 'EXP-AUDIT-1'), 'Wrong amount on voucher')$$, false, 'the main admin takes a verification back with a reason');
 select pg_temp.login('accounts');
 select pg_temp.expect($$update public.expense_entries set amount = 450 where voucher_no = 'EXP-AUDIT-1'$$, false, 'after that the accounts admin can correct it');
-select pg_temp.check((select count(*) from public.verification_log where action in ('verified', 'unverified')) = 2, 'every verification and withdrawal is logged');
+select pg_temp.check((select count(*) from public.verification_log where table_name = 'expense_entries' and action in ('verified', 'unverified')) = 2, 'every verification and withdrawal is logged');
 select pg_temp.expect($$delete from public.verification_log$$, false, 'deleting the log is silently refused');
-select pg_temp.check((select count(*) from public.verification_log) = 2, 'the verification log cannot be deleted from the website');
+select pg_temp.check((select count(*) from public.verification_log where table_name = 'expense_entries') = 2, 'the verification log cannot be deleted from the website');
 reset role;
 delete from public.expense_entries where voucher_no = 'EXP-AUDIT-1';
 
@@ -241,8 +241,41 @@ select pg_temp.login('accounts');
 insert into public.donations (channel, status, donor_name, amount, currency, method, receipt_no, purpose, donated_on)
   values ('office', 'verified', 'Audit Donor', 100, 'BDT', 'cash', 'DVS-AUDIT-1', 'General temple fund', current_date);
 select pg_temp.check((select verified_by_name = 'accounts@example.com' and verified_role = 'accounts_admin' from public.donations where receipt_no = 'DVS-AUDIT-1'), 'a donation records who verified it');
+
+-- Verified donations are locked and logged (accounts-controls.sql)
+select pg_temp.check((select count(*) = 1 from public.verification_log v join public.donations d on d.id = v.row_id
+  where d.receipt_no = 'DVS-AUDIT-1' and v.table_name = 'donations' and v.action = 'verified' and v.done_role = 'accounts_admin'), 'an office donation verified on entry is logged');
+select pg_temp.expect($$update public.donations set amount = 1 where receipt_no = 'DVS-AUDIT-1'$$, true, 'a verified donation cannot be changed');
+select pg_temp.expect($$delete from public.donations where receipt_no = 'DVS-AUDIT-1'$$, true, 'a verified donation cannot be deleted');
+select pg_temp.expect($$select public.unverify_donation((select id from public.donations where receipt_no = 'DVS-AUDIT-1'), 'Wrong amount')$$, true, 'the accounts admin cannot take a donation verification back');
+select pg_temp.login('secretary');
+select pg_temp.expect($$select public.unverify_donation((select id from public.donations where receipt_no = 'DVS-AUDIT-1'), 'Wrong amount')$$, true, 'the secretary cannot take a donation verification back');
+select pg_temp.login('main');
+select pg_temp.expect($$select public.unverify_donation((select id from public.donations where receipt_no = 'DVS-AUDIT-1'), 'x')$$, true, 'taking a donation verification back needs a reason');
+select pg_temp.expect($$select public.unverify_donation((select id from public.donations where receipt_no = 'DVS-AUDIT-1'), 'Wrong amount on the slip')$$, false, 'the main admin takes a donation verification back with a reason');
+select pg_temp.check((select status = 'pending' and verified_at is null and receipt_no = 'DVS-AUDIT-1' from public.donations where receipt_no = 'DVS-AUDIT-1'), 'the donation is pending again and keeps its receipt number');
+select pg_temp.check((select count(*) = 1 from public.verification_log v join public.donations d on d.id = v.row_id
+  where d.receipt_no = 'DVS-AUDIT-1' and v.action = 'unverified' and v.note = 'Wrong amount on the slip'), 'the take-back and its reason are logged');
+select pg_temp.expect($$select public.unverify_donation((select id from public.donations where receipt_no = 'DVS-AUDIT-1'), 'Wrong amount again')$$, true, 'a pending donation cannot be taken back');
+select pg_temp.login('accounts');
+select pg_temp.expect($$update public.donations set amount = 150 where receipt_no = 'DVS-AUDIT-1'$$, false, 'once taken back, the accounts admin can correct the donation');
+select pg_temp.expect($$update public.donations set status = 'verified' where receipt_no = 'DVS-AUDIT-1'$$, false, 'the corrected donation is verified again');
+select pg_temp.check((select count(*) = 2 from public.verification_log v join public.donations d on d.id = v.row_id
+  where d.receipt_no = 'DVS-AUDIT-1' and v.action = 'verified'), 'the second verification is logged too');
+select pg_temp.login('anon');
+select pg_temp.check((select count(*) from public.verification_log) = 0, 'visitors cannot read the verification log');
 reset role;
+select set_config('dvs.verifying', 'on', false);
 delete from public.donations where receipt_no = 'DVS-AUDIT-1';
+select set_config('dvs.verifying', '', false);
+
+-- Opening balance head and unique voucher numbers (accounts-controls.sql)
+select pg_temp.check(exists (select 1 from public.account_heads where head_type = 'income' and code = 'opening_balance'), 'the opening balance head exists');
+select pg_temp.login('accounts');
+select pg_temp.expect($$insert into public.expense_entries (expense_date, category, description, amount, currency, method, voucher_no) values (current_date, 'priest', 'Dakshina', 500, 'BDT', 'cash', 'EXP-UNIQUE-1')$$, false, 'an expense with a new voucher number is saved');
+select pg_temp.expect($$insert into public.expense_entries (expense_date, category, description, amount, currency, method, voucher_no) values (current_date, 'priest', 'Dakshina again', 500, 'BDT', 'cash', 'EXP-UNIQUE-1')$$, true, 'a voucher number cannot be used twice');
+reset role;
+delete from public.expense_entries where voucher_no = 'EXP-UNIQUE-1';
 
 -- Statement archive and recipients
 select pg_temp.login('nobody');
