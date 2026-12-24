@@ -94,6 +94,8 @@ const LINE = {
 }
 
 // heads: [{ head_type, code, label }]; returns ledger rows sorted newest first
+export const OPENING_HEAD = 'opening_balance'
+
 export function buildLedger({ donations = [], subPayments = [], subscriptions = [], income = [], expenses = [], heads = [] }, numbers = {}) {
   const head = (type, code) => heads.find(h => h.head_type === type && h.code === code)?.label || code
   const subName = id => subscriptions.find(s => s.id === id)?.donor_name || 'Subscriber'
@@ -116,8 +118,10 @@ export function buildLedger({ donations = [], subPayments = [], subscriptions = 
       description: `Subscription for ${String(p.month).slice(0, 7)}`, party: subName(p.subscription_id), amount: Number(p.amount), currency: p.currency,
       method: p.method, reference: p.transaction_ref, number: numbers.subscription ? numbers.subscription(p) : null, eventId: null, ...verifiedBy(p)
     })),
+    // An "opening balance" entry (head code opening_balance) is the money the Samiti already held when
+    // it started keeping accounts here: it adds to the opening balance, never to the income of a period.
     ...income.map(i => ({
-      key: `i-${i.id}`, kind: 'income', id: i.id, raw: i, date: String(i.entry_date).slice(0, 10), type: 'income',
+      key: `i-${i.id}`, kind: 'income', id: i.id, raw: i, date: String(i.entry_date).slice(0, 10), type: i.category === OPENING_HEAD ? 'opening' : 'income',
       source: 'Other income', line: head('income', i.category), category: head('income', i.category), categoryCode: i.category,
       description: i.description, party: i.received_from, amount: Number(i.amount), currency: i.currency, method: i.method, reference: i.reference,
       number: numbers.income ? numbers.income(i) : i.receipt_no, eventId: i.event_catalog_id || null, ...verifiedBy(i)
@@ -136,11 +140,13 @@ export function buildLedger({ donations = [], subPayments = [], subscriptions = 
 // opening = balance of everything before the period; closing = opening + income − expenditure.
 export function summarize(ledger, start, end, { verifiedOnly = true } = {}) {
   const counted = ledger.filter(r => !verifiedOnly || r.verified)
-  const inPeriod = counted.filter(r => r.date >= start && r.date <= end)
-  const before = counted.filter(r => r.date < start)
+  const isOpening = r => r.type === 'opening'
+  // An opening balance dated inside the period still belongs to its opening, not to its income
+  const inPeriod = counted.filter(r => !isOpening(r) && r.date >= start && r.date <= end)
+  const before = counted.filter(r => r.date < start || (isOpening(r) && r.date <= end))
   const pending = ledger.filter(r => !r.verified && r.date >= start && r.date <= end)
   const currencies = [...new Set([...inPeriod, ...before].map(r => r.currency))].sort()
-  const sign = r => (r.type === 'income' ? 1 : -1) * r.amount
+  const sign = r => (r.type === 'expense' ? -1 : 1) * r.amount
   const group = (rows, type) => {
     const map = new Map()
     rows.filter(r => r.type === type).forEach(r => {

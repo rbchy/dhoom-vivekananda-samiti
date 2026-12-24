@@ -45,4 +45,20 @@ begin
   return new;
 end $$;
 
+-- A verified donation cannot be changed or deleted (exactly as in accounts-controls.sql)
+create or replace function public.lock_verified_donation()
+returns trigger language plpgsql as $$
+begin
+  if coalesce(current_setting('dvs.verifying', true), '') = 'on' then
+    return case when tg_op = 'DELETE' then old else new end;
+  end if;
+  if old.status = 'verified' then
+    if tg_op = 'DELETE' then
+      raise exception 'This donation is verified and cannot be deleted. The main admin must first take the verification back.';
+    end if;
+    raise exception 'This donation is verified and cannot be changed. The main admin must first take the verification back.';
+  end if;
+  return case when tg_op = 'DELETE' then old else new end;
+end $$;
+
 select 'ACCOUNTS RULES ARE ON (normal working).' as status;

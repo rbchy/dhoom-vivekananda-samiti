@@ -80,8 +80,15 @@ export function sampleTables() {
       { id: 'of-x', name_en: 'Hidden Official', position: 'member', is_current: true, sort_order: 100, is_published: false }
     ],
     donor_honours: [],
+    // Accounts (accounts.spec.js): one verified office gift and one online gift that reuses its bKash ID
+    donations: [
+      { id: 'dn-ok', channel: 'office', status: 'verified', donor_name: 'Verified Donor Vee', amount: 5000, currency: 'BDT', method: 'bkash', transaction_ref: 'BKTEST5000', receipt_no: 'DVS-E2E-1', purpose: 'General temple fund', donated_on: '2026-11-18', created_at: '2026-11-18T05:00:00Z' },
+      { id: 'dn-wait', channel: 'online', status: 'pending', donor_name: 'Online Donor Oh', amount: 5000, currency: 'BDT', method: 'bkash', transaction_ref: 'BKTEST5000', receipt_no: null, purpose: 'General temple fund', donated_on: '2026-11-19', created_at: '2026-11-19T05:00:00Z' }
+    ],
     admin_profiles: [
-      { user_id: 'user-main-admin', role: 'admin' }
+      { user_id: 'user-main-admin', role: 'admin' },
+      { user_id: 'user-accounts-admin', role: 'accounts_admin' },
+      { user_id: 'user-secretary', role: 'secretary' }
     ]
   }
 }
@@ -89,5 +96,7 @@ export function sampleTables() {
 // Accounts the fake Supabase Auth knows. "visitor@" has a login but no staff role.
 export const ACCOUNTS = {
   'admin@example.com': { password: 'correct-horse', id: 'user-main-admin' },
+  'accounts@example.com': { password: 'accounts-pass', id: 'user-accounts-admin' },
+  'secretary@example.com': { password: 'secretary-pass', id: 'user-secretary' },
   'visitor@example.com': { password: 'visitor-pass', id: 'user-no-role' }
 }

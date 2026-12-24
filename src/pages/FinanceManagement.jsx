@@ -10,6 +10,7 @@ import { receiptUrl } from '../lib/receipts'
 import { buildLedger, periodFor, PERIODS } from '../../supabase/functions/finance-report/statement.js'
 import { NUMBERS } from '../../supabase/functions/finance-report/lib.js'
 import { describeDbError } from '../lib/dbErrors'
+import { confirmUniqueRef } from '../lib/duplicateRef'
 import { downloadCsv } from '../lib/csv'
 import { BackToMainButton, ErrorSummary, FieldError, invalidProps } from '../components/FormHelpers'
 import FinanceHelp from './FinanceHelp'
@@ -70,6 +71,7 @@ function EntryForm({ mode, catalog, heads, existingNumbers, editing, onSaved, on
     event.preventDefault()
     setMessage('')
     if (!validate()) return
+    if (form.reference.trim() && !(await confirmUniqueRef(form.reference, { table: config.table, id: editing?.id }))) return
     setSaving(true)
     const payload = {
       [config.dateField]: form.date, category: form.category, description: form.description.trim(), [config.partyField]: form.party.trim() || null,
@@ -167,7 +169,7 @@ export default function FinanceManagement() {
     ...row,
     editable: row.kind === 'income' || row.kind === 'expense' ? row.kind : null,
     // no receipt for an online donation until its money is checked
-    receiptType: row.kind === 'expense' || (row.kind === 'donation' && !row.verified) ? null : row.kind, receiptId: row.id,
+    receiptType: row.kind === 'expense' || row.type === 'opening' || (row.kind === 'donation' && !row.verified) ? null : row.kind, receiptId: row.id,
     table: { subscription: 'subscription_payments', income: 'income_entries', expense: 'expense_entries' }[row.kind] || null
   })), [data])
 
@@ -243,7 +245,7 @@ export default function FinanceManagement() {
     downloadCsv(`temple-ledger-${start}-to-${end > todayISO() ? todayISO() : end}.csv`, [
       { label: 'Date', value: 'date' }, { label: 'Type', value: 'type' }, { label: 'Source', value: 'source' }, { label: 'Category', value: 'category' },
       { label: 'Description', value: 'description' }, { label: 'Party', value: 'party' }, { label: 'Event', value: row => eventName(row.eventId) },
-      { label: 'Income', value: row => (row.type === 'income' ? row.amount : '') }, { label: 'Expense', value: row => (row.type === 'expense' ? row.amount : '') },
+      { label: 'Income', value: row => (row.type === 'income' || row.type === 'opening' ? row.amount : '') }, { label: 'Expense', value: row => (row.type === 'expense' ? row.amount : '') },
       { label: 'Currency', value: 'currency' }, { label: 'Method', value: row => methodLabel(row.method) }, { label: 'Reference', value: 'reference' }, { label: 'Receipt / Voucher', value: 'number' },
       { label: 'Verified', value: row => (row.verified ? 'yes' : 'no') }, { label: 'Verified by', value: row => [row.verifiedBy, row.verifiedRole].filter(Boolean).join(', ') }
     ], shown)
@@ -310,7 +312,7 @@ export default function FinanceManagement() {
             <td>{row.category}<small className="cell-sub">{row.source}</small></td>
             <td>{row.description}{row.eventId && <small className="cell-sub">Event: {eventName(row.eventId)}</small>}</td>
             <td>{row.party || '—'}</td>
-            <td className="num income-cell">{row.type === 'income' ? formatMoney(row.amount, row.currency) : ''}</td>
+            <td className="num income-cell">{row.type === 'income' || row.type === 'opening' ? formatMoney(row.amount, row.currency) : ''}{row.type === 'opening' && <small className="cell-sub">opening balance — not income</small>}</td>
             <td className="num expense-cell">{row.type === 'expense' ? formatMoney(row.amount, row.currency) : ''}</td>
             <td>{methodLabel(row.method)}{row.reference && <small className="cell-sub">{row.reference}</small>}</td>
             <td>{row.number || '—'}</td>
