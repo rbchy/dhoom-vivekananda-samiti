@@ -1,18 +1,18 @@
 {
   "name": "dhoom-vivekananda-samiti",
-  "tests": 677,
-  "result": "677 / 677 (417 Playwright E2E · 173 DB security · 87 unit)",
+  "tests": 706,
+  "result": "706 / 706 (428 Playwright E2E · 190 DB security · 88 unit)",
   "breakdown": {
-    "e2e": 417,
-    "e2e_unique": 175,
+    "e2e": 428,
+    "e2e_unique": 186,
     "e2e_browsers": [
       "desktop Chrome",
       "phone",
       "iPhone (WebKit)",
       "Firefox"
     ],
-    "db": 173,
-    "unit": 87
+    "db": 190,
+    "unit": 88
   },
   "stack": "React 19 · Vite · Supabase · PostgreSQL RLS · GitHub Actions · GitHub Pages",
   "live": "https://rbchy.github.io/dhoom-vivekananda-samiti/",
