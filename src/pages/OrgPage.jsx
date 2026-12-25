@@ -9,6 +9,8 @@ import { supabase } from '../lib/supabaseClient'
 import { getInitialLanguage, getLanguage, saveLanguage, translate } from '../i18n'
 import { ACTIVITIES, ORGANISATIONS, pageOf, pagePath } from '../i18n-org'
 import '../org-page.css'
+import '../smriti.css'
+import { StambhaMonument } from '../components/StambhaPillar'
 import BackToMenuButton from '../components/BackToMenuButton'
 
 const ICONS = { temple: Landmark, clinic: Stethoscope, cremation: Flame, service: HeartHandshake }
@@ -109,6 +111,17 @@ export default function OrgPage() {
     <nav className="org-switch" aria-label={t('nav_institutions')}>
       {ORGANISATIONS.map(o => <Link key={o.id} to={`/org/${o.id}`} className={o.id === org.id ? 'active' : ''} aria-current={o.id === org.id ? 'page' : undefined}>{language === 'bn' ? o.name_bn : o.name_en}</Link>)}
     </nav>
+
+    {/* Memorial pillar of the temple: the same board as in the cover photo, large enough to read */}
+    {org.memorial && <section className="org-memorial" id="smriti-stambha" aria-label={pick(org.memorial, 'title', language)}>
+      <StambhaMonument title={pick(org.memorial, 'title', language)} dedication={pick(org.memorial, 'heading', language)} locale={language === 'bn' ? 'bn-BD' : 'en'}
+        people={org.memorial.people.map(p => ({ id: p.id, name: pick(p, 'name', language), role: pick(p, 'kin', language) }))}>
+        <div className="org-plaques">{org.memorial.plaques.map(p => <button key={p.image} type="button" aria-label={pick(p, 'title', language)}
+          onClick={() => setLightbox({ image_url: `${home}${p.image}`, title_en: p.title_en, title_bn: p.title_bn })}>
+          <img src={`${home}${p.image}`} alt={pick(p, 'title', language)} width={p.width} height={p.height} loading="lazy" />
+        </button>)}</div>
+      </StambhaMonument>
+    </section>}
 
     <main className="org-main">
       <article className="org-article">

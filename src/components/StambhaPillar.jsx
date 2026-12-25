@@ -73,10 +73,11 @@ export function localDigits(text, locale) {
 
 // A large memorial pillar with the names, serial numbers and years engraved on the stone.
 // people: [{ id, name, role, years, is_late }]
+// children: something set into the stone above the names, such as a marble plaque
 // Many names (more than WIDE_AFTER) → a wider pillar with the names in two columns.
 // E = extra width added to each side of the drawing; the shaft is (240 + 2E) of (400 + 2E) wide.
 const WIDE_AFTER = 12
-export function StambhaMonument({ title, dedication, people = [], locale = 'en', lateLabel = '' }) {
+export function StambhaMonument({ title, dedication, people = [], locale = 'en', lateLabel = '', children }) {
   const wide = people.length > WIDE_AFTER
   const E = wide ? 120 : 0
   const sx = (260 + 2 * E) / 260 // stretch of the gold crown so it still meets the wider shaft
@@ -102,6 +103,7 @@ export function StambhaMonument({ title, dedication, people = [], locale = 'en',
         <div className="stambha-panel">
           <p className="stambha-title">{title}</p>
           {dedication && <p className="stambha-dedication">{dedication}</p>}
+          {children}
           <span className="stambha-rule" aria-hidden="true" />
           <ol className="stambha-names">{people.map((person, index) => <li key={person.id}>
             <span className="stambha-sl">{localDigits(index + 1, locale)}.</span>
