@@ -117,3 +117,18 @@
 @media(max-width:560px){.org-hero-screen img{height:auto}}
 /* Phones: Language, Help, Search and Back all fit on one row even at 320px wide (or at large zoom) */
 @media(max-width:600px){.org-bar{gap:6px;padding-left:8px;padding-right:8px}.org-bar-actions{gap:5px}.org-back{flex-direction:row;justify-content:center;gap:4px;min-height:40px;padding:6px 7px;font-size:12.5px;line-height:1.1;white-space:nowrap}}
+
+/* Memorial pillar on a temple page */
+.org-memorial{padding:clamp(28px,5vw,60px) 12px;background:radial-gradient(ellipse at 50% 20%,#7a2430 0,#4a1018 55%,#2c0a0f 100%)}
+.org-memorial .stambha-monument{margin:0 auto;width:min(980px,100%)}
+.org-memorial .stambha-title{font-size:clamp(26px,4vw,38px);color:#7a1a22}
+.org-memorial .stambha-dedication{max-width:620px;margin:8px auto 0;font-size:clamp(16px,1.8vw,19px);font-style:normal;font-weight:700;line-height:1.5}
+.org-memorial .stambha-panel{padding:22px clamp(12px,2.4vw,26px)}
+.org-memorial .stambha-sl{font-size:17px}
+.org-memorial .stambha-name{font-size:18px}
+.org-memorial .stambha-role{font-size:16px;line-height:1.45;font-weight:500}
+.org-plaques{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px;margin-top:18px}
+.org-plaques button{padding:4px;border:0;border-radius:4px;background:linear-gradient(135deg,#a8742a,#f2c86b,#a8742a);cursor:zoom-in;box-shadow:0 6px 16px rgba(60,30,10,.28)}
+.org-plaques button:focus-visible{outline:3px solid #811d29;outline-offset:3px}
+.org-plaques img{display:block;width:auto;max-width:100%;height:clamp(150px,22vw,230px);object-fit:contain}
+@media(max-width:620px){.org-memorial .stambha-shaft,.org-memorial .stambha-monument--wide .stambha-shaft{width:75%}.org-memorial{padding-inline:0}.org-plaques img{height:auto;max-height:260px}}

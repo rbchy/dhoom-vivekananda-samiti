@@ -55,3 +55,22 @@ test('moving between institutions with the menu', async ({ page }) => {
   await expect(page).toHaveURL(/\/org\/clinic$/)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(ORGS.clinic)
 })
+
+test('Dakshin Kalika Mandir: the memorial pillar lists the 14 Nat Mandir donors and opens the marble plaque', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('temple-language', 'bn'))
+  await page.goto('/org/dakshin-kalika')
+  const pillar = page.locator('#smriti-stambha')
+  await expect(pillar.locator('.stambha-title')).toHaveText('স্মৃতি স্তম্ভ')
+  await expect(pillar.locator('.stambha-names li')).toHaveCount(14)
+  await expect(pillar.locator('.stambha-names li').first()).toContainText('১.')
+  await expect(pillar.locator('.stambha-names li').nth(11)).toContainText('স্বর্গীয় শ্রী জ্ঞানদা কুমার নাথ')
+  await expect(pillar.locator('.stambha-names li').nth(11)).toContainText('স্মরণে তদীয় পুত্র নারায়ণ চন্দ্র নাথ, ধুম')
+  await pillar.getByRole('button', { name: /জ্ঞানদা কুমার নাথ/ }).click()
+  await expect(page.getByRole('dialog').locator('img')).toHaveAttribute('src', /jnanada-kumar-nath-plaque\.webp$/)
+})
+
+test('the memorial pillar belongs to the Dakshin Kalika Mandir only', async ({ page }) => {
+  await page.goto('/org/shiv')
+  await expect(page.getByRole('heading', { level: 1 })).toBeAttached()
+  await expect(page.locator('#smriti-stambha')).toHaveCount(0)
+})
