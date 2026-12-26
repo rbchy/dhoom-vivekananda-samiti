@@ -5,15 +5,15 @@ const LIST = [
   ['স্বর্গীয় শ্রী ধীরেন্দ্র কুমার দত্ত', 'স্মরণে তদীয় কন্যা রত্না রায়, আমেরিকা', 'Late Sri Dhirendra Kumar Dutta', 'in memory, by his daughter Ratna Roy, America'],
   ['স্বর্গীয় শ্রী প্রমোদ গোপাল দত্ত', 'স্মরণে তদীয় পুত্র পিযুষ কান্তি দত্ত, ধুম', 'Late Sri Pramod Gopal Dutta', 'in memory, by his son Pijush Kanti Dutta, Dhoom'],
   ['স্বর্গীয় শ্রী সন্তোষ কুমার ঘোষ', 'স্মরণে তদীয় পুত্র রতন চন্দ্র ঘোষ, ধুম', 'Late Sri Santosh Kumar Ghosh', 'in memory, by his son Ratan Chandra Ghosh, Dhoom'],
-  ['স্বর্গীয় শ্রী রোহিণী কুমার আচার্য্য', 'স্মরণে তদীয় কন্যা কল্পনা আচার্য্য, ভারত', 'Late Sri Rohini Kumar Acharya', 'in memory, by his daughter Kalpana Acharya, India'],
-  ['স্বর্গীয়া শ্রীমতি মাখন বালা আচার্য্য', 'স্মরণে তদীয় পুত্র সুশীল আচার্য্য, ধুম', 'Late Srimati Makhan Bala Acharya', 'in memory, by her son Sushil Acharya, Dhoom'],
+  ['স্বর্গীয় শ্রী রোহিণী কুমার আচার্য‍্য', 'স্মরণে তদীয় কন্যা কল্পনা আচার্য‍্য, ভারত', 'Late Sri Rohini Kumar Acharya', 'in memory, by his daughter Kalpana Acharya, India'],
+  ['স্বর্গীয়া শ্রীমতি মাখন বালা আচার্য‍্য', 'স্মরণে তদীয় পুত্র সুশীল আচার্য‍্য, ধুম', 'Late Srimati Makhan Bala Acharya', 'in memory, by her son Sushil Acharya, Dhoom'],
   ['স্বর্গীয় শ্রী রজনীকান্ত ভৌমিক', 'স্মরণে তদীয় কন্যা যশোদা সুন্দরী দেবী, পূর্ব সৈয়দপুর', 'Late Sri Rajanikanta Bhowmik', 'in memory, by his daughter Jashoda Sundari Devi, East Syedpur'],
   ['স্বর্গীয়া শ্রীমতি মুক্তা সুন্দরী ভৌমিক', 'স্মরণে তদীয় পুত্র বিনোদ বন্ধু ভৌমিক, ধুম', 'Late Srimati Mukta Sundari Bhowmik', 'in memory, by her son Binod Bandhu Bhowmik, Dhoom'],
-  ['স্বর্গীয় শ্রী দ্বারিকা মোহন নাথ', 'স্মরণে তদীয় পুত্র দুলাল কান্তি নাথ, ধুম', 'Late Sri Dwarika Mohan Nath', 'in memory, by his son Dulal Kanti Nath, Dhoom'],
+  ['স্বর্গীয় শ্রী দ্বারিকা মোহন নাথ', 'স্মরণে তদীয় পুত্র অধ্যাপক দুলাল কান্তি নাথ, ধুম', 'Late Sri Dwarika Mohan Nath', 'in memory, by his son Professor Dulal Kanti Nath, Dhoom'],
   ['স্বর্গীয়া শ্রীমতি নিরদা সুন্দরী দেবী', 'স্মরণে তদীয় পুত্র গোপাল চন্দ্র নাথ, ধুম', 'Late Srimati Nirada Sundari Devi', 'in memory, by her son Gopal Chandra Nath, Dhoom'],
   ['স্বর্গীয়া শ্রীমতি মোহমায়া বণিক', 'স্মরণে তদীয় পুত্র ধ্রুব বণিক, আজমনগর', 'Late Srimati Mohamaya Banik', 'in memory, by her son Dhruba Banik, Azamnagar'],
   ['স্বর্গীয় শ্রী জ্ঞানদা কুমার নাথ', 'স্মরণে তদীয় পুত্র নারায়ণ চন্দ্র নাথ, ধুম', 'Late Sri Jnanada Kumar Nath', 'in memory, by his son Narayan Chandra Nath, Dhoom'],
-  ['স্বর্গীয় শ্রী রেবতী মোহন আচার্য', 'স্মরণে তদীয় পুত্র বাদল, নেপাল, শিবু ও তারাপদ আচার্য, ধুম', 'Late Sri Rebati Mohan Acharya', 'in memory, by his sons Badal, Nepal, Shibu and Tarapada Acharya, Dhoom'],
+  ['স্বর্গীয় শ্রী রেবতী মোহন আচার্য‍্য', 'স্মরণে তদীয় পুত্র বাদল, নেপাল, শিবু ও তারাপদ আচার্য‍্য, ধুম', 'Late Sri Rebati Mohan Acharya', 'in memory, by his sons Badal, Nepal, Shibu and Tarapada Acharya, Dhoom'],
   ['স্বর্গীয় শ্রী সূর্য্য কুমার পাল', 'স্মরণে তদীয় পুত্র দিলীপ পাল, ফতেপুর', 'Late Sri Surya Kumar Pal', 'in memory, by his son Dilip Pal, Fatehpur']
 ]
 
