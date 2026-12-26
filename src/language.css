@@ -53,8 +53,8 @@ html:lang(en) .hero-orgs{padding-top:14px}
 @media(max-width:380px){.help-button,.search-button{gap:3px;padding:6px 5px;font-size:12px}}
 /* Phones: a smaller emblem leaves room so Language, Help, Search and Back all stay on one line */
 @media(max-width:600px){.org-bar .org-bar-brand img,.smriti-bar .smriti-brand img{width:36px;height:36px}}
-/* Very narrow phones: the Back button shows only its arrow; the words stay for screen readers */
-@media(max-width:385px){.org-back .back-word,.smriti-bar .smriti-back .back-word{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.org-back,.smriti-bar .smriti-back{min-width:40px;padding:6px 8px}}
+/* Narrow phones (to 440px, so the Prayer songs button fits too): the Back button shows only its arrow; the words stay for screen readers */
+@media(max-width:440px){.org-back .back-word,.smriti-bar .smriti-back .back-word{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.org-back,.smriti-bar .smriti-back{min-width:40px;padding:6px 8px}}
 /* Home page on narrow phones: the emblem alone stands for the name (the big title is just below),
    so Language, Help, Search and the menu fit on one line without covering the name */
 @media(max-width:420px){.header .brand>span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
