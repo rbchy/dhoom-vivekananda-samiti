@@ -74,3 +74,21 @@ test('the memorial pillar belongs to the Dakshin Kalika Mandir only', async ({ p
   await expect(page.getByRole('heading', { level: 1 })).toBeAttached()
   await expect(page.locator('#smriti-stambha')).toHaveCount(0)
 })
+
+test('Dakshin Kalika and Ramakrishna pages show their gate; Shiv Mandir has its own cover photo', async ({ page }) => {
+  for (const [id, file] of [['dakshin-kalika', 'dakshin-kalika-gate.webp'], ['ramakrishna', 'ramakrishna-gate.webp']]) {
+    await page.goto(`/org/${id}`)
+    const gate = page.locator('.org-gate')
+    await expect(gate.getByRole('heading', { name: 'Temple gate' })).toBeVisible()
+    const img = gate.locator('img')
+    await expect(img).toHaveAttribute('src', new RegExp(file))
+    await img.scrollIntoViewIfNeeded()
+    await expect.poll(() => img.evaluate(el => el.complete && el.naturalWidth)).toBeGreaterThan(0)
+    await gate.getByRole('button').click()
+    await expect(page.getByRole('dialog')).toBeVisible()
+    await page.keyboard.press('Escape')
+  }
+  await page.goto('/org/shiv')
+  await expect(page.locator('img[src*="shiv-mandir.webp"]').first()).toBeVisible()
+  await expect(page.locator('.org-gate')).toHaveCount(0)
+})

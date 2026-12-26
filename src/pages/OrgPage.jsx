@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import HelpButton from '../components/HelpButton'
 import SearchButton from '../components/SearchButton'
 import { Link, Navigate, useParams } from 'react-router-dom'
-import { ArrowLeft, BadgeCheck, CalendarDays, Clock, Flame, HeartHandshake, Images, Landmark, MapPin, Stethoscope } from 'lucide-react'
+import { ArrowLeft, BadgeCheck, CalendarDays, Clock, DoorOpen, Flame, HeartHandshake, Images, Landmark, MapPin, Stethoscope } from 'lucide-react'
 import LanguageSwitcher from '../components/LanguageSwitcher'
 import Modal from '../components/Modal'
 import { supabase } from '../lib/supabaseClient'
@@ -146,6 +146,13 @@ export default function OrgPage() {
           <figcaption>🙏 {t('pranam_label')}</figcaption>
           <blockquote lang={language === 'bn' || !content?.mantra_en ? 'bn' : 'sa-Latn'}>{mantra.split('\n').map((line, i) => <span key={i}>{line}</span>)}</blockquote>
         </figure>}
+
+        {org.gate && <section className="org-gate" aria-label={t('org_gate')}>
+          <h3><DoorOpen size={20} /> {t('org_gate')}</h3>
+          <button type="button" onClick={() => setLightbox({ image_url: `${home}${org.gate}`, title_en: `${org.name_en} — gate`, title_bn: `${org.name_bn} — প্রবেশদ্বার` })} aria-label={`${t('org_gate')}: ${name}`}>
+            <img src={`${home}${org.gate}`} alt={`${t('org_gate')}: ${name}`} loading="lazy" />
+          </button>
+        </section>}
 
         {org.registration && <section className="org-registration" aria-label={t('reg_title')}>
           <h3><BadgeCheck size={20} /> {t('reg_title')}</h3>
