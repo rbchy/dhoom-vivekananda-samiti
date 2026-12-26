@@ -1,0 +1,35 @@
+/* "Prayer songs" header button and its player (components/PrayerMusicButton.jsx) — same look as Help and Search */
+.prayer-music-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;cursor:pointer;background:#fff;border:1px solid #cba775;color:var(--maroon,#811d29);border-radius:4px;padding:7px 10px;font:600 13px 'DM Sans',sans-serif;white-space:nowrap}
+.prayer-music-button:hover,.prayer-music-button:focus-visible{background:#fbf2e2}
+@media(max-width:850px){.prayer-music-button{padding:6px 8px}}
+@media(max-width:600px){.prayer-music-button .pm-word{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.prayer-music-button{min-width:40px;min-height:40px;padding:6px 7px}.prayer-music-button svg{flex:none}}
+.prayer-player{display:flex;flex-direction:column;gap:10px;font-family:'DM Sans','Noto Sans Bengali',sans-serif}
+.pp-now{margin:0;color:#865d24;font-weight:700;font-size:14px;letter-spacing:.5px}
+.prayer-player h3{margin:0;font-size:24px;color:#811d29;line-height:1.3}
+.pp-sub{margin:0;color:#5f5650;font-size:15px}
+.pp-note{margin:0;padding:8px 12px;border-radius:8px;background:#fff3d6;color:#5a3a10;font-size:14px}
+.pp-progress{height:8px;border-radius:99px;background:#efe3cf;overflow:hidden}
+.pp-progress span{display:block;height:100%;background:#811d29;transition:width .9s linear}
+.pp-time{margin:0;font-size:13px;color:#5f5650;font-variant-numeric:tabular-nums}
+.pp-controls{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.pp-controls button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:48px;min-height:48px;border-radius:999px;border:1px solid #cba775;background:#fff;color:#811d29;cursor:pointer;font:inherit;font-weight:700}
+.pp-controls .pp-main{padding:0 22px;background:#811d29;border-color:#811d29;color:#fff;font-size:17px}
+.pp-controls .pp-repeat.on{background:#fbefe0;border-color:#811d29}
+.pp-controls button:focus-visible,.pp-list button:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
+.pp-words{max-height:42vh;overflow:auto;padding:12px 14px;border-radius:10px;background:#fffdf9;border:1px solid #e2d7c8;font-size:19px;line-height:1.7}
+.pp-words p{margin:0 0 12px}.pp-words span{display:block}
+.pp-list summary{cursor:pointer;display:flex;align-items:center;gap:6px;font-weight:700;color:#811d29;min-height:44px}
+.pp-list ol{margin:0;padding-left:22px}
+.pp-list button{display:block;width:100%;text-align:left;min-height:44px;background:none;border:0;padding:6px 4px;font:inherit;font-size:16px;color:#302a29;cursor:pointer}
+.pp-list button[aria-current="true"]{color:#811d29;font-weight:700}
+.pp-list small{color:#5f5650}
+.pp-page{align-self:flex-start;font-weight:700;color:#811d29}
+
+/* Narrowest phones (≈320px): Language, Help, Prayer songs, Search and Back all on one line */
+@media(max-width:345px){
+  header .prayer-music-button{min-width:30px;padding:6px 3px}
+  header .help-button,header .search-button{padding:6px 3px;gap:2px;font-size:11.5px}
+  header .lang-button{padding-left:4px;padding-right:4px;gap:2px}
+  .org-bar-actions,.smriti-bar-actions{gap:3px}
+  .org-bar,.smriti-bar{gap:4px;padding-left:5px;padding-right:5px}
+}

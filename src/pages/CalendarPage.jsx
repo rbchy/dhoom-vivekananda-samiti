@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import HelpButton from '../components/HelpButton'
+import PrayerMusicButton from '../components/PrayerMusicButton'
 import SearchButton from '../components/SearchButton'
 import { Link, useSearchParams } from 'react-router-dom'
 import { ArrowLeft, CalendarDays, CalendarPlus, ChevronLeft, ChevronRight, Clock, MapPin } from 'lucide-react'
@@ -113,6 +114,7 @@ export default function CalendarPage() {
       <div className="org-bar-actions">
         <LanguageSwitcher language={language} onChange={setLanguage} label={t('choose_language')} />
         <HelpButton t={t} />
+        <PrayerMusicButton t={t} />
         <SearchButton t={t} />
         <Link to="/" state={{ restoreScroll: true }} className="org-back"><ArrowLeft size={17} aria-hidden="true" /> <span className="back-word">{t('smriti_back')}</span></Link>
       </div>
