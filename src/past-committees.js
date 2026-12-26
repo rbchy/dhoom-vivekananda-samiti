@@ -25,7 +25,7 @@ export const PAST_COMMITTEES = [
     members: [
       late('বিপিন আচার্য‍্য', 'Bipin Acharya'), late('সারদা আচার্য‍্য', 'Sarada Acharya'), late('রজনী আচার্য‍্য', 'Rajani Acharya'),
       late('রজনী কুমার ভৌমিক', 'Rajani Kumar Bhowmik'), late('রেবতী আচার্য‍্য', 'Rebati Acharya'),
-      late('নব গোপাল দত্ত', 'Nabo Gopal Dutta'), late('দ্বিজ গোপাল দত্ত', 'Dwija Gopal Dutta')
+      late('নব গোপাল দত্ত', 'Nabo Gopal Dutta'), p('দ্বিজ গোপাল দত্ত', 'Dwija Gopal Dutta')
     ]
   },
   {
