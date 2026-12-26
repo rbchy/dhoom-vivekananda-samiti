@@ -1,10 +1,10 @@
 {
   "name": "dhoom-vivekananda-samiti",
-  "tests": 710,
-  "result": "710 / 710 (432 Playwright E2E · 190 DB security · 88 unit)",
+  "tests": 712,
+  "result": "712 / 712 (434 Playwright E2E · 190 DB security · 88 unit)",
   "breakdown": {
-    "e2e": 432,
-    "e2e_unique": 188,
+    "e2e": 434,
+    "e2e_unique": 189,
     "e2e_browsers": [
       "desktop Chrome",
       "phone",
