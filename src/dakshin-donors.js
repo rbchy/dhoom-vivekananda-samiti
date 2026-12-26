@@ -9,7 +9,7 @@ const LIST = [
   ['স্বর্গীয়া শ্রীমতি মাখন বালা আচার্য‍্য', 'স্মরণে তদীয় পুত্র সুশীল আচার্য‍্য, ধুম', 'Late Srimati Makhan Bala Acharya', 'in memory, by her son Sushil Acharya, Dhoom'],
   ['স্বর্গীয় শ্রী রজনীকান্ত ভৌমিক', 'স্মরণে তদীয় কন্যা যশোদা সুন্দরী দেবী, পূর্ব সৈয়দপুর', 'Late Sri Rajanikanta Bhowmik', 'in memory, by his daughter Jashoda Sundari Devi, East Syedpur'],
   ['স্বর্গীয়া শ্রীমতি মুক্তা সুন্দরী ভৌমিক', 'স্মরণে তদীয় পুত্র বিনোদ বন্ধু ভৌমিক, ধুম', 'Late Srimati Mukta Sundari Bhowmik', 'in memory, by her son Binod Bandhu Bhowmik, Dhoom'],
-  ['স্বর্গীয় শ্রী দ্বারিকা মোহন নাথ', 'স্মরণে তদীয় পুত্র অধ্যাপক দুলাল কান্তি নাথ, ধুম', 'Late Sri Dwarika Mohan Nath', 'in memory, by his son Professor Dulal Kanti Nath, Dhoom'],
+  ['স্বর্গীয় শ্রী দ্বারিকা মোহন নাথ', 'স্মরণে তদীয় পুত্র অধ্যাপক দুলাল চন্দ্র নাথ, ধুম', 'Late Sri Dwarika Mohan Nath', 'in memory, by his son Prof. Dulal Chandra Nath, Dhoom'],
   ['স্বর্গীয়া শ্রীমতি নিরদা সুন্দরী দেবী', 'স্মরণে তদীয় পুত্র গোপাল চন্দ্র নাথ, ধুম', 'Late Srimati Nirada Sundari Devi', 'in memory, by her son Gopal Chandra Nath, Dhoom'],
   ['স্বর্গীয়া শ্রীমতি মোহমায়া বণিক', 'স্মরণে তদীয় পুত্র ধ্রুব বণিক, আজমনগর', 'Late Srimati Mohamaya Banik', 'in memory, by her son Dhruba Banik, Azamnagar'],
   ['স্বর্গীয় শ্রী জ্ঞানদা কুমার নাথ', 'স্মরণে তদীয় পুত্র নারায়ণ চন্দ্র নাথ, ধুম', 'Late Sri Jnanada Kumar Nath', 'in memory, by his son Narayan Chandra Nath, Dhoom'],

@@ -10,7 +10,7 @@ export const FOUNDING_DONORS = [
     people: [
       { bn: 'মনোজ কুমার দত্ত', en: 'Monoj Kumar Dutta' },
       { bn: 'পিযুষ কুমার দত্ত', en: 'Piyush Kumar Dutta' },
-      { bn: 'অধ্যাপক দুলাল কান্তি নাথ', en: 'Professor Dulal Kanti Nath' }
+      { bn: 'অধ্যাপক দুলাল চন্দ্র নাথ', en: 'Prof. Dulal Chandra Nath' }
     ]
   },
   {
