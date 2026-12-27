@@ -1,6 +1,8 @@
 // Prayers and songs for the "Prayer and Music" page (/prayers), under Worship & Festivals.
 // Each prayer: id (used in the link /prayers#<id>), title, verses (blank-line separated stanzas,
-// one line per line of the prayer), author, and listen (optional: a page where a recording can be heard).
+// one line per line of the prayer; empty until the words are added), author, and listen (optional: a page where a
+// recording can be heard). The listen links are the Belur Math album 'Sri Ramakrishna Aratrikam' (Swami Sarvagananda)
+// on YouTube, in the album's order.
 // meaning: the meaning in simple Bangla (shown folded under the prayer), one paragraph per stanza.
 // audio: the Samiti's own recording, e.g. 'audio/ramakrishna-vandana.mp3' — put the file in public/audio/
 //        (MP3, 64–96 kbps mono is plenty for singing; keep each file under about 5 MB).
@@ -27,7 +29,7 @@ export const PRAYERS = [
 'ধে ধে ধে' তালে নানা ছন্দে মৃদঙ্গ বাজছে, ভক্তেরা ছন্দে ছন্দে গান গেয়ে তোমার আরতি করছেন।
 
 তোমার আরতির জয় হোক — হর হর, শিব শিব! হে সংসার-বন্ধন ছিন্নকারী, জগৎ-বন্দিত প্রভু, তোমায় প্রণাম। শ্রীগুরু মহারাজের জয়।`,
-    listen: 'https://playpodcasts.com/podcasts/vedanta-and-yoga/arati-song-1-khandana-bhava-bandhana',
+    listen: 'https://www.youtube.com/watch?v=oh7DV71ZntM',
     title: 'শ্রীশ্রীরামকৃষ্ণ বন্দনা',
     titleEn: 'Sri Sri Ramakrishna Vandana (Khandana Bhava Bandhana)',
     author: 'স্বামী বিবেকানন্দ',
@@ -75,7 +77,7 @@ export const PRAYERS = [
 হে নাথ, তোমার নাম মঙ্গলময় ও পরম নির্মল; তা মোহ ও ছলনা নাশ করে, মলিনকেও পবিত্র করে তোলে। জগতে একমাত্র তোমাকেই পাওয়ার জন্য চেষ্টা করা উচিত, আর আমার কোনো আশ্রয় নেই। তাই হে দীনবন্ধু, তুমিই আমার একমাত্র আশ্রয়।
 
 (লক্ষ করুন: প্রতিটি লাইনের প্রথম অক্ষর পর পর পড়লে হয় — "ওঁ নমো ভগবতে রামকৃষ্ণায়"। স্বামীজী এভাবেই মন্ত্রটি স্তোত্রের ভেতরে গেঁথে দিয়েছেন।)`,
-    listen: 'https://playpodcasts.com/podcasts/vedanta-and-yoga/arati-song-2-om-hrim-rtam',
+    listen: 'https://www.youtube.com/watch?v=XPEuW6jO7DE',
     title: 'শ্রীরামকৃষ্ণস্তোত্রম্',
     titleEn: 'Sri Ramakrishna Stotram',
     author: 'স্বামী বিবেকানন্দ',
@@ -105,7 +107,7 @@ export const PRAYERS = [
     meaning: `যিনি ধর্মকে আবার প্রতিষ্ঠা করেছেন, যিনি সব ধর্মের মূর্ত রূপ, অবতারদের মধ্যে যিনি শ্রেষ্ঠ — হে শ্রীরামকৃষ্ণ, তোমাকে প্রণাম।
 
 ওঁ, ভগবান শ্রীরামকৃষ্ণকে প্রণাম, বারবার প্রণাম।`,
-    listen: 'https://playpodcasts.com/podcasts/vedanta-and-yoga/arati-song-2-om-hrim-rtam',
+    listen: 'https://www.youtube.com/watch?v=XPEuW6jO7DE',
     title: 'শ্রীরামকৃষ্ণ-প্রণাম মন্ত্রম্',
     titleEn: 'Sri Ramakrishna Pranam Mantra',
     author: 'স্বামী বিবেকানন্দ',
@@ -126,7 +128,7 @@ export const PRAYERS = [
 যে তোমার শরণ নেয়, যে দীন, যে কষ্টে আছে — তাকে রক্ষা করাই তোমার ব্রত। হে দেবী, তুমি সবার দুঃখ হরণ করো — হে নারায়ণী, তোমাকে প্রণাম।
 
 জয় হোক নারায়ণী মায়ের, তোমাকে প্রণাম।`,
-    listen: 'https://playpodcasts.com/podcasts/vedanta-and-yoga/arati-song-3-sarva-mangala',
+    listen: 'https://www.youtube.com/watch?v=3MLsPWY9hig',
     title: 'দেবী প্রণাম',
     titleEn: 'Devi Pranam',
     author: 'শ্রীশ্রীচণ্ডী',
@@ -142,6 +144,51 @@ export const PRAYERS = [
 
 জয় নারায়ণি নমো'স্তুতে, জয় নারায়ণি নমো'স্তুতে॥
 জয় নারায়ণি নমো'স্তুতে, জয় নারায়ণি নমো'স্তুতে॥`
+  },
+  {
+    id: 'guru-vandana',
+    listen: 'https://www.youtube.com/watch?v=6yp4jIoE6gg',
+    title: 'গুরু বন্দনা (ভবসাগর তারণ কারণ হে)',
+    titleEn: 'Guru Vandana (Bhava Sagara Tarana Karana He)',
+    author: 'দেবেন্দ্রনাথ মজুমদার',
+    authorEn: 'Devendranath Majumdar',
+    text: ''
+  },
+  {
+    id: 'prakritim-paramam',
+    listen: 'https://www.youtube.com/watch?v=Udh3iF4YkEM',
+    title: 'শ্রীসারদা স্তোত্রম্ (প্রকৃতিং পরমামভয়াং বরদাম্)',
+    titleEn: 'Hymn to the Holy Mother (Prakritim Paramam)',
+    author: 'স্বামী অভেদানন্দ',
+    authorEn: 'Swami Abhedananda',
+    text: ''
+  },
+  {
+    id: 'murta-maheshvaram',
+    listen: 'https://www.youtube.com/watch?v=SMjIdMSaRW0',
+    title: 'শ্রীবিবেকানন্দ স্তোত্রম্ (মূর্তমহেশ্বরমুজ্জ্বলভাস্করম্)',
+    titleEn: 'Hymn to Swami Vivekananda (Murta Maheshvaram)',
+    author: 'শ্রী শরৎচন্দ্র চক্রবর্তী',
+    authorEn: 'Sri Sarat Chandra Chakravarty',
+    text: ''
+  },
+  {
+    id: 'achandala',
+    listen: 'https://www.youtube.com/watch?v=a4NaPTtgocE',
+    title: 'শ্রীরামকৃষ্ণ স্তোত্রম্ (আচণ্ডালাপ্রতিহতরয়ো)',
+    titleEn: 'Hymn to Sri Ramakrishna (Achandala Pratihatarayo)',
+    author: 'স্বামী বিবেকানন্দ',
+    authorEn: 'Swami Vivekananda',
+    text: ''
+  },
+  {
+    id: 'ramakrishna-sharanam',
+    listen: 'https://www.youtube.com/watch?v=AiGoVmOzees',
+    title: 'রামকৃষ্ণ শরণম্',
+    titleEn: 'Ramakrishna Sharanam',
+    author: 'অরুণ চট্টোপাধ্যায়',
+    authorEn: 'Arun Chattopadhyay',
+    text: ''
   },
   {
     id: 'jayadhvani',
