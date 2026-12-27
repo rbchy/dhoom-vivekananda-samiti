@@ -101,8 +101,14 @@ test('the Belur Math arati album: every song links to its YouTube recording, in 
   const ids = [...new Set(hrefs.map(h => new URL(h).searchParams.get('v')))]
   expect(ids).toEqual(album)
   // a song whose words are not added yet says so, and still links to the recording
-  const card = page.locator('#achandala')
+  const card = page.locator('#ramakrishna-sharanam')
   await expect(card.locator('.prayer-text-soon')).toBeVisible()
-  await expect(card.locator('.prayer-by')).toContainText('স্বামী বিবেকানন্দ')
-  await expect(card.getByRole('link', { name: /Listen/ })).toHaveAttribute('href', /a4NaPTtgocE/)
+  await expect(card.getByRole('link', { name: /Listen/ })).toHaveAttribute('href', /AiGoVmOzees/)
+  // the words of songs 4-7 come from the Samiti's prayer book
+  await expect(page.locator('#guru-vandana .prayer-text p')).toHaveCount(8)
+  await expect(page.locator('#guru-vandana')).toContainText('মন যেন রহে তব শ্রীচরণে')
+  await expect(page.locator('#prakritim-paramam .prayer-text p')).toHaveCount(11)
+  await expect(page.locator('#murta-maheshvaram')).toContainText('নৌমি গুরু বিবেকানন্দম্')
+  await expect(page.locator('#achandala')).toContainText('নরদেব দেব, জয় জয় নরদেব')
+  await expect(page.locator('#achandala .prayer-by')).toContainText('স্বামী বিবেকানন্দ')
 })
