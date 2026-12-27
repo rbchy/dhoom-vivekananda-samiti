@@ -147,6 +147,7 @@ export const PRAYERS = [
   },
   {
     id: 'guru-vandana',
+    meaning: `শ্রীরামকৃষ্ণকে গুরুরূপে বন্দনা: যিনি ভবসাগর পার করিয়ে দেন, সেই গুরুদেবের কাছে শরণাগত দীনজনের প্রতি দয়ার প্রার্থনা। রচয়িতা দেবেন্দ্রনাথ মজুমদার, শ্রীরামকৃষ্ণের গৃহী ভক্ত।`,
     listen: 'https://www.youtube.com/watch?v=6yp4jIoE6gg',
     title: 'গুরু বন্দনা (ভবসাগর তারণ কারণ হে)',
     titleEn: 'Guru Vandana (Bhava Sagara Tarana Karana He)',
@@ -156,6 +157,7 @@ export const PRAYERS = [
   },
   {
     id: 'prakritim-paramam',
+    meaning: `শ্রীশ্রী মা সারদা দেবীর স্তব: তাঁকে জগতের পরমা জননী, অভয়দাত্রী ও বরদাত্রী রূপে প্রণাম, আর সন্তানদের মোহ থেকে উদ্ধারের প্রার্থনা।`,
     listen: 'https://www.youtube.com/watch?v=Udh3iF4YkEM',
     title: 'শ্রীসারদা স্তোত্রম্ (প্রকৃতিং পরমামভয়াং বরদাম্)',
     titleEn: 'Hymn to the Holy Mother (Prakritim Paramam)',
@@ -165,6 +167,7 @@ export const PRAYERS = [
   },
   {
     id: 'murta-maheshvaram',
+    meaning: `স্বামী বিবেকানন্দকে মূর্ত মহেশ্বর রূপে বন্দনা: সূর্যের মতো উজ্জ্বল, কাম-কাঞ্চনত্যাগী সন্ন্যাসী গুরুকে প্রণাম। রচয়িতা স্বামীজির শিষ্য শরৎচন্দ্র চক্রবর্তী।`,
     listen: 'https://www.youtube.com/watch?v=SMjIdMSaRW0',
     title: 'শ্রীবিবেকানন্দ স্তোত্রম্ (মূর্তমহেশ্বরমুজ্জ্বলভাস্করম্)',
     titleEn: 'Hymn to Swami Vivekananda (Murta Maheshvaram)',
@@ -174,6 +177,7 @@ export const PRAYERS = [
   },
   {
     id: 'achandala',
+    meaning: `শ্রীরামকৃষ্ণের স্তব: যাঁর প্রেমের স্রোত চণ্ডাল পর্যন্ত সকলের কাছে অবাধে বয়ে যায়, সেই নরদেবের জয়গান ও তাঁর শরণ প্রার্থনা।`,
     listen: 'https://www.youtube.com/watch?v=a4NaPTtgocE',
     title: 'শ্রীরামকৃষ্ণ স্তোত্রম্ (আচণ্ডালাপ্রতিহতরয়ো)',
     titleEn: 'Hymn to Sri Ramakrishna (Achandala Pratihatarayo)',
@@ -183,6 +187,7 @@ export const PRAYERS = [
   },
   {
     id: 'ramakrishna-sharanam',
+    meaning: `"রামকৃষ্ণ শরণম্" নামকীর্তন: শ্রীরামকৃষ্ণের শরণ নেওয়ার সহজ প্রার্থনা, বারবার নাম গেয়ে।`,
     listen: 'https://www.youtube.com/watch?v=AiGoVmOzees',
     title: 'রামকৃষ্ণ শরণম্',
     titleEn: 'Ramakrishna Sharanam',
