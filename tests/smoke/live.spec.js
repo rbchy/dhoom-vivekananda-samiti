@@ -42,8 +42,8 @@ test('home page loads with live data from Supabase', async ({ page }) => {
   await page.goto('./')
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   await supabase // the database answered
-  await page.waitForLoadState('networkidle')
-  await expect(page.locator('#events')).toBeVisible()
+  // no 'networkidle' here: the opening music and slideshow keep the network busy, so it never settles
+  await expect(page.locator('#events')).toBeVisible({ timeout: 30_000 })
   await expect(page.getByText('Events are temporarily unavailable')).toHaveCount(0)
   // the banner photo (a CSS background of .hero) is published and really is a picture
   const hero = page.locator('.hero').first()
