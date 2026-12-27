@@ -26,7 +26,7 @@ export const NAT_MANDIR_BOARD = {
     { image: 'images/memorial/jnanada-kumar-nath-plaque.webp', width: 1200, height: 744,
       title_bn: 'স্বর্গীয় জ্ঞানদা কুমার নাথ এর স্মরণে উৎসর্গ (১লা বৈশাখ ১৪১০ বাং)', title_en: 'Dedicated to the memory of Late Jnanada Kumar Nath (1 Baishakh 1410)' },
     { image: 'images/memorial/nat-mandir-donor-plaque.webp', width: 1050, height: 1600,
-      title_bn: 'নাট মন্দিরে স্থাপিত মূল দাতা ফলক', title_en: 'The original donor plaque at the Nat Mandir' }
+      title_bn: 'নাট মন্দিরে স্থাপিত মূল দাতা ফলক (৯ নং-এ খোদাই করা "দুলাল কান্তি নাথ" হলেন অধ্যাপক দুলাল চন্দ্র নাথ)', title_en: 'The original donor plaque at the Nat Mandir (the "Dulal Kanti Nath" carved at no. 9 is Prof. Dulal Chandra Nath)' }
   ],
   people: LIST.map(([name_bn, kin_bn, name_en, kin_en], i) => ({ id: `nat-${i + 1}`, name_bn, kin_bn, name_en, kin_en }))
 }
