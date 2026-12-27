@@ -33,3 +33,4 @@
   .org-bar-actions,.smriti-bar-actions{gap:3px}
   .org-bar,.smriti-bar{gap:4px;padding-left:5px;padding-right:5px}
 }
+.pp-listen{align-self:flex-start;font-weight:700;color:#811d29}

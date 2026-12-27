@@ -14,7 +14,7 @@ test('prayer page shows Sri Sri Ramakrishna Vandana with its stanzas and author'
 
 test('all prayers are listed in order with a jump index', async ({ page }) => {
   await page.goto('/prayers')
-  await expect(page.locator('.prayer-card h2')).toHaveText(['শ্রীশ্রীরামকৃষ্ণ বন্দনা', 'শ্রীরামকৃষ্ণস্তোত্রম্', 'শ্রীরামকৃষ্ণ-প্রণাম মন্ত্রম্', 'দেবী প্রণাম', 'জয়ধ্বনি'])
+  await expect(page.locator('.prayer-card h2')).toHaveText(['শ্রীশ্রীরামকৃষ্ণ বন্দনা', 'শ্রীরামকৃষ্ণস্তোত্রম্', 'শ্রীরামকৃষ্ণ-প্রণাম মন্ত্রম্', 'দেবী প্রণাম', 'গুরু বন্দনা (ভবসাগর তারণ কারণ হে)', 'শ্রীসারদা স্তোত্রম্ (প্রকৃতিং পরমামভয়াং বরদাম্)', 'শ্রীবিবেকানন্দ স্তোত্রম্ (মূর্তমহেশ্বরমুজ্জ্বলভাস্করম্)', 'শ্রীরামকৃষ্ণ স্তোত্রম্ (আচণ্ডালাপ্রতিহতরয়ো)', 'রামকৃষ্ণ শরণম্', 'জয়ধ্বনি'])
   await expect(page.locator('#ramakrishna-stotram')).toContainText('তস্মাত্ত্বমেব শরণং মম দীনবন্ধো॥')
   await expect(page.locator('#devi-pranam .prayer-by')).toContainText('শ্রীশ্রীচণ্ডী')
   await page.locator('.prayers-index a', { hasText: 'দেবী প্রণাম' }).click()
@@ -24,10 +24,10 @@ test('all prayers are listed in order with a jump index', async ({ page }) => {
 test('every prayer ends with a way back to the top; recordings open on another website', async ({ page }) => {
   await page.goto('/prayers#devi-pranam')
   const card = page.locator('#devi-pranam')
-  await expect(card.getByRole('link', { name: /Listen/ })).toHaveAttribute('href', /arati-song-3/)
+  await expect(card.getByRole('link', { name: /Listen/ })).toHaveAttribute('href', 'https://www.youtube.com/watch?v=3MLsPWY9hig')
   await expect(card.getByRole('link', { name: /Listen/ })).toHaveAttribute('target', '_blank')
   await expect(page.locator('#jayadhvani .prayer-listen')).toHaveCount(0)
-  await expect(page.locator('.prayer-back')).toHaveCount(5)
+  await expect(page.locator('.prayer-back')).toHaveCount(10)
   await card.getByRole('link', { name: 'Back to Prayer and Music' }).click()
   await expect(page.getByRole('heading', { level: 1, name: /Prayer and Music/ })).toBeInViewport()
 })
@@ -78,7 +78,7 @@ test('each prayer has its meaning in simple Bangla, folded until opened', async 
   await expect(meaning.getByText('দীনবন্ধু, তুমিই আমার একমাত্র আশ্রয়').first()).toBeHidden()
   await meaning.locator('summary').click()
   await expect(meaning.getByText('ওঁ নমো ভগবতে রামকৃষ্ণায়')).toBeVisible()
-  await expect(page.locator('.prayer-meaning')).toHaveCount(5)
+  await expect(page.locator('.prayer-meaning')).toHaveCount(10)
 })
 
 test('blog: a memory of the Samiti needs no prayer; text is required when there is no recording', async ({ page }) => {
@@ -91,4 +91,18 @@ test('blog: a memory of the Samiti needs no prayer; text is required when there 
   await page.getByLabel(/Full name/).fill('Test Elder')
   await page.getByRole('button', { name: 'Send' }).click()
   await expect(page.getByText(/or record your voice/)).toBeVisible()
+})
+
+test('the Belur Math arati album: every song links to its YouTube recording, in album order', async ({ page }) => {
+  await page.goto('/prayers')
+  const album = ['oh7DV71ZntM', 'XPEuW6jO7DE', '3MLsPWY9hig', '6yp4jIoE6gg', 'Udh3iF4YkEM', 'SMjIdMSaRW0', 'a4NaPTtgocE', 'AiGoVmOzees']
+  await expect(page.locator('.prayer-listen')).toHaveCount(9)
+  const hrefs = await page.locator('.prayer-listen').evaluateAll(links => links.map(a => a.getAttribute('href')))
+  const ids = [...new Set(hrefs.map(h => new URL(h).searchParams.get('v')))]
+  expect(ids).toEqual(album)
+  // a song whose words are not added yet says so, and still links to the recording
+  const card = page.locator('#achandala')
+  await expect(card.locator('.prayer-text-soon')).toBeVisible()
+  await expect(card.locator('.prayer-by')).toContainText('স্বামী বিবেকানন্দ')
+  await expect(card.getByRole('link', { name: /Listen/ })).toHaveAttribute('href', /a4NaPTtgocE/)
 })

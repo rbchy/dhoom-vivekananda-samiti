@@ -12,7 +12,7 @@ import '../prayer-player.css'
 const BASE = import.meta.env.BASE_URL
 const TANPURA = `${BASE}audio/abahan-sangeet-tanpura.mp3`
 // seconds to stay on a prayer that has no recording: about six seconds a line, at least 40
-export const readingTime = prayer => Math.max(40, prayer.text.split('\n').filter(line => line.trim()).length * 6)
+export const readingTime = prayer => Math.max(40, (prayer.text || '').split('\n').filter(line => line.trim()).length * 6)
 
 export default function PrayerMusicButton({ t }) {
   const [open, setOpen] = useState(false)
@@ -99,9 +99,11 @@ function PrayerPlayer({ t, onClose }) {
         <button type="button" className={repeat ? 'pp-repeat on' : 'pp-repeat'} onClick={() => setRepeat(!repeat)} aria-pressed={repeat} aria-label={t('pm_repeat')}><Repeat size={20} /></button>
       </div>
 
-      <div className="pp-words" lang="bn">
+      {!prayer.text && <p className="pp-note">{t('pr_words_soon')}</p>}
+      {prayer.listen && <a className="pp-listen" href={prayer.listen} target="_blank" rel="noopener noreferrer">▶ {t('pm_listen_belur')}</a>}
+      {prayer.text && <div className="pp-words" lang="bn">
         {prayer.text.split(/\n\s*\n/).map((stanza, i) => <p key={i}>{stanza.split('\n').map((line, j) => <span key={j}>{line}</span>)}</p>)}
-      </div>
+      </div>}
 
       <details className="pp-list">
         <summary><ListMusic size={18} aria-hidden="true" /> {t('pm_all')}</summary>

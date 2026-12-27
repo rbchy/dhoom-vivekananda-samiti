@@ -47,11 +47,12 @@ export default function PrayersPage() {
       {PRAYERS.map(prayer => <article className="prayer-card" id={prayer.id} key={prayer.id}>
         <h2 lang="bn">{prayer.title}</h2>
         {language !== 'bn' && prayer.titleEn && <p className="prayer-en">{prayer.titleEn}</p>}
-        <div className="prayer-text" lang="bn">
+        {!prayer.text && <p className="prayer-text-soon">{t('pr_words_soon')}</p>}
+        {prayer.text && <div className="prayer-text" lang="bn">
           {prayer.text.split(/\n\s*\n/).map((stanza, i) => <p key={i}>
             {stanza.split('\n').map((line, j) => <span key={j}>{line}</span>)}
           </p>)}
-        </div>
+        </div>}
         {prayer.author && <p className="prayer-by">— <span lang="bn">{prayer.author}</span>{language !== 'bn' && prayer.authorEn && ` (${prayer.authorEn})`}</p>}
         {prayer.audio && <div className="prayer-audio"><span>🎵 {t('pr_our_recording')}</span><audio controls preload="none" src={`${import.meta.env.BASE_URL}${prayer.audio}`} /></div>}
         {prayer.meaning && <details className="prayer-meaning">

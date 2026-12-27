@@ -35,7 +35,8 @@ describe('prayers', () => {
     for (const p of PRAYERS) {
       expect(p.id, p.id).toMatch(/^[a-z0-9-]+$/)
       expect(p.title.trim(), p.id).not.toBe('')
-      expect(p.text.trim().split('\n').length, p.id).toBeGreaterThan(0)
+      // words may wait to be added only for a song that links to its recording
+      if (!p.text.trim()) expect(p.listen, `${p.id} has no words and no recording`).toBeTruthy()
       expect(p.meaning?.trim(), `${p.id} meaning`).toBeTruthy()
     }
   })
