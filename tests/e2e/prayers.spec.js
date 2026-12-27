@@ -78,7 +78,7 @@ test('each prayer has its meaning in simple Bangla, folded until opened', async 
   await expect(meaning.getByText('দীনবন্ধু, তুমিই আমার একমাত্র আশ্রয়').first()).toBeHidden()
   await meaning.locator('summary').click()
   await expect(meaning.getByText('ওঁ নমো ভগবতে রামকৃষ্ণায়')).toBeVisible()
-  await expect(page.locator('.prayer-meaning')).toHaveCount(5)
+  await expect(page.locator('.prayer-meaning')).toHaveCount(10)
 })
 
 test('blog: a memory of the Samiti needs no prayer; text is required when there is no recording', async ({ page }) => {
