@@ -1,4 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import VisitorCount from './components/VisitorCount'
+import { recordVisit } from './lib/siteVisits'
 import SearchButton from './components/SearchButton'
 import HelpButton from './components/HelpButton'
 import PrayerMusicButton from './components/PrayerMusicButton'
@@ -549,7 +551,7 @@ function App({ layout = 'classic' }) {
         </table>}</div>
         <div><h4>{t('footer_contact')}</h4><ul>{setting('temple_phone') && <li><a href={telHref(setting('temple_phone'))}>{setting('temple_phone')}</a></li>}{committee.filter(c => c.phone).slice(0, 3).map(c => <li key={c.id}>{c.name} — <a href={telHref(c.phone)}>{c.phone}</a></li>)}{setting('email') && <li><a href={`mailto:${setting('email')}`}>{setting('email')}</a></li>}</ul></div>
       </div>
-      <p className="footer-copy">© {new Date().getFullYear()} RbcTcsWorld <span>·</span> {t('rights')}</p>
+      <p className="footer-copy">© {new Date().getFullYear()} RbcTcsWorld <span>·</span> {t('rights')} <VisitorCount t={t} /></p>
     </footer>
     <BackToTopButton label={t('back_to_menu')} />
     {bhajanAutoplay ? <WelcomeBhajan url={setting('ticker_audio_url')} title={setting('bhajan_title')} t={t} />
@@ -577,6 +579,7 @@ function setHeadTag(selector, create, attr, value) {
 }
 function RouteSeo() {
   const { pathname } = useLocation()
+  useEffect(() => { recordVisit(pathname) }, [pathname])
   useEffect(() => {
     const page = findSeoPage(pathname)
     const lang = document.documentElement.lang === 'bn' ? 'bn' : 'en'

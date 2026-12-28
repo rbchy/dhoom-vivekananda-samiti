@@ -16,3 +16,7 @@
    The name may wrap to two lines, the tagline hides on narrow phones, and the language button gets smaller. */
 @media(max-width:560px){.header{gap:6px;padding:8px 10px}.header .brand{gap:8px;flex:1 1 0%;min-width:0}.header .brand>span:last-child{min-width:0}.header .brand strong{font-size:clamp(13px,3.9vw,15px);white-space:normal}.lang-button{padding:5px 6px;gap:4px}.lang-button>svg:last-child{display:none}.search-mobile,.menu-toggle{flex:none;padding:4px}}
 @media(max-width:430px){.brand em{display:none}}
+
+/* "Total visitors" at the foot of every page */
+.visitor-count{white-space:nowrap}.visitor-count svg{vertical-align:-2px;margin-right:2px}
+.org-foot .visitor-count{padding:0;color:inherit}.org-foot .visitor-count>span{padding:0 7px}

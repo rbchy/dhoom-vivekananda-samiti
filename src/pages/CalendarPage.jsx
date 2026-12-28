@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import VisitorCount from '../components/VisitorCount'
 import HelpButton from '../components/HelpButton'
 import PrayerMusicButton from '../components/PrayerMusicButton'
 import SearchButton from '../components/SearchButton'
@@ -187,7 +188,7 @@ export default function CalendarPage() {
     </main>
 
     <BackToMenuButton label={t('back_to_menu')} />
-    <footer className="org-foot">© {new Date().getFullYear()} RbcTcsWorld <span>·</span> {t('rights')}</footer>
+    <footer className="org-foot">© {new Date().getFullYear()} RbcTcsWorld <span>·</span> {t('rights')} <VisitorCount t={t} /></footer>
 
     {open && <Modal title={pick(open, 'title', language)} closeLabel={t('close')} onClose={() => setOpen(null)}>
       <div className="cal-detail">

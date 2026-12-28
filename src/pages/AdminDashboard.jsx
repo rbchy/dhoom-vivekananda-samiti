@@ -22,6 +22,7 @@ import DonorHonoursManagement from './DonorHonoursManagement';
 import OfficialsManagement from './OfficialsManagement';
 import DisciplesBlogManagement from './DisciplesBlogManagement';
 import SiteFeedbackManagement from './SiteFeedbackManagement';
+import SiteVisitsManagement from './SiteVisitsManagement';
 
 import ApprovalsManagement from "./ApprovalsManagement";
 import MyRequests from "./MyRequests";
@@ -36,9 +37,9 @@ import { PANEL_HELP } from "./adminHelp";
 const CONTENT_PANELS = ["temple", "events", "gallery", "announcements", "catalog", "worship", "info", "highlights", "smriti", "visits", "bhavadhara", "officials", "donorboard"];
 const ACCOUNTS_PANELS = ["donations", "subscriptions", "finance"];
 const PANELS_BY_ROLE = {
-  admin: [...CONTENT_PANELS, ...ACCOUNTS_PANELS, "messages", "disciples", "feedback", "approvals", "staff"],
+  admin: [...CONTENT_PANELS, ...ACCOUNTS_PANELS, "messages", "disciples", "feedback", "sitevisits", "approvals", "staff"],
   accounts_admin: [...ACCOUNTS_PANELS, "approvals"],
-  secretary: [...CONTENT_PANELS, ...ACCOUNTS_PANELS, "myrequests"],
+  secretary: [...CONTENT_PANELS, ...ACCOUNTS_PANELS, "sitevisits", "myrequests"],
 };
 
 // Each section: icon, title, short description and the component that holds its form.
@@ -61,6 +62,7 @@ const PANELS = {
   donorboard: { icon: "🏅", title: "Honoured Donors / দাতা সম্মাননা", desc: "The honour board of major donors, shown only with the donor's consent.", Component: DonorHonoursManagement, id: "donor-honours-management" },
   disciples: { icon: "🙏", title: "Disciples & Blog / শিষ্য নিবন্ধন ও ব্লগ", desc: "Registrations from the Disciple / Member Registration page, and devotees' comments and advice for the blog.", Component: DisciplesBlogManagement, id: "disciples-blog-management" },
   feedback: { icon: "💬", title: "Website feedback / ওয়েবসাইট নিয়ে মতামত", desc: "Stars and comments (typed or spoken) from the Feedback tab on every page, with the page and the kind of device. Private.", Component: SiteFeedbackManagement, id: "site-feedback-management" },
+  sitevisits: { icon: "👁️", title: "Visitors / দর্শক", desc: "How many people open the website each day, and which pages they read.", Component: SiteVisitsManagement, id: "site-visits-management" },
   messages: { icon: "✉️", title: "Messages / বার্তা", desc: "Messages sent from the website contact form.", Component: MessagesManagement, id: "messages-management" },
   approvals: { icon: "✅", title: "Approvals / অনুমোদন", desc: role => `${role === "accounts_admin" ? "Accounts changes requested by the secretary." : "Website content changes requested by the secretary."} Check the details, then approve or reject.`, Component: ApprovalsManagement, id: "approvals-management", allow: role => role !== "secretary" },
   myrequests: { icon: "📨", title: "My Requests / আমার অনুরোধ", desc: "Every change you sent, and whether it was approved.", Component: MyRequests, id: "my-requests", allow: role => role === "secretary" },
@@ -88,6 +90,7 @@ const MENU_ITEMS = {
   messages: ["✉️", "Messages", "বার্তা", "Messages from the website"],
   disciples: ["📿", "Disciples & Blog", "শিষ্য ও ব্লগ", "Registrations, devotees' comments and advice"],
   feedback: ["💬", "Website feedback", "ওয়েবসাইট মতামত", "Stars and comments about the website"],
+  sitevisits: ["👁️", "Visitors", "দর্শক", "How many people visit the website"],
   approvals: ["✅", "Approvals", "অনুমোদন", "Approve or reject the secretary's requests"],
   myrequests: ["📨", "My Requests", "আমার অনুরোধ", "Changes you sent for approval"],
   staff: ["🧑‍💼", "Staff & Roles", "কর্মী ও ভূমিকা", "Who can use this panel, and how"],
@@ -96,7 +99,7 @@ const MENU_GROUPS = [
   { key: "site", label: "Website", bn: "ওয়েবসাইট", items: ["temple", "events", "catalog", "gallery", "announcements", "worship", "info", "highlights"] },
   { key: "heritage", label: "Samiti & Heritage", bn: "সমিতি ও ঐতিহ্য", items: ["smriti", "visits", "bhavadhara", "officials", "donorboard"] },
   { key: "accounts", label: "Accounts", bn: "হিসাব", items: ["donations", "subscriptions", "finance"] },
-  { key: "admin", label: "Administration", bn: "প্রশাসন", items: ["messages", "disciples", "feedback", "approvals", "myrequests", "staff"] },
+  { key: "admin", label: "Administration", bn: "প্রশাসন", items: ["messages", "disciples", "feedback", "sitevisits", "approvals", "myrequests", "staff"] },
 ];
 
 const AdminDashboard = () => {

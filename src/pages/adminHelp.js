@@ -77,6 +77,10 @@ export const PANEL_HELP = {
     ['ওয়েবসাইটের শিষ্য / সদস্য নিবন্ধন ফর্ম থেকে আসা নিবন্ধন এখানে। এই তথ্য গোপন — ওয়েবসাইটে কখনো দেখানো হয় না।', 'Registrations from the website arrive here. They are private and never shown on the website.'],
     ['ব্লগের মন্তব্য ও পরামর্শ পড়ে "Approve & show" চাপলে তবেই ওয়েবসাইটে দেখা যাবে।', 'Blog comments and advice show on the website only after you press "Approve & show".'],
   ],
+  sitevisits: [
+    ['প্রতিদিন কতজন ওয়েবসাইট খুলেছেন আর কোন পাতা বেশি পড়া হয়, তা এখানে। একটি ফোন বা কম্পিউটার এক দিনে একজন দর্শক।', 'How many people opened the website each day, and the most-read pages. One phone or computer on one day is one visitor.'],
+    ['যাঁরা Admin-এ লগইন করেছেন, তাঁদের নিজেদের দেখা গোনা হয় না। মোট সংখ্যা প্রতিটি পাতার নিচে "মোট দর্শক" হিসেবে দেখায়।', 'Committee members who sign in are not counted. The total shows at the foot of every page as "Total visitors".'],
+  ],
   messages: [
     ['ওয়েবসাইটের যোগাযোগ ফর্ম থেকে আসা বার্তা এখানে।', 'Messages from the website contact form arrive here.'],
     ['পড়া হলে বা উত্তর দিলে সেই অনুযায়ী চিহ্নিত করুন।', 'Mark each message as read or replied.'],
