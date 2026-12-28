@@ -42,11 +42,13 @@ test('disciple registration: checks the form, then sends it as pending', async (
   await page.getByLabel(/Full name/).fill('Test Shishya')
   await page.getByLabel(/Phone number/).fill('01700 000000')
   await page.getByLabel(/Address/).fill('Test Village, Mirsharai')
-  await page.getByLabel('I have taken initiation (diksha)').check()
+  // on a narrow phone the sticky top bar can sit over a box: bring each box to the middle first
+  const tick = async label => { const box = page.getByLabel(label); await box.evaluate(el => el.scrollIntoView({ block: 'center' })); await box.check() }
+  await tick('I have taken initiation (diksha)')
   await page.getByLabel('Initiated by').fill('Test Swami')
   await page.getByLabel('Year of initiation').fill('2015')
-  await page.getByLabel('Festivals').check()
-  await page.getByLabel(/I have read the/).check()
+  await tick('Festivals')
+  await tick(/I have read the/)
   await page.getByRole('button', { name: 'Register' }).click()
   await expect(page.getByRole('status')).toContainText('Thank you')
   const sent = db.writes.find(w => w.table === 'disciple_registrations')

@@ -23,6 +23,8 @@
 
 /* Privacy policy link at the foot of every page, consent box on forms, the /privacy page */
 .org-foot a,.footer-copy a{color:inherit;text-decoration:underline;text-underline-offset:2px}
-.consent-check{margin:14px 0 10px}.consent-check label{display:flex;gap:8px;align-items:flex-start;font-weight:500;line-height:1.5}
+.consent-check{margin:14px 0 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}.consent-check label{flex:1;min-width:0;font-weight:500;line-height:1.5;margin:0}.consent-check .field-error{flex-basis:100%}
 .consent-check input{width:20px;height:20px;flex:0 0 auto;margin-top:2px;accent-color:#8a3b12}.consent-check a{color:#8a3b12;text-decoration:underline}
 .privacy-main{max-width:820px;margin:0 auto;padding:10px 20px 50px;line-height:1.75}.privacy-main h2{font-size:1.25rem;margin:28px 0 8px;color:#7a2e0e}.privacy-main p{margin:0 0 10px}
+/* Form fields scrolled to (keyboard Tab, "fix this field") stay clear of the sticky top bar */
+.public-form input,.public-form textarea,.public-form select,.public-form button,.consent-check input{scroll-margin-top:96px;scroll-margin-bottom:24px}
