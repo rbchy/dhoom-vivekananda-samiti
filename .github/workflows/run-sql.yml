@@ -1,0 +1,47 @@
+# Supabase-এ একটা SQL ফাইল চালানো — Supabase SQL Editor খুলতে হয় না (ফোন থেকেও চলে)।
+# Actions → "Run SQL file on Supabase" → Run workflow → ফাইলের নাম (যেমন site-visits.sql) → Run.
+# শুধু supabase/ ফোল্ডারের সরাসরি .sql ফাইল চলে (tests/ বা অন্য কোথাও নয়)।
+# সাপ্তাহিক ব্যাকআপের একই SUPABASE_DB_URL secret ব্যবহার করে।
+name: Run SQL file on Supabase
+
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        description: "supabase/ ফোল্ডারের ফাইলের নাম, যেমন site-visits.sql"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: run-sql
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: ফাইলের নাম যাচাই
+        env:
+          FILE: ${{ inputs.file }}
+        run: |
+          set -euo pipefail
+          if ! printf '%s' "$FILE" | grep -Eq '^[A-Za-z0-9._-]+\.sql$'; then
+            echo "::error::শুধু supabase/ ফোল্ডারের একটা .sql ফাইলের নাম দিন, যেমন site-visits.sql"; exit 1
+          fi
+          case "$FILE" in *test*|*seed*|remove-*|reset*) echo "::error::পরীক্ষা/নমুনা/মুছে ফেলার ফাইল এখান থেকে চালানো যায় না: $FILE"; exit 1;; esac
+          test -f "supabase/$FILE" || { echo "::error::supabase/$FILE পাওয়া যায়নি"; exit 1; }
+          echo "FILE=$FILE" >> "$GITHUB_ENV"
+
+      - name: SQL চালানো
+        env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          set -euo pipefail
+          test -n "$DB_URL" || { echo "::error::SUPABASE_DB_URL secret নেই"; exit 1; }
+          psql "$DB_URL" -v ON_ERROR_STOP=1 -X -q --single-transaction -f "supabase/$FILE"
+          echo "✅ supabase/$FILE চালানো হয়েছে" | tee -a "$GITHUB_STEP_SUMMARY"
