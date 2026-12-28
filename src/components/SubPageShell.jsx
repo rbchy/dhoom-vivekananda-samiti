@@ -42,7 +42,7 @@ export default function SubPageShell({ page, className = '', children }) {
     </header>
     {children}
     <BackToMenuButton label={t('back_to_menu')} />
-    <footer className="org-foot">© {new Date().getFullYear()} RbcTcsWorld <span>·</span> {t('rights')} <VisitorCount t={t} /></footer>
+    <footer className="org-foot">© {new Date().getFullYear()} RbcTcsWorld <span>·</span> {t('rights')} <span>·</span> <Link to="/privacy">{t('privacy_title')}</Link> <VisitorCount t={t} /></footer>
   </div>
 }
 

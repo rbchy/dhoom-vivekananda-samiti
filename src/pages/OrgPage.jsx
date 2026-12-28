@@ -200,7 +200,7 @@ export default function OrgPage() {
     </main>
 
     <BackToMenuButton label={t('back_to_menu')} />
-    <footer className="org-foot">© {new Date().getFullYear()} RbcTcsWorld <span>·</span> {t('rights')} <VisitorCount t={t} /></footer>
+    <footer className="org-foot">© {new Date().getFullYear()} RbcTcsWorld <span>·</span> {t('rights')} <span>·</span> <Link to="/privacy">{t('privacy_title')}</Link> <VisitorCount t={t} /></footer>
 
     {lightbox && <Modal title={pick(lightbox, 'title', language) || name} closeLabel={t('close')} onClose={() => setLightbox(null)}>
       <figure className="lightbox"><img src={lightbox.image_url} alt={pick(lightbox, 'title', language) || name} />{pick(lightbox, 'description', language) && <figcaption><span>{pick(lightbox, 'description', language)}</span></figcaption>}</figure>

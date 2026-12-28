@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import ConsentCheck from './ConsentCheck'
 import { supabase } from '../lib/supabaseClient'
 import { CURRENCIES, PAYMENT_INFO, monthStart } from '../lib/money'
 import { checkAmount, checkOptionalEmail, checkPhone, checkText, checkTransactionRef, cleanErrors, todayISO } from '../lib/validation'
@@ -40,6 +41,7 @@ export function OnlineDonationForm({ t, language }) {
   const [errors, setErrors] = useState({})
   const [catalog, setCatalog] = useState([])
   const [status, setStatus] = useState('idle')
+  const [consent, setConsent] = useState(false)
 
   useEffect(() => {
     supabase.from('event_catalog').select('id, name_en, name_bn').eq('is_active', true).order('sort_order')
@@ -60,7 +62,8 @@ export function OnlineDonationForm({ t, language }) {
       amount: checkAmount(form.amount) ? t('err_amount') : '',
       method: !availableMethods().includes(form.method) ? t('err_method') : '',
       transaction_ref: checkTransactionRef(form.transaction_ref, { required: form.method !== 'other' }) ? t('err_txn') : '',
-      notes: form.notes.length > 500 ? t('err_long') : ''
+      notes: form.notes.length > 500 ? t('err_long') : '',
+      consent: consent ? '' : t('err_consent')
     })
     setErrors(found)
     return Object.keys(found).length === 0
@@ -88,6 +91,7 @@ export function OnlineDonationForm({ t, language }) {
     })
     if (error) { console.error(error); setStatus('failed'); return }
     setForm(emptyDonation)
+    setConsent(false)
     setStatus('done')
   }
 
@@ -149,6 +153,7 @@ export function OnlineDonationForm({ t, language }) {
     <textarea id="don-notes" name="notes" rows="3" value={form.notes} onChange={handleChange} maxLength={500} {...invalidProps(errors, 'notes', 'don')} />
     <FieldError id="don-notes-error" message={errors.notes} />
 
+    <ConsentCheck id="don-consent" checked={consent} onChange={v => { setConsent(v); setErrors(p => ({ ...p, consent: '' })) }} error={errors.consent} t={t} />
     {status === 'failed' && <p className="form-error-summary" role="alert">{t('send_failed')}</p>}
     <button type="submit" className="public-submit" disabled={status === 'sending'}>{status === 'sending' ? t('f_sending') : t('f_submit_donation')}</button>
   </form>
@@ -160,6 +165,7 @@ export function SubscriptionForm({ t }) {
   const [form, setForm] = useState(emptySubscription)
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle')
+  const [consent, setConsent] = useState(false)
   const thisMonth = monthStart().slice(0, 7)
 
   function handleChange(event) {
@@ -177,7 +183,8 @@ export function SubscriptionForm({ t }) {
       monthly_amount: checkAmount(form.monthly_amount, { max: 1000000 }) ? t('err_amount') : '',
       payment_method: !subscriptionMethods().includes(form.payment_method) ? t('err_method') : '',
       start_month: !/^\d{4}-\d{2}$/.test(form.start_month) || form.start_month < thisMonth ? t('err_start') : '',
-      notes: form.notes.length > 500 ? t('err_long') : ''
+      notes: form.notes.length > 500 ? t('err_long') : '',
+      consent: consent ? '' : t('err_consent')
     })
     setErrors(found)
     return Object.keys(found).length === 0
@@ -202,6 +209,7 @@ export function SubscriptionForm({ t }) {
     })
     if (error) { console.error(error); setStatus('failed'); return }
     setForm(emptySubscription)
+    setConsent(false)
     setStatus('done')
   }
 
@@ -265,6 +273,7 @@ export function SubscriptionForm({ t }) {
     <textarea id="sub-notes" name="notes" rows="3" value={form.notes} onChange={handleChange} maxLength={500} {...invalidProps(errors, 'notes', 'sub')} />
     <FieldError id="sub-notes-error" message={errors.notes} />
 
+    <ConsentCheck id="sub-consent" checked={consent} onChange={v => { setConsent(v); setErrors(p => ({ ...p, consent: '' })) }} error={errors.consent} t={t} />
     {status === 'failed' && <p className="form-error-summary" role="alert">{t('send_failed')}</p>}
     <button type="submit" className="public-submit" disabled={status === 'sending'}>{status === 'sending' ? t('f_sending') : t('f_submit_sub')}</button>
   </form>

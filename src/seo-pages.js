@@ -120,6 +120,16 @@ export const SEO_PAGES = [
       bn: 'ধুম বিবেকানন্দ সমিতির কার্যনির্বাহী কমিটি ও কর্মকর্তাগণ।'
     }
   },
+  {
+    path: '/privacy',
+    priority: '0.3',
+    changefreq: 'yearly',
+    title: { en: 'Privacy Policy', bn: 'গোপনীয়তা নীতি' },
+    description: {
+      en: 'How Dhoom Vivekananda Samiti’s website collects, uses and protects the personal details sent through its forms, and your rights.',
+      bn: 'ধুম বিবেকানন্দ সমিতির ওয়েবসাইটের ফর্মে পাঠানো ব্যক্তিগত তথ্য কীভাবে সংগ্রহ, ব্যবহার ও সুরক্ষিত করা হয়, এবং আপনার অধিকার।'
+    }
+  },
   // The six institutions (ids match ORGANISATIONS in src/i18n-org.js)
   {
     path: '/org/ramakrishna', priority: '0.8', changefreq: 'monthly', schemaType: 'PlaceOfWorship',

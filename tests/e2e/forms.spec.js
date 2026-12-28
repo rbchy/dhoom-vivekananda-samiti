@@ -84,6 +84,12 @@ test.describe('online donation', () => {
     await form.getByLabel('Purpose').selectOption({ label: 'Gita Jayanti' })
     await form.getByLabel('Payment method *').selectOption('nagad')
     await form.getByLabel(/Transaction ID/).fill('NGD-7788AB')
+    // the privacy consent box must be ticked first
+    await form.getByRole('button', { name: 'Submit donation details' }).click()
+    await expect(form.getByText('Please tick the box to agree before sending.')).toBeVisible()
+    expect(db.writes).toEqual([])
+    await expect(form.getByRole('link', { name: 'Privacy Policy' })).toHaveAttribute('href', /\/privacy$/)
+    await form.getByLabel(/I have read the/).check()
     await form.getByRole('button', { name: 'Submit donation details' }).click()
     await expect(page.getByRole('status')).toBeVisible()
     expect(db.writes).toHaveLength(1)
