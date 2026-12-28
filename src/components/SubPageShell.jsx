@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import VisitorCount from './VisitorCount'
 import HelpButton from './HelpButton'
 import PrayerMusicButton from './PrayerMusicButton'
 import SearchButton from './SearchButton'
@@ -41,7 +42,7 @@ export default function SubPageShell({ page, className = '', children }) {
     </header>
     {children}
     <BackToMenuButton label={t('back_to_menu')} />
-    <footer className="org-foot">© {new Date().getFullYear()} RbcTcsWorld <span>·</span> {t('rights')}</footer>
+    <footer className="org-foot">© {new Date().getFullYear()} RbcTcsWorld <span>·</span> {t('rights')} <VisitorCount t={t} /></footer>
   </div>
 }
 

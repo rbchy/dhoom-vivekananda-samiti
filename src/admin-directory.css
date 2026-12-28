@@ -19,3 +19,10 @@
 .admin-org-status{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:12px;background:#f3e6d2;color:#5a3a1e}
 .admin-search{width:100%;max-width:360px;padding:8px 12px;border:1px solid #d5c8b8;border-radius:6px;font:inherit;margin:0 0 12px}
 .fbm-summary{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.fbm-note{display:flex;gap:8px;align-items:center;margin:6px 0}.fbm-note input{flex:1;min-width:0}
+
+/* Visitor count: footer line and Admin → Visitors */
+.visit-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0 18px}
+.visit-card{border:1px solid #e5d7bf;border-radius:10px;padding:12px 14px;background:#fffaf2;display:flex;flex-direction:column;gap:2px}
+.visit-card span{font-size:13px;color:#7a5a35}.visit-card strong{font-size:28px;color:#8a3b12}.visit-card small{color:#6b6b6b}
+.visit-table{width:100%;border-collapse:collapse;margin-bottom:18px}.visit-table th,.visit-table td{padding:6px 8px;border-bottom:1px solid #eee;text-align:left}
+.visit-table td:last-child{width:40%}.visit-bar{display:block;height:10px;border-radius:5px;background:#e8893a;min-width:2px}

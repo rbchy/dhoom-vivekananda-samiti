@@ -13,7 +13,7 @@ run() {
   printf '%s\n' "$out" | grep -v "NOTICE:  .*\(does not exist\|already exists\), skipping" | grep -v '^$' || true
   if [ "$status" -ne 0 ]; then echo "::error::$1 failed (psql exit $status)"; exit 1; fi
 }
-for f in visits-and-bhavadhara.sql visits-and-bhavadhara.sql disciples-and-blog.sql disciples-and-blog.sql site-feedback.sql site-feedback.sql; do
+for f in visits-and-bhavadhara.sql visits-and-bhavadhara.sql disciples-and-blog.sql disciples-and-blog.sql site-feedback.sql site-feedback.sql site-visits.sql site-visits.sql; do
   run "$f"
 done
 status=0
@@ -24,3 +24,7 @@ status=0
 out=$(psql -v ON_ERROR_STOP=1 -q -f tests/21-site-feedback-tests.sql 2>&1) || status=$?
 printf '%s\n' "$out" | sed 's/^psql:[^ ]* NOTICE:  /  /' | grep -v '^$'
 if [ "$status" -ne 0 ]; then echo "::error::site feedback tests failed"; exit 1; fi
+status=0
+out=$(psql -v ON_ERROR_STOP=1 -q -f tests/22-site-visits-tests.sql 2>&1) || status=$?
+printf '%s\n' "$out" | sed 's/^psql:[^ ]* NOTICE:  /  /' | grep -v '^$'
+if [ "$status" -ne 0 ]; then echo "::error::site visit tests failed"; exit 1; fi

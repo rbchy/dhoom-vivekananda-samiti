@@ -58,6 +58,8 @@ export async function installFakeSupabase(page) {
   const tables = sampleTables()
   const writes = []
   const failing = new Set()
+  const calls = []        // database functions called (supabase.rpc), with their arguments
+  const rpcAnswers = {}   // what a function answers; anything else answers null
   let signedIn = null
 
   const user = id => ({ id, aud: 'authenticated', role: 'authenticated', email: Object.keys(ACCOUNTS).find(e => ACCOUNTS[e].id === id), app_metadata: {}, user_metadata: {}, created_at: '2026-01-01T00:00:00Z' })
@@ -67,7 +69,11 @@ export async function installFakeSupabase(page) {
     const url = new URL(request.url())
     const method = request.method()
 
-    if (url.pathname.startsWith('/rest/v1/rpc/')) return json(route, 200, null)
+    if (url.pathname.startsWith('/rest/v1/rpc/')) {
+      const name = url.pathname.slice('/rest/v1/rpc/'.length)
+      calls.push({ name, args: request.postDataJSON() })
+      return json(route, 200, rpcAnswers[name] ?? null)
+    }
 
     if (url.pathname.startsWith('/rest/v1/')) {
       const table = url.pathname.slice('/rest/v1/'.length)
@@ -99,6 +105,8 @@ export async function installFakeSupabase(page) {
   return {
     writes,
     tables,
+    calls,
+    rpcAnswers,
     failTable: name => failing.add(name),
     get signedIn() { return signedIn }
   }
