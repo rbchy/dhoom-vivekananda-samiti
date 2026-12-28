@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { ArrowLeft, UserPlus } from 'lucide-react'
 import SubPageShell, { newId, useSubPage, PageBanner } from '../components/SubPageShell'
 import FormGuide, { guideText } from '../components/FormGuide'
+import ConsentCheck from '../components/ConsentCheck'
 import { supabase } from '../lib/supabaseClient'
 import { checkPhone, EMAIL_PATTERN } from '../lib/validation'
 import '../forms.css'
@@ -23,6 +24,7 @@ export default function DiscipleRegistrationPage() {
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('')
   const [sending, setSending] = useState(false)
+  const [consent, setConsent] = useState(false)
 
   function change(event) {
     const { name, value, type, checked } = event.target
@@ -40,7 +42,8 @@ export default function DiscipleRegistrationPage() {
       email: form.email.trim() && !EMAIL_PATTERN.test(form.email.trim()) ? t('bd_err_email') : '',
       address: form.address.trim().length < 5 ? t('dr_err_address') : '',
       date_of_birth: form.date_of_birth && (form.date_of_birth < '1900-01-01' || form.date_of_birth > new Date().toISOString().slice(0, 10)) ? t('dr_err_dob') : '',
-      diksha_year: year && !(/^\d{4}$/.test(year) && Number(year) >= 1900 && Number(year) <= new Date().getFullYear()) ? t('dr_err_year') : ''
+      diksha_year: year && !(/^\d{4}$/.test(year) && Number(year) >= 1900 && Number(year) <= new Date().getFullYear()) ? t('dr_err_year') : '',
+      consent: consent ? '' : t('err_consent')
     }
     setErrors(found)
     if (Object.values(found).some(Boolean)) { setStatus('fix'); return }
@@ -57,7 +60,7 @@ export default function DiscipleRegistrationPage() {
     setStatus(error ? 'failed' : 'sent')
     if (!error) {
       supabase.functions.invoke('notify-admin', { body: { table: 'disciple_registrations', id } }).catch(() => {}) // e-mail the admin; saved either way
-      setForm(empty); window.scrollTo({ top: 0 })
+      setForm(empty); setConsent(false); window.scrollTo({ top: 0 })
     }
   }
 
@@ -91,6 +94,7 @@ export default function DiscipleRegistrationPage() {
         {field('message', t('dr_f_message'), { rows: 4, maxLength: 1000 })}
         <div className="hv-trap" aria-hidden="true"><label htmlFor="dr-website">Website</label><input id="dr-website" name="website" value={form.website} onChange={change} tabIndex={-1} autoComplete="off" /></div>
         <p className="dr-privacy">🔒 {t('dr_privacy')}</p>
+        <ConsentCheck id="dr-consent" checked={consent} onChange={v => { setConsent(v); setErrors(p => ({ ...p, consent: '' })) }} error={errors.consent} t={t} />
         <div className="hv-form-actions"><button type="submit" disabled={sending}>{sending ? t('hv_sending') : t('dr_send')}</button></div>
       </form></FormGuide>}
     </main>

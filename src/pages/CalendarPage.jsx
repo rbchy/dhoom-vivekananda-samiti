@@ -188,7 +188,7 @@ export default function CalendarPage() {
     </main>
 
     <BackToMenuButton label={t('back_to_menu')} />
-    <footer className="org-foot">© {new Date().getFullYear()} RbcTcsWorld <span>·</span> {t('rights')} <VisitorCount t={t} /></footer>
+    <footer className="org-foot">© {new Date().getFullYear()} RbcTcsWorld <span>·</span> {t('rights')} <span>·</span> <Link to="/privacy">{t('privacy_title')}</Link> <VisitorCount t={t} /></footer>
 
     {open && <Modal title={pick(open, 'title', language)} closeLabel={t('close')} onClose={() => setOpen(null)}>
       <div className="cal-detail">
