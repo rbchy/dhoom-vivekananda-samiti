@@ -83,10 +83,20 @@ test('each picture comes in with a different movement, and leaves the same way b
   await expect(page.locator('.hero-slide.leaving')).toHaveAttribute('style', /hero-banner-vivekananda/)
 })
 
-test('the home page opens with the instrumental music when the admin has not chosen a song', async ({ page }) => {
+test('the opening music stays paused until the visitor presses Play', async ({ page }) => {
   await page.goto('/')
   const player = page.locator('.welcome-bhajan')
   await expect(player).toContainText('Instrumental')
+  await expect(player).toHaveClass(/paused/)
+  // touching the page does not start it
+  await page.locator('.hero-actions').click({ position: { x: 5, y: 5 } })
+  await page.waitForTimeout(400)
+  expect(await player.locator('audio').evaluate(a => a.paused)).toBe(true)
+  await expect(player.getByRole('button', { name: /Play/ })).toBeVisible()
+  // pressing Play starts it
+  await player.getByRole('button').click()
+  await expect(player).toHaveClass(/playing/)
+  expect(await player.locator('audio').evaluate(a => a.paused)).toBe(false)
   await expect(player.locator('audio')).toHaveAttribute('src', /audio\/welcome-instrumental\.m4a$/)
   // the real file is in the site (the tests play one second of silence in its place)
   expect(statSync(new URL('../../public/audio/welcome-instrumental.m4a', import.meta.url)).size).toBeGreaterThan(1_000_000)

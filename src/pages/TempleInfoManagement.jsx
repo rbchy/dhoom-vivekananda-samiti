@@ -160,12 +160,9 @@ export default function TempleInfoManagement() {
       </div>
       <small className="field-hint">Leave both empty to hide the banner message. Each line is separated by ✦ when it scrolls.</small>
       {field('ticker_audio_url', 'Song audio link (optional .mp3 — only a recording you have permission to use)', { type: 'url', placeholder: 'https://…/ramakrishna-sharanam.mp3' })}
-      <label className="publish-option"><input type="checkbox" name="bhajan_autoplay" checked={settings.bhajan_autoplay} onChange={changeSetting} /> Play this song when the website opens / সাইট খুললেই এই ভজন বাজবে</label>
-      <p className="field-hint">The song starts softly when the home page opens and plays once. Most browsers keep sound off until the visitor first touches the page, so it may start on the first tap. Visitors can pause it any time with the button at the bottom right.</p>
+      <label className="publish-option"><input type="checkbox" name="bhajan_autoplay" checked={settings.bhajan_autoplay} onChange={changeSetting} /> Show a play button for this song at the bottom right of the home page / হোম পেজে এই ভজনের প্লে বোতাম দেখাবে</label>
+      <p className="field-hint">The music never starts by itself: it stays paused until a visitor presses Play on the button at the bottom right. Without a song here, that button plays the Samiti's opening instrumental.</p>
       <div className="form-row"><div>{field('bhajan_title_en', 'Bhajan name shown on the player (English)', { maxLength: 120, placeholder: 'e.g. Khandana Bhava Bandhana' })}</div><div>{field('bhajan_title_bn', 'প্লেয়ারে ভজনের নাম (বাংলা)', { maxLength: 120, placeholder: 'যেমন খণ্ডন ভব বন্ধন' })}</div></div>
-      <h4>Abahan Sangeet of Sri Ramakrishna — plays when the Devotees' Blog (/blog) opens / ব্লগ খুললেই আবাহন সঙ্গীত</h4>
-      {field('abahan_url', 'Abahan Sangeet audio link (.mp3 — only a recording you have permission to use). Leave empty to play the calm tanpura and temple bell made for the Samiti.', { type: 'url', placeholder: 'https://rbchy.github.io/dhoom-vivekananda-samiti/audio/abahan-sangeet.mp3' })}
-      <div className="form-row"><div>{field('abahan_title_en', 'Name shown on the player (English)', { maxLength: 120, placeholder: 'e.g. Abahan of Sri Ramakrishna' })}</div><div>{field('abahan_title_bn', 'প্লেয়ারে নাম (বাংলা)', { maxLength: 120, placeholder: 'যেমন শ্রীরামকৃষ্ণ আবাহন' })}</div></div>
       <div className="form-row"><div>{field('address_en', 'Address (English)', { maxLength: 300 })}</div><div>{field('address_bn', 'ঠিকানা (বাংলা)', { maxLength: 300 })}</div></div>
       {field('map_url', 'Google Maps link (for "Get directions")', { type: 'url', placeholder: 'https://maps.google.com/?q=...' })}
       <div className="form-row"><div>{field('temple_phone', 'Temple phone', { type: 'tel', maxLength: 20 })}</div><div>{field('email', 'Temple email', { type: 'email', maxLength: 254 })}</div></div>
