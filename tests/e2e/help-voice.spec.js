@@ -1,4 +1,4 @@
-// Help page (/help), the round record button on every page, and the blog's Abahan Sangeet
+// Help page (/help), the round record button on every page, and no music on the blog
 import { test, expect, chooseLanguage } from './fixtures.js'
 
 test('help page: every section in English, and in Bangla after switching language', async ({ page }) => {
@@ -27,25 +27,11 @@ test('the record button opens the voice form on any page, and is not shown on th
   await expect(page.getByRole('button', { name: /Record your words/ })).toHaveCount(0)
 })
 
-test('blog plays the Abahan Sangeet when the admin has set its link', async ({ page }) => {
-  await page.route('**/rest/v1/site_settings?*', route => route.request().url().includes('blog_abahan')
-    ? route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify([
-        { key: 'blog_abahan_url', value_en: 'https://example.org/abahan.mp3', value_bn: null },
-        { key: 'blog_abahan_title', value_en: 'Abahan of Sri Ramakrishna', value_bn: 'শ্রীরামকৃষ্ণ আবাহন' }]) })
-    : route.fallback())
-  await page.route('https://example.org/**', route => route.fulfill({ status: 404, body: '' }))
+test('the blog plays no music when it opens', async ({ page }) => {
   await page.goto('/blog')
-  const player = page.locator('.welcome-bhajan')
-  await expect(player).toBeVisible()
-  await expect(player).toContainText('Abahan Sangeet')
-  await expect(player.locator('audio')).toHaveAttribute('src', 'https://example.org/abahan.mp3')
-})
-
-test('without a recording set, the blog plays the Samiti\'s own tanpura and temple bell', async ({ page }) => {
-  await page.goto('/blog')
-  const player = page.locator('.welcome-bhajan')
-  await expect(player).toContainText('Tanpura and temple bell')
-  await expect(player.locator('audio')).toHaveAttribute('src', /audio\/abahan-sangeet-tanpura\.mp3$/)
+  await expect(page.locator('.bl-form')).toBeVisible()
+  await expect(page.locator('.welcome-bhajan')).toHaveCount(0)
+  await expect(page.locator('audio[src*="abahan"]')).toHaveCount(0)
 })
 
 test('first visit: a welcome note points to the help page once, and not again', async ({ page }) => {

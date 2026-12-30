@@ -40,12 +40,15 @@ test('a browser that signed in to Admin is not counted again, even after signing
   expect(recorded(db)).toHaveLength(0)
 })
 
-test('the foot of every page shows the total visitors, in Bangla digits in Bangla', async ({ page, db }) => {
+test('the home page shows the total visitors under the banner, in Bangla digits in Bangla; other pages at their foot', async ({ page, db }) => {
   db.rpcAnswers.site_visit_total = { visitors: 12345, page_views: 40000, since: '2026-11-01' }
   await page.goto('/')
-  await expect(page.locator('.site-footer .visitor-count')).toHaveText(/Total visitors: 12,345/)
+  const badge = page.locator('.hero-actions .visitor-badge')
+  await expect(badge).toBeVisible()
+  await expect(badge).toHaveText(/Total visitors\s*12,345/)
+  await expect(page.locator('.site-footer .visitor-count')).toHaveCount(0)
   await chooseLanguage(page, 'বাংলা')
-  await expect(page.locator('.site-footer .visitor-count')).toHaveText(/মোট দর্শক: ১২,৩৪৫/)
+  await expect(badge).toHaveText(/মোট দর্শক\s*১২,৩৪৫/)
   await page.goto('/prayers')
   await expect(page.locator('.org-foot .visitor-count')).toContainText('১২,৩৪৫')
 })
@@ -53,7 +56,7 @@ test('the foot of every page shows the total visitors, in Bangla digits in Bangl
 test('no line at the foot while the count is not set up', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('.site-footer .footer-copy')).toBeVisible()
-  await expect(page.locator('.visitor-count')).toHaveCount(0)
+  await expect(page.locator('.visitor-count, .visitor-badge')).toHaveCount(0)
 })
 
 test('Admin → Visitors shows today, the week, the month, all time and the most-read pages', async ({ page, db }) => {

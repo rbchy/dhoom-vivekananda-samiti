@@ -350,6 +350,7 @@ function App({ layout = 'classic' }) {
           <SocialLinks links={socialLinks} t={t} variant="dark" />
           <button type="button" className="hero-btn hero-message-btn" onClick={() => setOpenForm('contact')}><Mail size={18} /> {t('contact_form_btn')}</button>
         </div>
+        <VisitorCount t={t} variant="badge" />
       </div>
   </>
   const featureBlock = <>
@@ -552,7 +553,7 @@ function App({ layout = 'classic' }) {
         </table>}</div>
         <div><h4>{t('footer_contact')}</h4><ul>{setting('temple_phone') && <li><a href={telHref(setting('temple_phone'))}>{setting('temple_phone')}</a></li>}{committee.filter(c => c.phone).slice(0, 3).map(c => <li key={c.id}>{c.name} — <a href={telHref(c.phone)}>{c.phone}</a></li>)}{setting('email') && <li><a href={`mailto:${setting('email')}`}>{setting('email')}</a></li>}</ul></div>
       </div>
-      <p className="footer-copy">© {new Date().getFullYear()} RbcTcsWorld <span>·</span> {t('rights')} <span>·</span> <Link to="/privacy">{t('privacy_title')}</Link> <VisitorCount t={t} /></p>
+      <p className="footer-copy">© {new Date().getFullYear()} RbcTcsWorld <span>·</span> {t('rights')} <span>·</span> <Link to="/privacy">{t('privacy_title')}</Link></p>
     </footer>
     <BackToTopButton label={t('back_to_menu')} />
     {bhajanAutoplay ? <WelcomeBhajan url={setting('ticker_audio_url')} title={setting('bhajan_title')} t={t} />
